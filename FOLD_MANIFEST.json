@@ -1245,8 +1245,8 @@
     },
     {
       "path": "scripts/merge_green_prs.sh",
-      "sha256": "923cbefc90f8a01c5db05049b0a44d7c5cb5e469d24e23cc45315106d9c862a2",
-      "size": 2519
+      "sha256": "ae1492858203424c2fe07b49a5b13a0af93b877ce2836a6f548964f636f11919",
+      "size": 2496
     },
     {
       "path": "scripts/refresh_manifest.sh",
@@ -7019,5 +7019,5 @@
       "size": 7871
     }
   ],
-  "reconciled_at": "2026-11-29T12:53:19Z"
+  "reconciled_at": "2026-11-29T13:04:13Z"
 }
