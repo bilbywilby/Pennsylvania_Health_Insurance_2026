@@ -4,7 +4,7 @@ set -euo pipefail
 umask 077
 
 REPO_DIR="${FOLD_REPO:-$(cd "$(dirname "$0")/.." && pwd)}"
-LOCK_FILE="${TMPDIR:-/data/data/com.termux/files/usr/tmp}/fold_manifest_gate.lock"
+LOCK_FILE="${TMPDIR:-/tmp}/fold_manifest_gate_${UID:-$(id -u)}/fold_manifest_gate.lock"
 
 mkdir -p "$(dirname "$LOCK_FILE")"
 chmod 0700 "$(dirname "$LOCK_FILE")"

@@ -560,8 +560,8 @@
     },
     {
       "path": "scripts/check_fold_manifest.sh",
-      "sha256": "df95f0ff6d36e5190a3c321dddc4f9d66e286a773f413004cbd2d2150f9db5fa",
-      "size": 1719
+      "sha256": "f0672cd774c158dfedcc9ae3e9d416bbdd7debc5ad4815cbd71d6259470a2180",
+      "size": 1724
     },
     {
       "path": "scripts/check_wiki_links.sh",
@@ -7019,5 +7019,5 @@
       "size": 7871
     }
   ],
-  "reconciled_at": "2026-11-29T12:49:12Z"
+  "reconciled_at": "2026-11-29T12:53:19Z"
 }
