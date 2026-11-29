@@ -9,6 +9,37 @@ import argparse
 import hashlib
 import json
 import os
+import subprocess
+
+
+def _git_ignored_rel_paths(repo_root: Path, rel_paths: list[str], is_dir: bool) -> set[str]:
+    if not rel_paths:
+        return set()
+    try:
+        probe = subprocess.run(
+            ["git", "-C", str(repo_root), "rev-parse", "--is-inside-work-tree"],
+            text=True,
+            capture_output=True,
+        )
+        if probe.returncode != 0 or probe.stdout.strip() != "true":
+            return set()
+        payload = "".join(f"{p.rstrip('/')}{'/' if is_dir else ''}\0" for p in rel_paths)
+        proc = subprocess.run(
+            ["git", "-C", str(repo_root), "check-ignore", "--stdin", "-z"],
+            input=payload,
+            text=True,
+            capture_output=True,
+        )
+        if proc.returncode not in (0, 1):
+            return set()
+        ignored: set[str] = set()
+        for entry in proc.stdout.split("\0"):
+            if not entry:
+                continue
+            ignored.add(entry[:-1] if is_dir and entry.endswith("/") else entry)
+        return ignored
+    except OSError:
+        return set()
 import sys
 import tempfile
 
@@ -57,17 +88,31 @@ def walk_repo_files(repo_root: Path) -> dict[str, tuple[str, int]]:
         if rel_root == ".":
             rel_root = ""
 
-        pruned_dirs = []
+        candidate_dirs: list[tuple[str, str]] = []
         for d in sorted(dirs):
             candidate = f"{rel_root}/{d}" if rel_root else d
             if d in EXCLUDED_DIRS or any(f"{candidate}/".startswith(p) for p in EXCLUDED_PREFIXES):
                 continue
-            pruned_dirs.append(d)
-        dirs[:] = pruned_dirs
+            candidate_dirs.append((d, candidate))
 
+        ignored_dirs = _git_ignored_rel_paths(
+            repo_root, [cand for _, cand in candidate_dirs], is_dir=True
+        )
+        dirs[:] = [d for d, cand in candidate_dirs if cand not in ignored_dirs]
+
+        candidate_files: list[tuple[str, str]] = []
         for fname in sorted(files):
             rel_posix = f"{rel_root}/{fname}" if rel_root else fname
             if is_excluded(rel_posix):
+                continue
+            candidate_files.append((fname, rel_posix))
+
+        ignored_files = _git_ignored_rel_paths(
+            repo_root, [rel for _, rel in candidate_files], is_dir=False
+        )
+
+        for _, rel_posix in candidate_files:
+            if rel_posix in ignored_files:
                 continue
             full_path = repo_root / rel_posix
             if full_path.is_symlink() or not full_path.is_file():

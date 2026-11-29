@@ -11,7 +11,7 @@
     "sources/pa_ra_onepagers",
     "sources/keystone_health"
   ],
-  "file_count": 1415,
+  "file_count": 1401,
   "files": [
     {
       "path": ".gitattributes",
@@ -30,8 +30,8 @@
     },
     {
       "path": ".github/workflows/manifest-gate.yml",
-      "sha256": "7179f60adec1544d1813a852ada9a053160435f26d100394c65591e9f5454fd5",
-      "size": 301
+      "sha256": "b78950b827af929724b5dcaec04c96b58805079f38fdf135e6882e2ab79d01ab",
+      "size": 276
     },
     {
       "path": ".github/workflows/python-ci.yml",
@@ -1382,16 +1382,6 @@
       "path": "sources/Keystone_Health/docs/adr/docs/adr/0002-atomic-citation-discipline.md",
       "size": 4184,
       "sha256": "eb7d228c20379924a6e320400c97852bb2d78c0ffdc19f2fae295ed642641071"
-    },
-    {
-      "path": "sources/Keystone_Health/env_audit_20261105_153520.txt",
-      "size": 4801,
-      "sha256": "a9d9509822a9f1937783721a39291857813f2a1280fb43f55f81f2cfb17538f6"
-    },
-    {
-      "path": "sources/Keystone_Health/env_audit_20261105_154527.txt",
-      "size": 5195,
-      "sha256": "c44ebe4aed731c2986737e547ac253ff0652dd48e92bfac4b21a281d814e0373"
     },
     {
       "path": "sources/Keystone_Health/framework.md",
@@ -2767,11 +2757,6 @@
       "path": "sources/Pennsylvania_Healthcare_September_2026/Pennsylvania Health Insurance Market Audit (September 2026).md",
       "size": 33837,
       "sha256": "6a6f0c91f936e13c0b7535e045c770cc17895398993cf5a0ceb1f727a481bfc4"
-    },
-    {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/Pennsylvania Health Insurance Market Volatility.pdf",
-      "size": 11496301,
-      "sha256": "7407d4e64e6a615d1d4e8598348f154c4d1b2d9f0a83ef75ff54e8338a0bab20"
     },
     {
       "path": "sources/Pennsylvania_Healthcare_September_2026/Pennsylvania_Health_Insurance_August_2026_Status_Report.pdf",
@@ -5054,11 +5039,6 @@
       "sha256": "b7d4498545b2dae97763d170b5a0b61ed3eb7ed976053e9b6ba743beb804d5dc"
     },
     {
-      "path": "sources/keystone-sync/PA_Health_Audit_Oct2026_Rating_Area_OnePagers-6.zip",
-      "size": 87279,
-      "sha256": "62c8c4ee77163577e2671ec66d429135a1ff49ccc6cb1b6e85ae451f2d082539"
-    },
-    {
       "path": "sources/keystone-sync/PA_RA1_2027_Market_Snapshot_Oct2026.pdf",
       "size": 8732,
       "sha256": "d94ea337922c7b469f4f43e0170494bc5a00ece734af2ee2dbab970538dff417"
@@ -5194,11 +5174,6 @@
       "sha256": "16a4f974f9ff5fae06bdbb8d3ef07b2797a06dcad9a91fab41898296a3de61a0"
     },
     {
-      "path": "sources/keystone-sync/ZIP(3)_2026-10-14_09-23-29.zip",
-      "size": 16908,
-      "sha256": "0b35263df6b30e7b6cf291da19a1178c1b3113707ffc0140f4aa73ba258894c0"
-    },
-    {
       "path": "sources/keystone-sync/_Footer.md",
       "size": 140,
       "sha256": "c56522935e62deb386b9eb1a09185a6dbaaaefc2e4b3056f17f845f04078c527"
@@ -5207,11 +5182,6 @@
       "path": "sources/keystone-sync/_Sidebar.md",
       "size": 511,
       "sha256": "aa58b5ea3cc9d68d49bd091bfca7ed33333aa20f9ea824865e32d49959dbffe4"
-    },
-    {
-      "path": "sources/keystone-sync/animated-umbrella-PY2027-audit-v1.1.1-1.zip",
-      "size": 175979,
-      "sha256": "f84c6378bc1d8fc0423550e688b17f66d0c2abc6c3050f722a109967d546b266"
     },
     {
       "path": "sources/keystone-sync/apply.sh",
@@ -5262,11 +5232,6 @@
       "path": "sources/keystone-sync/package.json",
       "size": 3590,
       "sha256": "5bdd5bd45ce5bc6b9246efe5308c5992c37d034e31df3cb482501cfa373e2fb3"
-    },
-    {
-      "path": "sources/keystone-sync/pennsylvania-health-insurance-audit-2026-main (2).zip",
-      "size": 2465186,
-      "sha256": "f1d4f83d7789e00419aa6f726278726c5eff06b30867218a465910b00b0e6105"
     },
     {
       "path": "sources/keystone-sync/postcss.config.js",
@@ -5779,11 +5744,6 @@
       "sha256": "2b046d4a62aa276cd5804f51d2f08755cccc3841127c5a0de77d7ba125b48328"
     },
     {
-      "path": "sources/keystone-sync/tsconfig.tsbuildinfo",
-      "size": 91,
-      "sha256": "552df221274bc44d551cd04160a44ad72eacf990ce7735ad3d2b020dbbf1ec87"
-    },
-    {
       "path": "sources/keystone-sync/tsconfig.worker.json",
       "size": 266,
       "sha256": "541d81f7105cf091aaf6e215b4168a2593bf808f75ddd6934d39cbd52df9eb00"
@@ -5857,11 +5817,6 @@
       "path": "sources/keystone_health/Formal Debt Validation & Statutory Dispute Notice.txt",
       "size": 11250,
       "sha256": "f9150fb4b414c7f27aa01bd7cefccd2880bf61ebe95e5a1e4c2dd9c8c7476099"
-    },
-    {
-      "path": "sources/keystone_health/Pennsylvania Health Market Forensic Audit.pptx",
-      "size": 13906986,
-      "sha256": "8c5158acf7fc1e8a053693b7ac3f1b1d9c919187f3127dab6e2af144e9f7dafb"
     },
     {
       "path": "sources/keystone_health/bootstrap_notices.sh",
@@ -5979,11 +5934,6 @@
       "sha256": "3431aace4258b737037ea66f75520cbdd9efc31ea2afef013ae57350048656c8"
     },
     {
-      "path": "sources/pa_audit/data/processed/audit_ledger.jsonl",
-      "size": 1887,
-      "sha256": "7e928129b230b4c189ba581a35b505b28264032b1e1daef21e17ea8018bf1ba2"
-    },
-    {
       "path": "sources/pa_audit/pyproject.toml",
       "size": 325,
       "sha256": "dd48f7b816c05b942dc6564374973bcaeff516c8272ecfe40ec5a89f2f3a6c0f"
@@ -5992,26 +5942,6 @@
       "path": "sources/pa_audit/report/executive_summary.html",
       "size": 2145,
       "sha256": "1a1783a8d484a477a6f7af49c60c20f43c773c220507445d2414002603260341"
-    },
-    {
-      "path": "sources/pa_audit/src/pa_audit.egg-info/PKG-INFO",
-      "size": 76,
-      "sha256": "20e31882280fa507f1b79daf321924baaf9ec150ac2fa4ed8c3f18a84cf955c2"
-    },
-    {
-      "path": "sources/pa_audit/src/pa_audit.egg-info/SOURCES.txt",
-      "size": 578,
-      "sha256": "c787452ec5ed8a4ab38eca2efc926e6ce0db0756254baab6f496988896b97e85"
-    },
-    {
-      "path": "sources/pa_audit/src/pa_audit.egg-info/entry_points.txt",
-      "size": 47,
-      "sha256": "aa08c2855b4920bdd72250134558e48e82862c87445b9ebaf337e2c100da9cc1"
-    },
-    {
-      "path": "sources/pa_audit/src/pa_audit.egg-info/top_level.txt",
-      "size": 9,
-      "sha256": "ecccb1c6a5743d8f8875532939c21b438e42b0d517627871056c30eb1d570ead"
     },
     {
       "path": "sources/pa_audit_bundle/data/audit_laws.csv",
@@ -7089,5 +7019,5 @@
       "size": 7871
     }
   ],
-  "reconciled_at": "2026-11-29T12:41:26Z"
+  "reconciled_at": "2026-11-29T12:49:12Z"
 }

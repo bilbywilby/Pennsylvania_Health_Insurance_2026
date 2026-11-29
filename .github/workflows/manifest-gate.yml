@@ -1,6 +1,9 @@
 name: manifest-gate
-# Manual until the manifest lists tracked files only (a clean checkout must reproduce it).
 on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
