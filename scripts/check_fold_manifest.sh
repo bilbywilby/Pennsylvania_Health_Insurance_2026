@@ -26,7 +26,7 @@ run_gate() {
   fi
 
   local out bad n label
-  out="$(python3 reconcile_fold_manifest.py)"
+  out="$(python3 reconcile_fold_manifest.py --repo "${FOLD_REPO:-$PWD}")"
   printf '%s\n' "$out"
 
   bad=0
@@ -47,7 +47,7 @@ run_gate() {
     fi
   done
 
-  if ! sha256sum -c FOLD_MANIFEST.sha256 --quiet; then
+  if ! sha256sum -c --strict FOLD_MANIFEST.sha256 --quiet; then
     echo "GATE FAIL: sidecar mismatch" >&2
     bad=1
   fi

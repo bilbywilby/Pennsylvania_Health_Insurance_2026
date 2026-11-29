@@ -13,5 +13,5 @@ if [ -n "$extra" ]; then
   echo "Run 'git add -A' (or stash the rest). Bypass once: git commit --no-verify" >&2
   exit 1
 fi
-python3 reconcile_fold_manifest.py --write --refresh-sidecar >/dev/null
+python3 reconcile_fold_manifest.py --repo "$PWD" --write --refresh-sidecar >/dev/null
 git add FOLD_MANIFEST.json FOLD_MANIFEST.sha256

@@ -30,8 +30,8 @@
     },
     {
       "path": ".github/workflows/manifest-gate.yml",
-      "sha256": "a81d63e6577d43e4b4c3dd8aa9f62ca00756a576c383314073564cce25697610",
-      "size": 234
+      "sha256": "7179f60adec1544d1813a852ada9a053160435f26d100394c65591e9f5454fd5",
+      "size": 301
     },
     {
       "path": ".github/workflows/python-ci.yml",
@@ -560,8 +560,8 @@
     },
     {
       "path": "scripts/check_fold_manifest.sh",
-      "sha256": "f7427834ace77a5e7e9f2675dc69e000f4b92a4614eb23f9cc350ed451508980",
-      "size": 1682
+      "sha256": "df95f0ff6d36e5190a3c321dddc4f9d66e286a773f413004cbd2d2150f9db5fa",
+      "size": 1719
     },
     {
       "path": "scripts/check_wiki_links.sh",
@@ -1225,8 +1225,8 @@
     },
     {
       "path": "scripts/hooks/pre-commit",
-      "sha256": "913ac82ed8d01db5e4ba9867862e4d9e64689871554a2b1c80ca762cc9b6a069",
-      "size": 821
+      "sha256": "2aff10789bd0585df987faa1ac6fba03b761fc78d27bb8a0936956356fa288ab",
+      "size": 835
     },
     {
       "path": "scripts/install_hooks.sh",
@@ -6580,8 +6580,8 @@
     },
     {
       "path": "tests/test_reconcile_fold_manifest.py",
-      "sha256": "8dd17b41fa81b64fce054a24822a581997dc2850fd3a4c47fbcd2c5cdb2fb845",
-      "size": 4973
+      "sha256": "fed35cbd395720377e66b4bf6b19319b0ab591242399d6b3a2774210f4b9c988",
+      "size": 4454
     },
     {
       "path": "tests/test_root.py",
@@ -7089,5 +7089,5 @@
       "size": 7871
     }
   ],
-  "reconciled_at": "2026-11-28T19:28:02Z"
+  "reconciled_at": "2026-11-29T12:41:26Z"
 }
