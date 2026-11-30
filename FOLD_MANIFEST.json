@@ -11,7 +11,7 @@
     "sources/pa_ra_onepagers",
     "sources/keystone_health"
   ],
-  "file_count": 1401,
+  "file_count": 1402,
   "files": [
     {
       "path": ".gitattributes",
@@ -517,6 +517,11 @@
       "path": "docs/release-v2026.11.28-postmortem.md",
       "sha256": "2bd634917d5b7b9e88786b3a5eff404692ef95c51f30d2011462eea68702bc75",
       "size": 9537
+    },
+    {
+      "path": "folded_scripts/2026-11-30/keystone_pa_folder.py",
+      "sha256": "f4cc0aeed5bcf2acaaf0121e1055bc1e84c00911fe293d0d031ba399210dde7c",
+      "size": 5157
     },
     {
       "path": "no_surprises_dispute_tracker.csv",
@@ -7019,5 +7024,5 @@
       "size": 7871
     }
   ],
-  "reconciled_at": "2026-11-29T13:04:13Z"
+  "reconciled_at": "2026-11-30T11:18:46Z"
 }
