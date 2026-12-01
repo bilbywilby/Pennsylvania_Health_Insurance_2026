@@ -11,7 +11,7 @@
     "sources/pa_ra_onepagers",
     "sources/keystone_health"
   ],
-  "file_count": 1664,
+  "file_count": 1660,
   "files": [
     {
       "path": ".flake8",
@@ -1934,11 +1934,6 @@
       "size": 19874
     },
     {
-      "path": "sources/Keystone_Health_downloadable_files/Pennsylvania Health Market Forensic Audit.pptx",
-      "sha256": "8c5158acf7fc1e8a053693b7ac3f1b1d9c919187f3127dab6e2af144e9f7dafb",
-      "size": 13906986
-    },
-    {
       "path": "sources/Keystone_Health_downloadable_files/Pennsylvania Medical Bill Defense Toolkit (1).pdf",
       "sha256": "ddb378db1baa35f2b60a1e7d1a82e18b290e2d3d30b72c7c99f29cd38c6508eb",
       "size": 156648
@@ -2682,11 +2677,6 @@
       "path": "sources/Pennsylvania_Health_Insurance_October_2026/NOVEMBER_2026_AUDIT_PROTOCOL-1.md",
       "size": 8396,
       "sha256": "f5ff5e71b1b0798d0dff3ee8a1d038de93b0444276f332b6802083abb786619d"
-    },
-    {
-      "path": "sources/Pennsylvania_Health_Insurance_October_2026/PA_Health_Audit_Oct2026_Rating_Area_OnePagers.zip",
-      "sha256": "62c8c4ee77163577e2671ec66d429135a1ff49ccc6cb1b6e85ae451f2d082539",
-      "size": 87279
     },
     {
       "path": "sources/Pennsylvania_Health_Insurance_October_2026/PA_RA1_2027_Market_Snapshot_Oct2026.pdf",
@@ -3534,11 +3524,6 @@
       "sha256": "fb93d68d0281028c2da368c20c256c1cd0254eda0189baaa2f6ff72688470977"
     },
     {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/Pennsylvania_Healthcare_August_2026-main (3).zip",
-      "sha256": "2ecf878a455811f4696c13cf30005efd3d6edf521b1bf329f196d7a27c238131",
-      "size": 393045
-    },
-    {
       "path": "sources/Pennsylvania_Healthcare_September_2026/Pennsylvania_Healthcare_July_2026-main.zip",
       "size": 3726292,
       "sha256": "7930cc962886d9d3e288fa91c2837c2cabfaf9e51192785ed5f0c59286fd9ecb"
@@ -3857,11 +3842,6 @@
       "path": "sources/Pennsylvania_Healthcare_September_2026/pa_crosswalk_data.pdf",
       "size": 26762,
       "sha256": "8a200652518c622f039e70be35d1344b7310f188b7d15cd77d8a1bae68c8d9f3"
-    },
-    {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/pennsylvania-health-insurance-audit-2026-main (1).zip",
-      "sha256": "cedae52f8f04df3ac474c6b745e0a2098a19802ef2edef39ad0222426468b120",
-      "size": 41824
     },
     {
       "path": "sources/Pennsylvania_Healthcare_September_2026/pennsylvania-health-insurance-audit-2026-main.zip",
@@ -8334,5 +8314,5 @@
       "size": 7871
     }
   ],
-  "reconciled_at": "2026-12-01T14:29:09Z"
+  "reconciled_at": "2026-12-01T14:40:45Z"
 }
