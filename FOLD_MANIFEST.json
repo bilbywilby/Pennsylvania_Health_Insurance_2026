@@ -11,8 +11,13 @@
     "sources/pa_ra_onepagers",
     "sources/keystone_health"
   ],
-  "file_count": 1402,
+  "file_count": 1336,
   "files": [
+    {
+      "path": ".flake8",
+      "sha256": "4e392df1f6d54b7ba6a71d02ee4a6f3cbc622d136ec0fa3f435165ffac1feb99",
+      "size": 130
+    },
     {
       "path": ".gitattributes",
       "sha256": "8977a454252e5b9a4b036925a0e32ddb610cdb5365903882969992e288a6262b",
@@ -87,6 +92,16 @@
       "path": "LICENSE",
       "sha256": "82882f4aaa503624c9a83d3f62ed38fedd2fb2034fefe91aee8df08b2d07a247",
       "size": 1067
+    },
+    {
+      "path": "MANIFEST.sha256",
+      "sha256": "7a0b11eaa26dc5f2a45cc77c7b8e4a0570036c207e9dc1b290fc1c8a2961b531",
+      "size": 218868
+    },
+    {
+      "path": "Makefile",
+      "sha256": "cd1c31501cc310a2378eb59b075ce74cad40958eeb2322a38e7d3116f38c0d2e",
+      "size": 297
     },
     {
       "path": "Pre-Launch Readiness Checklist for Legal & Ethical Compliance",
@@ -170,8 +185,8 @@
     },
     {
       "path": "addons/pa_addons/cross_validator.py",
-      "sha256": "492a291fb79b83e3133bc78ea100ec92ac6e3f854bf05e05b8b00f99481289ad",
-      "size": 4911
+      "sha256": "2b20b73403c21b3c8386b227b39b789192fc11b0b51c2dd8962973759a7e809b",
+      "size": 4921
     },
     {
       "path": "addons/pa_addons/deadlines.py",
@@ -220,8 +235,8 @@
     },
     {
       "path": "addons/pa_addons/scenario_router.py",
-      "sha256": "fe6bca64e9c90028ccda1199c6255409e96898d1e6b9495cd9e224bde740f19d",
-      "size": 2838
+      "sha256": "4dfaf7cf53490a5a0d3a9ba82ddb400377653868d4df5b1c48abe739cbe06d75",
+      "size": 2850
     },
     {
       "path": "addons/pyproject.toml",
@@ -264,79 +279,34 @@
       "size": 811
     },
     {
-      "path": "docs/attachments/Pennsylvania Medical Bill Defense Toolkit.docx",
+      "path": "docs/attachments/pennsylvania-medical-bill-defense-toolkit.docx",
       "sha256": "615ea7c04927376bb1970d15809fc02aca445bda99516ce8c8320c1a167445c4",
       "size": 17045
     },
     {
-      "path": "docs/pdfs/Add automated PDF conversion for the generated com....pdf",
+      "path": "docs/pdfs/add-automated-pdf-conversion-for-the-generated-com....pdf",
       "sha256": "4bb95f473457be6128bc4d3215cf408bc5ee750bc842a47cd8c5c2240f9c98df",
       "size": 119809
-    },
-    {
-      "path": "docs/pdfs/Dispatch Work-Orders Script.pdf",
-      "sha256": "8d19a2b6fc68a8f4c48d49de8169776c19590f9f4d7109d5ddd71ae90fe7ded0",
-      "size": 83747
-    },
-    {
-      "path": "docs/pdfs/Dispatcher with Sent Ledger.pdf",
-      "sha256": "be3e60cd3826171490a5988149983aa5c3f2060687bcbd7e8c74a4d3eb78abaa",
-      "size": 80619
-    },
-    {
-      "path": "docs/pdfs/Generate the template generator script for Pennsyl....pdf",
-      "sha256": "c0fcaf65f919ab78c8e388002de9e46dd0f6f873f3849dd959d1b1d277b969b3",
-      "size": 100188
-    },
-    {
-      "path": "docs/pdfs/Integrate the template generator into dispatch_wor....pdf",
-      "sha256": "0214ab8afa6216884b58bd917f7db029c09b5f998ba9dcd1722c8e2279927fa9",
-      "size": 119760
-    },
-    {
-      "path": "docs/pdfs/Keystone Forensic Navigator.pdf",
-      "sha256": "5d9929d4b145700b7992899046e69dfb0516ab10b5f08197a220348994240da5",
-      "size": 429912
-    },
-    {
-      "path": "docs/pdfs/Pennsylvania Medical Bill Defense Toolkit (1).pdf",
-      "sha256": "ddb378db1baa35f2b60a1e7d1a82e18b290e2d3d30b72c7c99f29cd38c6508eb",
-      "size": 156648
-    },
-    {
-      "path": "docs/pdfs/Pennsylvania Medical Bill Defense Toolkit (2).pdf",
-      "sha256": "f20e80cd3151836cf8d2cb0eb3ee0ba75fedd46c474b3e33ab4f44c009efa276",
-      "size": 141031
-    },
-    {
-      "path": "docs/pdfs/Pennsylvania Medical Bill Defense Toolkit.pdf",
-      "sha256": "e6c2a92e2cef7c351b1fc5ce8e9db9f57719c55f350bc97b3e7a41131786bb33",
-      "size": 194836
-    },
-    {
-      "path": "docs/pdfs/Pennsylvania Surprise Billing Verification.pdf",
-      "sha256": "27cd99c6da780a617ab4370659c9ff45c64bc9d29712695f6200cc10eda516dc",
-      "size": 252883
-    },
-    {
-      "path": "docs/pdfs/Section 7 Dispute Letter Template.pdf",
-      "sha256": "6b3c61a16078123eb91dab76da371e97b071f957a2e1da52a0e2903b5ae77c16",
-      "size": 84220
-    },
-    {
-      "path": "docs/pdfs/The panel's tally isn't a sound basis for the deci....pdf",
-      "sha256": "ff3b5a65b98257034d5aca3e4e3dd7e80c24bd8c2747dd6b88e0286b4ea00965",
-      "size": 140379
-    },
-    {
-      "path": "docs/pdfs/To move this from a standard software test suite t....pdf",
-      "sha256": "c37b8f36ed9eefbbf497819422dfad6364b1d2f371b65d546ef9ac501ede5f8d",
-      "size": 86106
     },
     {
       "path": "docs/pdfs/bootstrap_notices.pdf",
       "sha256": "b680d2a925d771e61bb7492aca5748d759ad346ff06ffc69af6a71596387dad9",
       "size": 47474
+    },
+    {
+      "path": "docs/pdfs/dispatch-work-orders-script.pdf",
+      "sha256": "8d19a2b6fc68a8f4c48d49de8169776c19590f9f4d7109d5ddd71ae90fe7ded0",
+      "size": 83747
+    },
+    {
+      "path": "docs/pdfs/dispatcher-with-sent-ledger.pdf",
+      "sha256": "be3e60cd3826171490a5988149983aa5c3f2060687bcbd7e8c74a4d3eb78abaa",
+      "size": 80619
+    },
+    {
+      "path": "docs/pdfs/generate-the-template-generator-script-for-pennsyl....pdf",
+      "sha256": "c0fcaf65f919ab78c8e388002de9e46dd0f6f873f3849dd959d1b1d277b969b3",
+      "size": 100188
     },
     {
       "path": "docs/pdfs/harden_v1_1.pdf",
@@ -347,6 +317,41 @@
       "path": "docs/pdfs/harden_v1_2.pdf",
       "sha256": "e3c338a715009d5f32c7dd9374a33e4e0c0aa0e9dc6530c6ec6650c09d4fbb84",
       "size": 19894
+    },
+    {
+      "path": "docs/pdfs/integrate-the-template-generator-into-dispatch_wor....pdf",
+      "sha256": "0214ab8afa6216884b58bd917f7db029c09b5f998ba9dcd1722c8e2279927fa9",
+      "size": 119760
+    },
+    {
+      "path": "docs/pdfs/keystone-forensic-navigator.pdf",
+      "sha256": "5d9929d4b145700b7992899046e69dfb0516ab10b5f08197a220348994240da5",
+      "size": 429912
+    },
+    {
+      "path": "docs/pdfs/pennsylvania-medical-bill-defense-toolkit.pdf",
+      "sha256": "e6c2a92e2cef7c351b1fc5ce8e9db9f57719c55f350bc97b3e7a41131786bb33",
+      "size": 194836
+    },
+    {
+      "path": "docs/pdfs/pennsylvania-surprise-billing-verification.pdf",
+      "sha256": "27cd99c6da780a617ab4370659c9ff45c64bc9d29712695f6200cc10eda516dc",
+      "size": 252883
+    },
+    {
+      "path": "docs/pdfs/section-7-dispute-letter-template.pdf",
+      "sha256": "6b3c61a16078123eb91dab76da371e97b071f957a2e1da52a0e2903b5ae77c16",
+      "size": 84220
+    },
+    {
+      "path": "docs/pdfs/the-panel-s-tally-isn-t-a-sound-basis-for-the-deci....pdf",
+      "sha256": "ff3b5a65b98257034d5aca3e4e3dd7e80c24bd8c2747dd6b88e0286b4ea00965",
+      "size": 140379
+    },
+    {
+      "path": "docs/pdfs/to-move-this-from-a-standard-software-test-suite-t....pdf",
+      "sha256": "c37b8f36ed9eefbbf497819422dfad6364b1d2f371b65d546ef9ac501ede5f8d",
+      "size": 86106
     },
     {
       "path": "docs/post-fold-audit.md",
@@ -582,16 +587,6 @@
       "path": "scripts/dispatch_work_orders.py",
       "sha256": "d96d59c8b6bda696c02cd61da04ca4c48e726260b9ff47e7247da3fbe0da5d8d",
       "size": 5251
-    },
-    {
-      "path": "scripts/dispatch_work_orders.py new",
-      "sha256": "85b560c2a11d23f2fd3230af8358a2c33dd13544a3cf052e59dbfcd9103f0411",
-      "size": 5585
-    },
-    {
-      "path": "scripts/dispatch_work_orders.py new 2",
-      "sha256": "1becb1198220fe6e2c4e3c3cb2cf55d8c573c4f493e603264a70be434990ef62",
-      "size": 3949
     },
     {
       "path": "scripts/fdcpa_freeze_bot.py",
@@ -980,8 +975,8 @@
     },
     {
       "path": "scripts/folded/pa_audit__scripts__full_audit.py",
-      "sha256": "57be68369f5479e5822cc9279d1599b367d9e0116e7dc9a4737bbae401530d53",
-      "size": 20467
+      "sha256": "8aab376ed42e3531379885d3bdbe6ad8a20ee2b506269b4353f236d05a06799d",
+      "size": 20638
     },
     {
       "path": "scripts/folded/pa_audit__src__pa_audit____main__.py",
@@ -1064,26 +1059,6 @@
       "size": 2745
     },
     {
-      "path": "scripts/folded/pa_health_repos___extracted_sept2026__Ez_Brand-main_(4)__Ez_Brand-main__DevHound.json",
-      "sha256": "6b0222bc7f318f4d8a3804c3f60ede48fb93601a901272dd3d592528f089afb9",
-      "size": 4153
-    },
-    {
-      "path": "scripts/folded/pa_health_repos___extracted_sept2026__Ez_Brand-main_(4)__Ez_Brand-main__Pond_Funding.json",
-      "sha256": "fafaad769a831aa93db8577d4609bdf48a8946095c393b4a99d030ac39b1c6c6",
-      "size": 12872
-    },
-    {
-      "path": "scripts/folded/pa_health_repos___extracted_sept2026__Ez_Brand-main_(4)__Ez_Brand-main__universal-foss-funding-template.json",
-      "sha256": "afc76053002dcb3afecd73a65dd8ed61cf18e6c564d276c563ff81ee9c921494",
-      "size": 10860
-    },
-    {
-      "path": "scripts/folded/pa_health_repos___extracted_sept2026__Pennsylvania_Healthcare_August_2026-main_(2)__Pennsylvania_Healthcare_August_2026-main__.github__workflows__mdbook.yml",
-      "sha256": "ffd6e24578593afa41c27898770ed2805915934ba5fea145c277eeb0431a066d",
-      "size": 1652
-    },
-    {
       "path": "scripts/folded/pa_health_repos___extracted_sept2026__equicare-public-healthcare-equity-utility-main__equicare-public-healthcare-equity-utility-main__package.json",
       "sha256": "6a2a0ccfde1f38fe9ba2dca2bc33a7e45e536208a2ee55fa7a0dd61e6373766e",
       "size": 3552
@@ -1119,71 +1094,6 @@
       "size": 851
     },
     {
-      "path": "scripts/folded/pa_health_repos___extracted_sept2026__pennsylvania-health-insurance-audit-2026-main_(1)__pennsylvania-health-insurance-audit-2026-main__HANDOVER.json",
-      "sha256": "1f7a003eadfd82bc115b51f5c61125cd837e8421e09461df865cbb3d42677c78",
-      "size": 1732
-    },
-    {
-      "path": "scripts/folded/pa_health_repos___extracted_sept2026__pennsylvania-health-insurance-audit-2026-main_(1)__pennsylvania-health-insurance-audit-2026-main__bootstrap__00_run_all.sh",
-      "sha256": "816ddb357112a88fa14b0bd18870338400f334efaad002c40a26a4a61600fb40",
-      "size": 273
-    },
-    {
-      "path": "scripts/folded/pa_health_repos___extracted_sept2026__pennsylvania-health-insurance-audit-2026-main_(1)__pennsylvania-health-insurance-audit-2026-main__bootstrap__03_validate_csvs.py",
-      "sha256": "7edd1688448c1efaeebeb5b3ce1642401ac5c57b6689274c035aa6352ca5c1c2",
-      "size": 2164
-    },
-    {
-      "path": "scripts/folded/pa_health_repos___extracted_sept2026__pennsylvania-health-insurance-audit-2026-main_(1)__pennsylvania-health-insurance-audit-2026-main__bootstrap__04_audit.py",
-      "sha256": "83738328e341842ff171812466ce6f3d74f98a8f91a7ee580c142769de8d8b4d",
-      "size": 9467
-    },
-    {
-      "path": "scripts/folded/pa_health_repos___extracted_sept2026__pennsylvania-health-insurance-audit-2026-main_(1)__pennsylvania-health-insurance-audit-2026-main__bootstrap__05_ingest_carrier_extensions.py",
-      "sha256": "acd64258671d9c728fc2b16c9127665040672a7a47ed468db3c5b26140162a5b",
-      "size": 12571
-    },
-    {
-      "path": "scripts/folded/pa_health_repos___extracted_sept2026__pennsylvania-health-insurance-audit-2026-main_(1)__pennsylvania-health-insurance-audit-2026-main__scripts__generate_figures.py",
-      "sha256": "bc65cdc1c68139e510f720dea32f7e84052f92279aeb7670c022e590c7bf9b98",
-      "size": 5342
-    },
-    {
-      "path": "scripts/folded/pa_health_repos___extracted_sept2026__pennsylvania-health-insurance-audit-2026-main_(1)__pennsylvania-health-insurance-audit-2026-main__scripts__schema_reconciliation.py",
-      "sha256": "92f653f9a2dd40ee339294ce49045589083d736358fb8a31db0475473a920c8e",
-      "size": 15995
-    },
-    {
-      "path": "scripts/folded/pa_health_repos___extracted_sept2026__pennsylvania-health-insurance-audit-2026-main_(1)__pennsylvania-health-insurance-audit-2026-main__scripts__synthetic_pa.py",
-      "sha256": "b5aeeb5db42b0e69bd4c073571f1ad6677f5288755fd89640289a51979f36e3e",
-      "size": 3143
-    },
-    {
-      "path": "scripts/folded/pa_health_repos___extracted_sept2026__pennsylvania-health-insurance-audit-2026-main_(1)__pennsylvania-health-insurance-audit-2026-main__tests__fixtures__run_fixtures.sh",
-      "sha256": "724dcc2b6a8b28d63444968b1c95b2678c61bba750e4e44fe0f86da862015e07",
-      "size": 1073
-    },
-    {
-      "path": "scripts/folded/pa_health_repos___extracted_sept2026__pennsylvania-health-insurance-audit-2026-main_(1)__pennsylvania-health-insurance-audit-2026-main__tests__test_audit_integration.py",
-      "sha256": "f19a473f9086aeadfbcf5ad54f6577c6363876c52dfe0cf0c5e2511235b99727",
-      "size": 9297
-    },
-    {
-      "path": "scripts/folded/pa_health_repos___extracted_sept2026__pennsylvania-health-insurance-audit-2026-main_(1)__pennsylvania-health-insurance-audit-2026-main__tests__test_carrier_ingestion_integration.py",
-      "sha256": "d972444d32c2c1693990b420f6bf9c9ea935af0d4315c2e1fb07097da2c78260",
-      "size": 10348
-    },
-    {
-      "path": "scripts/folded/pa_health_repos___extracted_sept2026__pennsylvania-health-insurance-audit-2026-main_(1)__pennsylvania-health-insurance-audit-2026-main__tests__test_schema_reconciliation.py",
-      "sha256": "263033d730bcedf24d0163a842cd9d04d38015ff165b2883593b5c8e059a8ead",
-      "size": 7574
-    },
-    {
-      "path": "scripts/folded/pa_health_repos___extracted_sept2026__pennsylvania-health-insurance-audit-2026-main_(1)__pennsylvania-health-insurance-audit-2026-main__tests__test_synthetic_pa.py",
-      "sha256": "44e6a747cc9ccfa67a230c869ec9b9040a2718a531518e1aef7389288157467c",
-      "size": 2849
-    },
-    {
       "path": "scripts/folded/pa_health_repos___extracted_sept2026__statuspulse-service-health-incident-reporting-dashboard-beta-main__statuspulse-service-health-incident-reporting-dashboard-beta-main__package.json",
       "sha256": "576f83a24029e505c352de389de939c31d71d2aeddcf30e307cfb4cf78c492fc",
       "size": 3519
@@ -1210,13 +1120,13 @@
     },
     {
       "path": "scripts/generate_notices.py",
-      "sha256": "87eae7186688e2f917de389cf8998c825350bc8efcc44f18a7b89a05dfb31a8e",
-      "size": 7330
+      "sha256": "616d96f12731d91be726a18afa9ef42c0bbdd85e3c88830086076f4262d86c8f",
+      "size": 7357
     },
     {
       "path": "scripts/harden_permissions.py",
-      "sha256": "aa2d1e2397c68672c286a4fa651ab2c65851c85079ad1ecac108a5987f078a05",
-      "size": 1419
+      "sha256": "8821fe9dce85af341be85e2b6127e9a3ae8ce2cd9f83604f0fe5c4f6c0b46f41",
+      "size": 1492
     },
     {
       "path": "scripts/harden_v1_1.sh",
@@ -1245,8 +1155,8 @@
     },
     {
       "path": "scripts/medical_debt_cms.py",
-      "sha256": "3690c29cd9256a106a853efbc251b791c7caab0ab71e81f33573ba26841d1f59",
-      "size": 6802
+      "sha256": "1485b19992e6c6377bf363c67ab8da0d9677fbeccdeae7b56646dc5a42127bbe",
+      "size": 6814
     },
     {
       "path": "scripts/merge_green_prs.sh",
@@ -1257,6 +1167,11 @@
       "path": "scripts/refresh_manifest.sh",
       "sha256": "a5d96da6e2c762b44ae573c24e9eae82462445b542238672ccaa9df63376dcd8",
       "size": 181
+    },
+    {
+      "path": "scripts/repo_verify.py",
+      "sha256": "686c1661b3d55ac6d6eba5cfc9ffc6312a7cc6fc6b24e5d11d96d1491ee762aa",
+      "size": 4730
     },
     {
       "path": "scripts/smoke_keystone_sync.sh",
@@ -1304,9 +1219,14 @@
       "size": 24817
     },
     {
+      "path": "sources/Keystone_Health/.github/workflows/greetings.yml",
+      "sha256": "f12d02a8ddde0c9ce4c2317b40105d7f66b364ce366d63ace59f166f8934e0ca",
+      "size": 354
+    },
+    {
       "path": "sources/Keystone_Health/.gitignore",
-      "size": 226,
-      "sha256": "dad21344f92518c6a956bccbdd3210917a9d14f5e4795a34f594259dd7f384f6"
+      "size": 14,
+      "sha256": "4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97"
     },
     {
       "path": "sources/Keystone_Health/0002-atomic-citation-discipline.md",
@@ -1349,11 +1269,6 @@
       "sha256": "9c74920f78a2f79cd9b6a769af7be5aed0b8006fbd17f189b09394af94a5b843"
     },
     {
-      "path": "sources/Keystone_Health/README.md",
-      "size": 6061,
-      "sha256": "bbd4ce1809be909cf21588e92acf178c67e29ac23ec069a767255f8db06875dc"
-    },
-    {
       "path": "sources/Keystone_Health/References.md",
       "size": 14677,
       "sha256": "18bface107cc162d619c0118671a86daa31a6b789d8f71e4eb42df6aa3fd9084"
@@ -1394,9 +1309,9 @@
       "sha256": "61b33e7c623526103b654c58bc5a4df5ba948069e83eb72f9bbee14d136f254c"
     },
     {
-      "path": "sources/Keystone_Health/javascript/README.md",
-      "size": 660,
-      "sha256": "a87bfcd58c53e2dea1c785de89e5803baecd43b48d14ed8a116bd0a3c7ca296a"
+      "path": "sources/Keystone_Health/javascript/javascript-readme.md",
+      "sha256": "a87bfcd58c53e2dea1c785de89e5803baecd43b48d14ed8a116bd0a3c7ca296a",
+      "size": 660
     },
     {
       "path": "sources/Keystone_Health/javascript/todo.html",
@@ -1407,6 +1322,11 @@
       "path": "sources/Keystone_Health/javascript/yarn.lock",
       "size": 1820,
       "sha256": "c46174cef13307f86f051c665027e50394d71dbe8124a08fa485b7086cc79ed4"
+    },
+    {
+      "path": "sources/Keystone_Health/keystone-health-readme.md",
+      "sha256": "bbd4ce1809be909cf21588e92acf178c67e29ac23ec069a767255f8db06875dc",
+      "size": 6061
     },
     {
       "path": "sources/Keystone_Health/pa-insurance-sources-appendix.md",
@@ -1431,7 +1351,7 @@
     {
       "path": "sources/Keystone_Health/runbook/ROLLBACK_MATRIX.md",
       "size": 7726,
-      "sha256": "51e2aebda3ca1726270ea39f701b743fcae87722761b7e6691b9ab0fceb4fc91"
+      "sha256": "3869a783e1b0b2ded8fd9778801fbad1c37ec35694c77c831a7178946dfa1611"
     },
     {
       "path": "sources/Keystone_Health/termux_keystone_health",
@@ -1440,8 +1360,8 @@
     },
     {
       "path": "sources/Keystone_Health/validate_audit.py",
-      "size": 8313,
-      "sha256": "f0a2d71beb20a4bd006a2f9ca758895004fa895887aa1b574a7ed45fe9cd3e3c"
+      "size": 5580,
+      "sha256": "90b809e2c4376d39103ac1811ae670c783717b1ffb981efe609eba2f349e57a3"
     },
     {
       "path": "sources/Keystone_Health_November_2026/.gitattributes",
@@ -1464,11 +1384,6 @@
       "sha256": "ba8d0d957c59aa75f959911189147adb4df9b0f1922920b681695de0248f8fee"
     },
     {
-      "path": "sources/Keystone_Health_November_2026/HANDOVER.json",
-      "size": 13430,
-      "sha256": "5afd6fe1fae03d5f683195d90620d963d9e3faa60dd461b0bb9c3f6bd439ff97"
-    },
-    {
       "path": "sources/Keystone_Health_November_2026/MANIFEST.sha256",
       "size": 4732,
       "sha256": "4dfab1d714db6c0e2b91e5067dffe823abbe0ebddb64cff24d3dd88c7f7abfbc"
@@ -1479,11 +1394,6 @@
       "sha256": "d1f25e386586e64023fb44429d132148e01f599944d30c0a1cfc0d7729499b61"
     },
     {
-      "path": "sources/Keystone_Health_November_2026/README.md",
-      "size": 3660,
-      "sha256": "071a2f3a402984c9535b5212cacba2ce523961bdfa68739539b91acd7256cef2"
-    },
-    {
       "path": "sources/Keystone_Health_November_2026/REVIEW_OF_SUBMITTED_DRAFT.md",
       "size": 6893,
       "sha256": "d7b8d972730b4ac475de96047e06dabbbaec7385d28311e442539ee222f3cd7c"
@@ -1492,11 +1402,6 @@
       "path": "sources/Keystone_Health_November_2026/SSOT.md",
       "size": 3350,
       "sha256": "d1bd835cc6b0197066b3ac9c66a063bc96c4a9f80381cc27775683d5b3998150"
-    },
-    {
-      "path": "sources/Keystone_Health_November_2026/VERSION",
-      "size": 13,
-      "sha256": "95a424c126a3e52548f2841dbce88902228319addd31d94a66cb56a2952135cd"
     },
     {
       "path": "sources/Keystone_Health_November_2026/build_area_tables.py",
@@ -1564,11 +1469,6 @@
       "sha256": "66129b6b3250ec4b5065c45b4a1fcb3d527df2033ba93ce0d300078dc3689107"
     },
     {
-      "path": "sources/Keystone_Health_November_2026/generate_handover.py",
-      "size": 13104,
-      "sha256": "9316d483d2e25e4edb7906b4f110be5029df90d0e6eeef7a81554e6e5a62368d"
-    },
-    {
       "path": "sources/Keystone_Health_November_2026/hash_manifest.py",
       "size": 872,
       "sha256": "e7e49c2f615442c597dc287f30d3fecd19fc7115477cca2125149dcc9dd73db1"
@@ -1577,6 +1477,26 @@
       "path": "sources/Keystone_Health_November_2026/key_dates.csv",
       "size": 1478,
       "sha256": "61f334d3b62cef518d9e3bffa0c5f10b0260ee4634b7c8d1322d0a695ceecb2d"
+    },
+    {
+      "path": "sources/Keystone_Health_November_2026/keystone-health-november-2026-generate-handover.py",
+      "sha256": "9316d483d2e25e4edb7906b4f110be5029df90d0e6eeef7a81554e6e5a62368d",
+      "size": 13104
+    },
+    {
+      "path": "sources/Keystone_Health_November_2026/keystone-health-november-2026-handover.json",
+      "sha256": "5afd6fe1fae03d5f683195d90620d963d9e3faa60dd461b0bb9c3f6bd439ff97",
+      "size": 13430
+    },
+    {
+      "path": "sources/Keystone_Health_November_2026/keystone-health-november-2026-readme.md",
+      "sha256": "071a2f3a402984c9535b5212cacba2ce523961bdfa68739539b91acd7256cef2",
+      "size": 3660
+    },
+    {
+      "path": "sources/Keystone_Health_November_2026/keystone-health-november-2026-version.txt",
+      "sha256": "95a424c126a3e52548f2841dbce88902228319addd31d94a66cb56a2952135cd",
+      "size": 13
     },
     {
       "path": "sources/Keystone_Health_November_2026/oop_limits.csv",
@@ -1695,68 +1615,8 @@
     },
     {
       "path": "sources/Keystone_Health_downloadable_files/.github/workflows/cit.yml",
-      "size": 895,
-      "sha256": "15c251a863c644eb70f175136ee0f23b38aaca4ec7c454bff60ad0a474d88867"
-    },
-    {
-      "path": "sources/Keystone_Health_downloadable_files/CONTRIBUTING.md",
-      "size": 9461,
-      "sha256": "ee01e820ab00e0f6e6accf26f5c68b50ada9d1c0cb30a699ad5339606d68dbd4"
-    },
-    {
-      "path": "sources/Keystone_Health_downloadable_files/Compliance Reference Framework.txt",
-      "size": 20831,
-      "sha256": "6a74583b607b94387cb05ca45cdbf3ce266e5bb61d0440eb3958886e6a3090f8"
-    },
-    {
-      "path": "sources/Keystone_Health_downloadable_files/EXHIBIT C: FAIR MARKET VALUE (FMV) BENCHMARK CALCULATION SHEET.txt",
-      "size": 4443,
-      "sha256": "3ed936c4390ed9930086baf4853c863d4810fb12e14c3ab23cce515d27481550"
-    },
-    {
-      "path": "sources/Keystone_Health_downloadable_files/Escalation Workflow Overview for denied dispute escalation.md",
-      "size": 10262,
-      "sha256": "8161494404937317a5a3bd6305cc54e1b841d5234ac8f8d3d80d4b29b9fd310c"
-    },
-    {
-      "path": "sources/Keystone_Health_downloadable_files/Executive_Summary.md",
-      "size": 4096,
-      "sha256": "e058832ce278db212a0413439c43e71970cbe168e21c1b274f38ecbee80c07c2"
-    },
-    {
-      "path": "sources/Keystone_Health_downloadable_files/FCEUA/.pdfUTPCPL Collection Agency Escalation Letter",
-      "size": 7499,
-      "sha256": "6485a25266d2cf1309391df2e1a9df72439689de9f9993cf043ffc8af1fcaca2"
-    },
-    {
-      "path": "sources/Keystone_Health_downloadable_files/GOVERANCE.md",
-      "size": 4418,
-      "sha256": "1f0023c059f947d1c04185ca72f039a9c26b36d211ecf24a18b312ea2f1060af"
-    },
-    {
-      "path": "sources/Keystone_Health_downloadable_files/HANDOVER.json",
-      "size": 11534,
-      "sha256": "fb6b04fc94c75f052c855ee7216b5e17091dadc3636cd5919acb24eb6a1b23b3"
-    },
-    {
-      "path": "sources/Keystone_Health_downloadable_files/HANDOVER.md",
-      "size": 22807,
-      "sha256": "bb9c58b81979fcb9b6de96834b728be0f7d424a5e9f9ef7a5f6eb33b75c723d7"
-    },
-    {
-      "path": "sources/Keystone_Health_downloadable_files/Hardened Python Date Mathematics & SOL Engine.md",
-      "size": 57732,
-      "sha256": "532c2195c27ff54dcb8ae7f5d4ca3e338b4d4aec0adc0474714f73403595629c"
-    },
-    {
-      "path": "sources/Keystone_Health_downloadable_files/Insurance Carrier Companion Letter.txt",
-      "size": 5988,
-      "sha256": "2cb9eea7bce3b578891472e89821ba3a15c2aea3bedcec8af1d380781a973b47"
-    },
-    {
-      "path": "sources/Keystone_Health_downloadable_files/Keystone_Health_Portal.html",
-      "size": 65001,
-      "sha256": "c1885f90788cfd5db1e9f925c4a4f6baa1b15c883f254ed5871d0e656c23eaab"
+      "size": 925,
+      "sha256": "481e9e3ef3aabf5b127595d1a0d364eff98d927e96599229eef49bd626f10a17"
     },
     {
       "path": "sources/Keystone_Health_downloadable_files/NOTICE OF STATUTORY DISPUTE AND DEMAND FOR RESCISSION.txt",
@@ -1764,59 +1624,29 @@
       "sha256": "321ab4b3fc8291b90ecbfa6998ad1f22d7fdc1a64cb452c3bb3ef22cccd0c17b"
     },
     {
-      "path": "sources/Keystone_Health_downloadable_files/PA Case Law on Statute of Limitations Restarts a Pennsylvania case law governing 42 Pa.C.S. \u00a7 5525(a)",
-      "size": 12933,
-      "sha256": "23b73df2e490245dbff83ae026fa654f8694930a6a000dae7c7182c9012be148"
-    },
-    {
       "path": "sources/Keystone_Health_downloadable_files/PENNSYLVANIA INSURANCE DEPARTMENT (PID) COMPLAINT & EXTERNAL REVIEW.txt",
-      "size": 6314,
-      "sha256": "db7adfa37b64e22fe747d3ad203b850d2083f962969f5a375fa67331d8e847d7"
+      "size": 6344,
+      "sha256": "bd05717c4f287fdb431a9f2a3009936949765a72cb4bd82ad8c6a172179638e4"
     },
     {
-      "path": "sources/Keystone_Health_downloadable_files/Panel Evaluation Report.md",
-      "size": 6019,
-      "sha256": "7f4e2197f923c403a59031f562b7194e5422fe1eb1214e5ceb6652a878af2b48"
+      "path": "sources/Keystone_Health_downloadable_files/Pennsylvania Medical Bill Defense Toolkit (1).pdf",
+      "sha256": "ddb378db1baa35f2b60a1e7d1a82e18b290e2d3d30b72c7c99f29cd38c6508eb",
+      "size": 156648
     },
     {
-      "path": "sources/Keystone_Health_downloadable_files/Pennsylvania Medical Debt Defense Master Framework (Rev 05 Nov 2026).md",
-      "size": 37809,
-      "sha256": "f9ea4f4a5e42194b8d9200a1cf83889df391cc1c10922c77baf6094b03b1e8a1"
-    },
-    {
-      "path": "sources/Keystone_Health_downloadable_files/Provider Escalation & Administrative Hold Demand (Post-Rejection).md",
-      "size": 3655,
-      "sha256": "7d2fc0375adec2b9f2e1c0c445bebcf3cbff5e4e41e6ce7e533d2af365c46d5f"
-    },
-    {
-      "path": "sources/Keystone_Health_downloadable_files/README.md",
-      "size": 246196,
-      "sha256": "ddfcfe08df222e979c96d620ebece599c335855b9a85f1f589c53097c685ee64"
+      "path": "sources/Keystone_Health_downloadable_files/Pennsylvania Medical Bill Defense Toolkit (2).pdf",
+      "sha256": "f20e80cd3151836cf8d2cb0eb3ee0ba75fedd46c474b3e33ab4f44c009efa276",
+      "size": 141031
     },
     {
       "path": "sources/Keystone_Health_downloadable_files/SECTION 501(r) FINANCIAL ASSISTANCE POLICY (FAP) DEMAND & ECA STOP.txt",
-      "size": 5548,
-      "sha256": "f3ea6ac89f4c168e2401452c80b4228f8ec65cdd69ad854652ec0a1705bcb407"
+      "size": 5586,
+      "sha256": "bc3410ce8e317608a974702e1961cb804ababd24a036448d805a836a7bb0b5cc"
     },
     {
-      "path": "sources/Keystone_Health_downloadable_files/THE ASYMMETRIC GUIDE: Pennsylvania Medical Debt Protection.md",
-      "size": 22439,
-      "sha256": "8f9748ef07e3828b95047957ce67d9ebc05bebb88579b2f6b827ac262eb705b1"
-    },
-    {
-      "path": "sources/Keystone_Health_downloadable_files/THREE THINGS THAT CAN HARM YOUR CASE.txt",
-      "size": 1242,
-      "sha256": "4a871175bbb692fe468d164d475cdcff6eb81edcb45ff83611c904b440718e5c"
-    },
-    {
-      "path": "sources/Keystone_Health_downloadable_files/TROUBLESHOOTING.md",
-      "size": 213964,
-      "sha256": "2dffbe54d78a65fdb209568d27df1251ed8baf3235efc33f808fa1cfa518e81e"
-    },
-    {
-      "path": "sources/Keystone_Health_downloadable_files/Test Suite.md",
-      "size": 16294,
-      "sha256": "e4665600403987d70f064b4e72247ffe5c840105718e5509d4c0c093fa185f81"
+      "path": "sources/Keystone_Health_downloadable_files/calculation for CPT code 99214 (Office/outpatient visit for an established patient, requiring moderate medical decision-making or 30\u201339 total minutes) in Pennsylvania for 2026.txt",
+      "sha256": "b18375b2963930e37b50a0c170ce4bfab734ee52dc0b02e48f08e34b93a44bac",
+      "size": 2661
     },
     {
       "path": "sources/Keystone_Health_downloadable_files/data/debts.json",
@@ -1824,34 +1654,54 @@
       "sha256": "c2f4e204c5f88dad1df14871fe0de0119656dea95c66e319ef3905082394cf72"
     },
     {
+      "path": "sources/Keystone_Health_downloadable_files/github/workflows/python-ci.yml",
+      "sha256": "f70f530d22a29cce2d4aae76c1382faa79bfdb6af5e6c5a3a8240ac84151a2da",
+      "size": 1124
+    },
+    {
+      "path": "sources/Keystone_Health_downloadable_files/keystone-health-downloadable-files-handover.json",
+      "sha256": "fb6b04fc94c75f052c855ee7216b5e17091dadc3636cd5919acb24eb6a1b23b3",
+      "size": 11534
+    },
+    {
+      "path": "sources/Keystone_Health_downloadable_files/keystone-health-downloadable-files-handover.md",
+      "sha256": "128f0b143486f519e2b907c8a7695714a5f385dc5cdca69e2b960c5c68f32ba9",
+      "size": 22825
+    },
+    {
+      "path": "sources/Keystone_Health_downloadable_files/keystone-health-downloadable-files-readme.md",
+      "sha256": "9314325605cc50451cc3e30291e3544cc5738522867d40501b8d52e01252c340",
+      "size": 246401
+    },
+    {
       "path": "sources/Keystone_Health_downloadable_files/schema/dispute_template_escalation.schema.json",
       "size": 2289,
       "sha256": "9286510fa583352874e56115b1f418af0a0efc78042624fff91ce230b0ef4051"
     },
     {
-      "path": "sources/Keystone_Health_downloadable_files/scripts/validate_environment.py",
-      "size": 4708,
-      "sha256": "126640b2008019cea3ca1a8bab562541600d349a9df0e1d8293e718dcfee8598"
+      "path": "sources/Keystone_Health_downloadable_files/scripts/dispatch_work_orders.py new",
+      "sha256": "85b560c2a11d23f2fd3230af8358a2c33dd13544a3cf052e59dbfcd9103f0411",
+      "size": 5585
     },
     {
-      "path": "sources/Keystone_Health_downloadable_files/scripts/verify_deployment.sh",
-      "size": 4200,
-      "sha256": "23ed3b43b915da8891b613ce2050d845ee545f06cd4fd0067442e556b5c4cfb5"
+      "path": "sources/Keystone_Health_downloadable_files/scripts/dispatch_work_orders.py new 2",
+      "sha256": "1becb1198220fe6e2c4e3c3cb2cf55d8c573c4f493e603264a70be434990ef62",
+      "size": 3949
     },
     {
-      "path": "sources/Keystone_Health_downloadable_files/ship_nsa_dispute_kit.sh",
-      "size": 12044,
-      "sha256": "63f017b4f696b4a79fb2217729f26711108f8b26e071d4aeace4a07c1017a2b2"
+      "path": "sources/Keystone_Health_downloadable_files/scripts/generate_notices.py",
+      "sha256": "87eae7186688e2f917de389cf8998c825350bc8efcc44f18a7b89a05dfb31a8e",
+      "size": 7330
     },
     {
-      "path": "sources/Keystone_Health_downloadable_files/sources-by-document.md",
-      "size": 24773,
-      "sha256": "1bf30f961d2126dec68d4b6bc95bd7deb0d76d144c9abdcaf00c5faad73ea6d9"
+      "path": "sources/Keystone_Health_downloadable_files/scripts/harden_permissions.py",
+      "sha256": "aa2d1e2397c68672c286a4fa651ab2c65851c85079ad1ecac108a5987f078a05",
+      "size": 1419
     },
     {
-      "path": "sources/Keystone_Health_downloadable_files/template_dispute_letter",
-      "size": 5190,
-      "sha256": "07fd15514cd3b3be511eda1724031231c08d90f6d6a8efede9596e522187cff6"
+      "path": "sources/Keystone_Health_downloadable_files/scripts/medical_debt_cms.py",
+      "sha256": "3690c29cd9256a106a853efbc251b791c7caab0ab71e81f33573ba26841d1f59",
+      "size": 6802
     },
     {
       "path": "sources/Keystone_Health_downloadable_files/tests/conftest.py",
@@ -1874,14 +1724,19 @@
       "sha256": "512ea076fee8133c8078cbe9b95ae91fb8b826c50666b670cb27611aa041cf28"
     },
     {
-      "path": "sources/Pennsylvania_Health_Insurance_November_2026/HANDOVER.json",
-      "size": 14592,
-      "sha256": "22552ff50363f2f06abaee9a194b92a44be3d525ee9b3f96ceddd49c75db5f7b"
+      "path": "sources/Pennsylvania_Health_Insurance_November_2026/.github/workflows/ci.yml",
+      "sha256": "0dacdc46154475aa8934dd07b59293b8438ca2ab43507e3f547eec017d382c28",
+      "size": 574
     },
     {
       "path": "sources/Pennsylvania_Health_Insurance_November_2026/MANIFEST.sha256",
       "size": 7734,
       "sha256": "6a6638f3aea9cbb04516f85837baed0c0f71cadde2a5ea32dacf2f6ed56e6ad6"
+    },
+    {
+      "path": "sources/Pennsylvania_Health_Insurance_November_2026/pennsylvania-health-insurance-november-2026-handover.json",
+      "sha256": "287f5d2b51765799ce750250601569671303ef4c5d484bde4bf936d6a416a236",
+      "size": 14624
     },
     {
       "path": "sources/Pennsylvania_Health_Insurance_November_2026/reconciliation/RECONCILIATION_SUMMARY.md",
@@ -1994,11 +1849,6 @@
       "sha256": "1c26d273c8d482497a104f75ff3c7adce0c9671aeb5979e01ed2b4dc798b69b1"
     },
     {
-      "path": "sources/Pennsylvania_Health_Insurance_October_2026/README.md",
-      "size": 153390,
-      "sha256": "28b3d8a287d75c4b0d39b49a6b8ece0bace70e19af2593729b79b3c1a6043c82"
-    },
-    {
       "path": "sources/Pennsylvania_Health_Insurance_October_2026/SECURITY.md",
       "size": 647,
       "sha256": "69d608bc6aa4544dd6a87f19bb11bd5c68d64e902578686ada66928bc8b3bdd0"
@@ -2014,6 +1864,11 @@
       "sha256": "cece837f07beedc92400250aabeb975e57d6ac8ce679e418b3987e7157566e5e"
     },
     {
+      "path": "sources/Pennsylvania_Health_Insurance_October_2026/pennsylvania-health-insurance-october-2026-readme.md",
+      "sha256": "28b3d8a287d75c4b0d39b49a6b8ece0bace70e19af2593729b79b3c1a6043c82",
+      "size": 153390
+    },
+    {
       "path": "sources/Pennsylvania_Healthcare_September_2026/# Appendix- Verified Data Sources \u2014 Pennsylvania H....pdf",
       "size": 73432,
       "sha256": "d248ad605392d892902860816ddf4bc4817d174d416b58646eb6581d21395cd4"
@@ -2027,21 +1882,6 @@
       "path": "sources/Pennsylvania_Healthcare_September_2026/### PA.txt",
       "size": 7403,
       "sha256": "a09ff7d8ad4abefe8d0454929f0d129957977c11ceda4de13519dfcfc8f7fc4f"
-    },
-    {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/--- PA ACA (6).txt",
-      "size": 26041,
-      "sha256": "426fa2604150a4981d6c65d5ac6fdcc91fb39b1a698b972b5a6d80a8e40f2744"
-    },
-    {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/--- PA ACA (7).txt",
-      "size": 12200,
-      "sha256": "4de5597033a493041e7e49e9166ac5f2552095a9d9ecf00f584beba3af8550b1"
-    },
-    {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/--- PA ACA (9).txt",
-      "size": 23976,
-      "sha256": "ac7ab49933f5387b16e1bc8a7a379683639f4473662ac541506de4b871468b5d"
     },
     {
       "path": "sources/Pennsylvania_Healthcare_September_2026/--- PARSes.txt",
@@ -2109,11 +1949,6 @@
       "sha256": "ee60a00e3c5cea664d815e118fb4810a04848777e14b5bffeaa3fc80c2898cda"
     },
     {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/02_crosswalk (1).pdf",
-      "size": 16572,
-      "sha256": "cfd08283770eb401e64c773735513f18a52cad3d00a216feb31d41af8d1729d4"
-    },
-    {
       "path": "sources/Pennsylvania_Healthcare_September_2026/02_crosswalk.py",
       "size": 4991,
       "sha256": "57573d7048daf842ae4787b01a58619fe095c40a5cb97367c9731f5a5e184cc4"
@@ -2132,11 +1967,6 @@
       "path": "sources/Pennsylvania_Healthcare_September_2026/05_ingest_carrier_extensions.py",
       "size": 12581,
       "sha256": "6abc67fd21a5f83bc2405109ad58fbb71eaaad2a81fddad43dca027bb0d148a4"
-    },
-    {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/06_provenance_gate (1).pdf",
-      "size": 34129,
-      "sha256": "6475c986c5ec561ec83e3c46a0e68fa59a61444807a604910ad584744e31d129"
     },
     {
       "path": "sources/Pennsylvania_Healthcare_September_2026/06_provenance_gate.pdf",
@@ -2519,26 +2349,6 @@
       "sha256": "463d467eba9a9766315e3bbf046d5d5ff6c0bcdf7e2d40cce55e6185f1bd781f"
     },
     {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/Drop your (1).txt",
-      "size": 34726,
-      "sha256": "5efeaf30b1cffb7eabe6299997df9afbad1631dabb5141a3c9aaa97f206d5631"
-    },
-    {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/Excellent (1).txt",
-      "size": 4090,
-      "sha256": "19ff07437abeb8262fe0af5583db4242cbf965f6a446e5618f83a03f07a08f2e"
-    },
-    {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/Ez_Brand-main (4).zip",
-      "size": 456540,
-      "sha256": "2dcf0866fbf01a895d6eb43924e85fb294100795638d52690f678f59a12d8842"
-    },
-    {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/Filing Loader Test Suite (2).py",
-      "size": 2275,
-      "sha256": "fb90f59c51252b70bd0c7eddc8e8becc6b45dfc475baa557841ed0e1dcbda544"
-    },
-    {
       "path": "sources/Pennsylvania_Healthcare_September_2026/Filing Loader Test Suite.py",
       "size": 1822,
       "sha256": "d4bcc7b2bde4e4a92db2deeec2c5ec7f96bb9bb54244e0a08761bd63a8eed768"
@@ -2577,11 +2387,6 @@
       "path": "sources/Pennsylvania_Healthcare_September_2026/Keystone Health.txt",
       "size": 77086,
       "sha256": "2172a631fa11390aca09da843a0a263ec3b38c239eb17657428e531a20da7982"
-    },
-    {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/LICENSE",
-      "size": 1490,
-      "sha256": "9b173c40e8d20b7568b89308fd87b3b0cfec2d7d460c480d8f220e6f4541d50c"
     },
     {
       "path": "sources/Pennsylvania_Healthcare_September_2026/Media Kit- Pennsylvania Health Insurance Audit 202....pdf",
@@ -2629,14 +2434,9 @@
       "sha256": "6858485d3e4da4fb5be355bc8d5d4a929b9380c3b4840b877b4728f1afc5322a"
     },
     {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/PA Health Insurance Report (1).md",
-      "size": 18786,
-      "sha256": "5883ecfdf86a40cc918f150e39a58a85ee5f9e7c90c66aa8fcee756b36e993e7"
-    },
-    {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/PA Health Insurance Report (2).pdf",
-      "size": 169863,
-      "sha256": "9d0b7e9abca49742c72c241639f3fd1e8ecfa8e745dcebc84a9bb28efa39791e"
+      "path": "sources/Pennsylvania_Healthcare_September_2026/PA Health Insurance Report (3).pdf",
+      "sha256": "9d0b7e9abca49742c72c241639f3fd1e8ecfa8e745dcebc84a9bb28efa39791e",
+      "size": 169863
     },
     {
       "path": "sources/Pennsylvania_Healthcare_September_2026/PA Health Insurance Report.md",
@@ -2672,16 +2472,6 @@
       "path": "sources/Pennsylvania_Healthcare_September_2026/PA RTKL Request Review & Polished Templates.md",
       "size": 11658,
       "sha256": "c25107397b0850f7226d1893716c9c02e1885b7a84e5efaf17023999776274c0"
-    },
-    {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/PA_Health_Insurance_2026_Verified_Summary (1).pdf",
-      "size": 165604,
-      "sha256": "d30514857c184c9691a7a7e300c7e66ac213220e9e3158500310858eff2fadc5"
-    },
-    {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/PA_Health_Insurance_Audit_August_2026 (1).pdf",
-      "size": 193438,
-      "sha256": "88d07ade70a5ca1c75f9c42350f9efc950d37060d8c4c537985d8a7b0e80c71a"
     },
     {
       "path": "sources/Pennsylvania_Healthcare_September_2026/PA_Rating_Area_1_2027_Report.docx",
@@ -2734,11 +2524,6 @@
       "sha256": "49eaadf8417f3005ea87f9869761cf619bbf9d3f32a0579d48f3b0b636d19124"
     },
     {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/PII-Purge Project Handover Document.md",
-      "size": 5948,
-      "sha256": "c47a19f66240f76df6017371ef8057bb9f17d7a48aaa07f5dad1639df7976c28"
-    },
-    {
       "path": "sources/Pennsylvania_Healthcare_September_2026/Pa_Health_Audit_Beta.pdf",
       "size": 3373219,
       "sha256": "e17ec11b8ab594785dccdb263eb9830a6b7e846145fcea2ed41e17355b6aa029"
@@ -2769,11 +2554,6 @@
       "sha256": "fb93d68d0281028c2da368c20c256c1cd0254eda0189baaa2f6ff72688470977"
     },
     {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/Pennsylvania_Healthcare_August_2026-main (2).zip",
-      "size": 393045,
-      "sha256": "2ecf878a455811f4696c13cf30005efd3d6edf521b1bf329f196d7a27c238131"
-    },
-    {
       "path": "sources/Pennsylvania_Healthcare_September_2026/Pennsylvania_Healthcare_July_2026-main.zip",
       "size": 3726292,
       "sha256": "7930cc962886d9d3e288fa91c2837c2cabfaf9e51192785ed5f0c59286fd9ecb"
@@ -2784,19 +2564,9 @@
       "sha256": "d2ec5a749a3261369a52e01aa65c3b712aa17e3f4c3f010ef51a57fa224ab2b8"
     },
     {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/Project Documentation (1).pdf",
-      "size": 86508,
-      "sha256": "5692a88fc3e9b65f293ad54b04bd3776cdef9d86364b69aadc94b262f875e40b"
-    },
-    {
       "path": "sources/Pennsylvania_Healthcare_September_2026/Public Source of Truth Framework.md",
       "size": 3496,
       "sha256": "e07c70cd4a8b2eb7fa3b69321a133a9ffd95ffe0f6eaf3d0d8b980841bd0b135"
-    },
-    {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/README.md",
-      "size": 10186,
-      "sha256": "c5db11bd7424fe89ed094948114b92d103db1a4695ee1640c91605dd737e636e"
     },
     {
       "path": "sources/Pennsylvania_Healthcare_September_2026/README.md.pdf",
@@ -2857,11 +2627,6 @@
       "path": "sources/Pennsylvania_Healthcare_September_2026/Section 9 Draft - 2027 Rate Filing & Continued Att....pdf",
       "size": 129270,
       "sha256": "3737c8580661fd7f2bd6a9842f33e9b8f2f249ccb8a422e9909f2939a892ac35"
-    },
-    {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/Section 9 Draft - 2027 Rate Filing & Continued Attrition (1).md",
-      "size": 7011,
-      "sha256": "00c7a83fd9c835f3da81d74011889d83fb8631b29e1a260b9aee0d16bceeca71"
     },
     {
       "path": "sources/Pennsylvania_Healthcare_September_2026/Section 9 Draft.md",
@@ -3069,6 +2834,21 @@
       "sha256": "cedae52f8f04df3ac474c6b745e0a2098a19802ef2edef39ad0222426468b120"
     },
     {
+      "path": "sources/Pennsylvania_Healthcare_September_2026/pennsylvania-healthcare-september-2026-license.txt",
+      "sha256": "9b173c40e8d20b7568b89308fd87b3b0cfec2d7d460c480d8f220e6f4541d50c",
+      "size": 1490
+    },
+    {
+      "path": "sources/Pennsylvania_Healthcare_September_2026/pennsylvania-healthcare-september-2026-pii-purge-project-handover-document.md",
+      "sha256": "c47a19f66240f76df6017371ef8057bb9f17d7a48aaa07f5dad1639df7976c28",
+      "size": 5948
+    },
+    {
+      "path": "sources/Pennsylvania_Healthcare_September_2026/pennsylvania-healthcare-september-2026-readme.md",
+      "sha256": "c5db11bd7424fe89ed094948114b92d103db1a4695ee1640c91605dd737e636e",
+      "size": 10186
+    },
+    {
       "path": "sources/Pennsylvania_Healthcare_September_2026/pharmacy_exception_request.md",
       "size": 1253,
       "sha256": "d026c243b661626fe8d72269e2e7f3c0ffe57999385dbb9f0763f2fca013a062"
@@ -3119,109 +2899,9 @@
       "sha256": "6ddd45d21661e92befa3a3806bde21f466f4197af94cb2d49d2920faf29f2089"
     },
     {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/{ -task-- (1).txt",
-      "size": 22123,
-      "sha256": "7f5240474442166d90cdb0a04999ba9597ff85266acb903b259b2dc9cef2f90c"
-    },
-    {
       "path": "sources/Pennsylvania_Healthcare_September_2026/{ -task--.txt",
       "size": 1260,
       "sha256": "4ea0b86aab46c3fa7e91110320821a1df41fac6a0901c27c517f08df6d2558e4"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Ez_Brand-main (4)/Ez_Brand-main/# Brand.txt",
-      "size": 11780,
-      "sha256": "fee3a6c39d1bca746a85e737ceb7c4943e95f83523d7b1577a8d2c7be75ebc06"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Ez_Brand-main (4)/Ez_Brand-main/CODE_OF_CONDUCT.md",
-      "size": 3829,
-      "sha256": "22e9a060a89667e12a816f82a11df8f2985c7553dd6e452b699d89a8417b82f8"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Ez_Brand-main (4)/Ez_Brand-main/CONTRIBUTING.md",
-      "size": 656,
-      "sha256": "0fe8a82188cd34a4b705caa77c62b5331b5bf9388bf4a8205efdcb9e6b5a0d4e"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Ez_Brand-main (4)/Ez_Brand-main/GOVERNANCE.md",
-      "size": 2836,
-      "sha256": "c30067490a57dd103260bf0dfb5c4529c00fad916d24b5875cae3baaa9896a28"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Ez_Brand-main (4)/Ez_Brand-main/IMG_20260805_103823.jpg",
-      "size": 146715,
-      "sha256": "d9cdf006abb94378d3e05e464e0b588a43176754ec593a45ac164d7a560b562f"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Ez_Brand-main (4)/Ez_Brand-main/Jan_22_2026_21_52_21.jpg",
-      "size": 43608,
-      "sha256": "73d1cce230427ac825403f313f5080ffc025141bd3dc50b5e90da9fa7cb9a147"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Ez_Brand-main (4)/Ez_Brand-main/Pond_funding.json.txt",
-      "size": 12871,
-      "sha256": "9860428a07e9967c9b33a5df3c4a9c242a9eaab356ba79464e88132a9c2cec37"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Ez_Brand-main (4)/Ez_Brand-main/README.md",
-      "size": 10987,
-      "sha256": "40cef8449798eb05676ab965cde05942fd5ef579378bc958a447593cc1df5850"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Ez_Brand-main (4)/Ez_Brand-main/Resized_20260120_171654_333307412305906.jpg",
-      "size": 184724,
-      "sha256": "a85ee25b35189b792d7010e5faf61fd6fb60f5f1e91571cb8715f655ca04dad6"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Ez_Brand-main (4)/Ez_Brand-main/SECURITY. md",
-      "size": 1778,
-      "sha256": "dae517b2a1351fa1fc40d5cb92cd58275eba2d32f248ebcbc49e3e702d42c2af"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Ez_Brand-main (4)/Ez_Brand-main/Screenshot_20260304-114401.png",
-      "size": 64960,
-      "sha256": "8b39c8d5aee2c53e784a7981bf6d5e3be8d37ebab0444bfb328089e90a26cff7"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Ez_Brand-main (4)/Ez_Brand-main/Screenshot_20260306-220257.png",
-      "size": 57316,
-      "sha256": "e52d4c4145e2815ff9f92e88a48b1703e20dd1387795f707c894d235c96264aa"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Ez_Brand-main (4)/Ez_Brand-main/TRADEMARK.md",
-      "size": 3917,
-      "sha256": "44be52192e6aa56bf52ad13229873ae89cc86217d7d83a09a7574aeefe5021a1"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Ez_Brand-main (4)/Ez_Brand-main/Template",
-      "size": 15020,
-      "sha256": "90274c0f0674aaa86a6c835bb87eaa8b15c50d621a165b712de486df3abc5dc2"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Pennsylvania_Healthcare_August_2026-main (2)/Pennsylvania_Healthcare_August_2026-main/.github/ISSUE_TEMPLATE/questions-concerns-errors.md",
-      "size": 139,
-      "sha256": "4a53a7bd7ed1d4a83038e60e98e13b1f84292b55424cb37c07f91e22800ef840"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Pennsylvania_Healthcare_August_2026-main (2)/Pennsylvania_Healthcare_August_2026-main/PA_Health_Insurance_2026_Verified_Summary-2.md",
-      "size": 10229,
-      "sha256": "a4e3a94275f40d07459edb52dc76a1bfe46f06c81918a703beeefb640ba1ebd6"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Pennsylvania_Healthcare_August_2026-main (2)/Pennsylvania_Healthcare_August_2026-main/PA_Health_Insurance_Audit_August_2026-2.md",
-      "size": 15940,
-      "sha256": "d4497bb023f763d71415d5b6d187397acfada59ec6c18f46fe8d6e22cd50d328"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Pennsylvania_Healthcare_August_2026-main (2)/Pennsylvania_Healthcare_August_2026-main/Pennsylvania_Health_Insurance_August_2026_Status_Report-4.pdf",
-      "size": 108758,
-      "sha256": "53f39691bbd5c6725a0c05b8e09801842586e4f1a03f41fe30d0d4525d741193"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Pennsylvania_Healthcare_August_2026-main (2)/Pennsylvania_Healthcare_August_2026-main/README.md",
-      "size": 2761,
-      "sha256": "b260fdc3f9232a7011965878ba8977c7ee920bf8e43094246fdb8a388dd8db3a"
     },
     {
       "path": "sources/_extracted_sept2026/Pennsylvania_Healthcare_July_2026-main/Pennsylvania_Healthcare_July_2026-main/Appendix A-.txt",
@@ -3257,11 +2937,6 @@
       "path": "sources/_extracted_sept2026/Pennsylvania_Healthcare_July_2026-main/Pennsylvania_Healthcare_July_2026-main/Modifier_25",
       "size": 2832,
       "sha256": "c73a92c0ee076ca338341230f8f2dd1e3e9528377f2c3097a01f70df05649795"
-    },
-    {
-      "path": "sources/_extracted_sept2026/Pennsylvania_Healthcare_July_2026-main/Pennsylvania_Healthcare_July_2026-main/PA_Health_Insurance_Public_Brief_July_2026 (1).pdf",
-      "size": 257091,
-      "sha256": "13c91aa0b75aee1d992531f31c449022e99de03eeeee79d65056743e4953ba6e"
     },
     {
       "path": "sources/_extracted_sept2026/Pennsylvania_Healthcare_July_2026-main/Pennsylvania_Healthcare_July_2026-main/PA_Health_Insurance_Public_Brief_July_2026-3.md",
@@ -3324,11 +2999,6 @@
       "sha256": "1b2f5ddf16190f7fb1d810c4a4a6dbdde79491a6997abede79af13f3f9c0d2c2"
     },
     {
-      "path": "sources/_extracted_sept2026/Pennsylvania_Healthcare_July_2026-main/Pennsylvania_Healthcare_July_2026-main/Pennsylvania's Individual Health Insurance Market-... (1).pdf",
-      "size": 312485,
-      "sha256": "6f20f9c82bca92c98bb0029a86699ecaf86ce0dc4a542adf904a62ad6ee70e97"
-    },
-    {
       "path": "sources/_extracted_sept2026/Pennsylvania_Healthcare_July_2026-main/Pennsylvania_Healthcare_July_2026-main/Pennsylvania's Individual Health Insurance Market-....pdf",
       "size": 324496,
       "sha256": "d672a5f5831517eafd7ab653ac0b797dc18c7dc1bc9e449e916eb2c9c226f8ec"
@@ -3354,14 +3024,14 @@
       "sha256": "ecec6f30859edda053723d272326d6afbec00eaae9dc86fa37118c001a2aafdb"
     },
     {
-      "path": "sources/_extracted_sept2026/equicare-public-healthcare-equity-utility-main/equicare-public-healthcare-equity-utility-main/README.md",
-      "size": 4171,
-      "sha256": "47f1d0fb3356f86adb6b80cafcba92500d7294212be98d2777bfe11b183e792f"
-    },
-    {
       "path": "sources/_extracted_sept2026/equicare-public-healthcare-equity-utility-main/equicare-public-healthcare-equity-utility-main/bun.lock",
       "size": 214487,
       "sha256": "113cf780e1ba3fd015e0f840f7f106cb0d4915ccca802425e07b3ea92054b2db"
+    },
+    {
+      "path": "sources/_extracted_sept2026/equicare-public-healthcare-equity-utility-main/equicare-public-healthcare-equity-utility-main/equicare-public-healthcare-equity-utility-main-readme.md",
+      "sha256": "47f1d0fb3356f86adb6b80cafcba92500d7294212be98d2777bfe11b183e792f",
+      "size": 4171
     },
     {
       "path": "sources/_extracted_sept2026/equicare-public-healthcare-equity-utility-main/equicare-public-healthcare-equity-utility-main/shared/mock-data.ts",
@@ -3489,14 +3159,14 @@
       "sha256": "03997f57e6b1860b7d16cf1f0e7332bd91986598b8d3c3469f454bfd19ab38c1"
     },
     {
-      "path": "sources/_extracted_sept2026/fairmed-pa-public-healthcare-equity-utility-main/fairmed-pa-public-healthcare-equity-utility-main/README.md",
-      "size": 4110,
-      "sha256": "45501a62bb4ff661e959c5689e2baf9d2d3e905adb0e5a070c21872d3a036284"
-    },
-    {
       "path": "sources/_extracted_sept2026/fairmed-pa-public-healthcare-equity-utility-main/fairmed-pa-public-healthcare-equity-utility-main/bun.lock",
       "size": 208176,
       "sha256": "a50b806a775e15697fa88ef6bf512627ced2eac491a380fa44222c428338817c"
+    },
+    {
+      "path": "sources/_extracted_sept2026/fairmed-pa-public-healthcare-equity-utility-main/fairmed-pa-public-healthcare-equity-utility-main/fairmed-pa-public-healthcare-equity-utility-main-readme.md",
+      "sha256": "45501a62bb4ff661e959c5689e2baf9d2d3e905adb0e5a070c21872d3a036284",
+      "size": 4110
     },
     {
       "path": "sources/_extracted_sept2026/fairmed-pa-public-healthcare-equity-utility-main/fairmed-pa-public-healthcare-equity-utility-main/prompts/selection.md",
@@ -3604,9 +3274,9 @@
       "sha256": "1991d477e8df0138d836c2c0583c3f561d0864bb09a66c68cf1b52f25f2a9ebf"
     },
     {
-      "path": "sources/_extracted_sept2026/keystone-health-advocate-pa-medical-rights-wiki-forensic-tool-main/keystone-health-advocate-pa-medical-rights-wiki-forensic-tool-main/README.md",
-      "size": 4232,
-      "sha256": "d23af1293276bc83b20e68794feba9329fde95e7223c1ecd6e5f4330a3a9c51e"
+      "path": "sources/_extracted_sept2026/keystone-health-advocate-pa-medical-rights-wiki-forensic-tool-main/keystone-health-advocate-pa-medical-rights-wiki-forensic-tool-main/keystone-health-advocate-pa-medical-rights-wiki-forensic-tool-main-readme.md",
+      "sha256": "d23af1293276bc83b20e68794feba9329fde95e7223c1ecd6e5f4330a3a9c51e",
+      "size": 4232
     },
     {
       "path": "sources/_extracted_sept2026/keystone-health-forensic-navigator-blueprint-main/keystone-health-forensic-navigator-blueprint-main/.bootstrap.js",
@@ -3614,9 +3284,9 @@
       "sha256": "83b104989723b1977580bb09ff895e5c3178f0cd1a7d1ea16ce57b97e13f7546"
     },
     {
-      "path": "sources/_extracted_sept2026/keystone-health-forensic-navigator-blueprint-main/keystone-health-forensic-navigator-blueprint-main/README.md",
-      "size": 4525,
-      "sha256": "fd2f0368b903b4328ec7bd1d452883a1def2d7ca1617f607eaeebf2dc9834116"
+      "path": "sources/_extracted_sept2026/keystone-health-forensic-navigator-blueprint-main/keystone-health-forensic-navigator-blueprint-main/keystone-health-forensic-navigator-blueprint-main-readme.md",
+      "sha256": "fd2f0368b903b4328ec7bd1d452883a1def2d7ca1617f607eaeebf2dc9834116",
+      "size": 4525
     },
     {
       "path": "sources/_extracted_sept2026/keystone-health-forensic-navigator-blueprint-main/keystone-health-forensic-navigator-blueprint-main/shared/types.ts",
@@ -3714,14 +3384,14 @@
       "sha256": "faa51de29add5cc10201eb6b38f6cef184825155608b6a01c3c0d87087743b91"
     },
     {
-      "path": "sources/_extracted_sept2026/legacy-health-insurance-navigator-main/legacy-health-insurance-navigator-main/README.md",
-      "size": 5684,
-      "sha256": "0f34253ebbc89c59f75698ebe2585406c206d0aa05419456779b7d3f1ec5a456"
-    },
-    {
       "path": "sources/_extracted_sept2026/legacy-health-insurance-navigator-main/legacy-health-insurance-navigator-main/bun.lock",
       "size": 245649,
       "sha256": "19465c5f1787c1182d4adedef4e210f1fd1fd56ed13b8f19dac285f86c499ff2"
+    },
+    {
+      "path": "sources/_extracted_sept2026/legacy-health-insurance-navigator-main/legacy-health-insurance-navigator-main/legacy-health-insurance-navigator-main-readme.md",
+      "sha256": "0f34253ebbc89c59f75698ebe2585406c206d0aa05419456779b7d3f1ec5a456",
+      "size": 5684
     },
     {
       "path": "sources/_extracted_sept2026/legacy-health-insurance-navigator-main/legacy-health-insurance-navigator-main/prompts/selection.md",
@@ -3944,14 +3614,14 @@
       "sha256": "c3549b7285e97fd333916cf7905dc601799cdaf665a3b20cdcf9cb426b5ffa4c"
     },
     {
-      "path": "sources/_extracted_sept2026/pa-health-audit-advocacy-platform-main/pa-health-audit-advocacy-platform-main/README.md",
-      "size": 4991,
-      "sha256": "df0512090acbd88d7d0801e8b7fa2c5795a61352a9728441f7940f19ebbd5833"
-    },
-    {
       "path": "sources/_extracted_sept2026/pa-health-audit-advocacy-platform-main/pa-health-audit-advocacy-platform-main/bun.lock",
       "size": 210051,
       "sha256": "9d627c890bda4e5892f77bf30d2010b84026c4b59f247a7b7957eb7ca9b674a4"
+    },
+    {
+      "path": "sources/_extracted_sept2026/pa-health-audit-advocacy-platform-main/pa-health-audit-advocacy-platform-main/pa-health-audit-advocacy-platform-main-readme.md",
+      "sha256": "df0512090acbd88d7d0801e8b7fa2c5795a61352a9728441f7940f19ebbd5833",
+      "size": 4991
     },
     {
       "path": "sources/_extracted_sept2026/pa-health-audit-advocacy-platform-main/pa-health-audit-advocacy-platform-main/prompts/selection.md",
@@ -4244,24 +3914,19 @@
       "sha256": "f28e1364dc57fceeb6956fbf9e830f98e114a72c2f82f47fb7baf3b7a6464bf2"
     },
     {
-      "path": "sources/_extracted_sept2026/pennsylvania-health-insurance-audit-2026-main/pennsylvania-health-insurance-audit-2026-main/README.md",
-      "size": 2999,
-      "sha256": "a005a600161569bfc1b79945ec2ff53d6b286084546e4098f4bbf6eb8bbab831"
+      "path": "sources/_extracted_sept2026/pennsylvania-health-insurance-audit-2026-main/pennsylvania-health-insurance-audit-2026-main/pennsylvania-health-insurance-audit-2026-main-readme.md",
+      "sha256": "a005a600161569bfc1b79945ec2ff53d6b286084546e4098f4bbf6eb8bbab831",
+      "size": 2999
     },
     {
-      "path": "sources/_extracted_sept2026/pennsylvania-health-insurance-audit-2026-main/pennsylvania-health-insurance-audit-2026-main/tests/fixtures/README.md",
-      "size": 574,
-      "sha256": "b9f134aa6dd83cc2617de29ddc1733fbdd893eea6d0ccdc4d30668af32b1b969"
+      "path": "sources/_extracted_sept2026/pennsylvania-health-insurance-audit-2026-main/pennsylvania-health-insurance-audit-2026-main/tests/fixtures/fixtures-readme.md",
+      "sha256": "b9f134aa6dd83cc2617de29ddc1733fbdd893eea6d0ccdc4d30668af32b1b969",
+      "size": 574
     },
     {
       "path": "sources/_extracted_sept2026/statuspulse-service-health-incident-reporting-dashboard-beta-main/statuspulse-service-health-incident-reporting-dashboard-beta-main/.bootstrap.js",
       "size": 3124,
       "sha256": "c39027d98bbdb3d283c6f3b89967aae86e14981273e7c80378be02e3aec43abc"
-    },
-    {
-      "path": "sources/_extracted_sept2026/statuspulse-service-health-incident-reporting-dashboard-beta-main/statuspulse-service-health-incident-reporting-dashboard-beta-main/README.md",
-      "size": 4557,
-      "sha256": "f361879989f59373f5fdd789b2ee0250f8a0cd0c7ba816e630f8fa6147da6e39"
     },
     {
       "path": "sources/_extracted_sept2026/statuspulse-service-health-incident-reporting-dashboard-beta-main/statuspulse-service-health-incident-reporting-dashboard-beta-main/bun.lock",
@@ -4294,6 +3959,11 @@
       "sha256": "4bce55497ffea364d97633b915eda5e4e97ca8f7e81802a6969f50329b31d8f8"
     },
     {
+      "path": "sources/_extracted_sept2026/statuspulse-service-health-incident-reporting-dashboard-beta-main/statuspulse-service-health-incident-reporting-dashboard-beta-main/statuspulse-service-health-incident-reporting-dashboard-beta-main-readme.md",
+      "sha256": "f361879989f59373f5fdd789b2ee0250f8a0cd0c7ba816e630f8fa6147da6e39",
+      "size": 4557
+    },
+    {
       "path": "sources/_extracted_sept2026/statuspulse-service-health-incident-reporting-dashboard-beta-main/statuspulse-service-health-incident-reporting-dashboard-beta-main/wrangler.jsonc",
       "size": 493,
       "sha256": "f82e78000a3dcdd5b4e076199ac8af3c8d63e841f8f36c6152f412ce971fee3e"
@@ -4319,9 +3989,9 @@
       "sha256": "97c3808ee8f10ba4956764490aecce7d6b65cac725266e4d015d1c70fef0ce4a"
     },
     {
-      "path": "sources/animated-umbrella-PY2027-audit-v1.1.1/animated-umbrella-audit/README.md",
-      "size": 3691,
-      "sha256": "c67fca06bfcbb8b6189d7be6edc233adf4cf1b757ccefacf9b26539a6a6ad677"
+      "path": "sources/animated-umbrella-PY2027-audit-v1.1.1/animated-umbrella-audit/animated-umbrella-audit-readme.md",
+      "sha256": "c67fca06bfcbb8b6189d7be6edc233adf4cf1b757ccefacf9b26539a6a6ad677",
+      "size": 3691
     },
     {
       "path": "sources/animated-umbrella-PY2027-audit-v1.1.1/animated-umbrella-audit/docs/DATA_UPDATE_PLAYBOOK.md",
@@ -4369,21 +4039,6 @@
       "sha256": "7291a9b13152dd1a1d94ef2d50b6df82991ce4d828c2f61007be30894e305491"
     },
     {
-      "path": "sources/animated-umbrella/HANDOVER.json",
-      "size": 3073,
-      "sha256": "2329b7a19166f88ed7b203ac3743780a7ae4d52b363cb080e6cecc992de52f3c"
-    },
-    {
-      "path": "sources/animated-umbrella/LICENSE",
-      "size": 1067,
-      "sha256": "dda54cc422609d36e7f1f2bfb1a1d93d85f3ab8029f2e12e5e9483a5130e1c21"
-    },
-    {
-      "path": "sources/animated-umbrella/README.md",
-      "size": 149430,
-      "sha256": "df3f24bb1fc8e3968706a711ce0e03b95c6ee47e9fb81b577eedab31b82c2987"
-    },
-    {
       "path": "sources/animated-umbrella/SECRETS_AUDIT.md",
       "size": 827,
       "sha256": "cc748b6e1c9166d5336351386035ba469001eea6e1cba843dc01dfd432822f6e"
@@ -4397,6 +4052,21 @@
       "path": "sources/animated-umbrella/WIKI_DEPLOY_CHECKLIST.md",
       "size": 139,
       "sha256": "8e4dc32770ed133b822d121c72bbfa37e66d0a361ea7aa22e8c99ffa3f5aca47"
+    },
+    {
+      "path": "sources/animated-umbrella/animated-umbrella-handover.json",
+      "sha256": "2329b7a19166f88ed7b203ac3743780a7ae4d52b363cb080e6cecc992de52f3c",
+      "size": 3073
+    },
+    {
+      "path": "sources/animated-umbrella/animated-umbrella-license.txt",
+      "sha256": "dda54cc422609d36e7f1f2bfb1a1d93d85f3ab8029f2e12e5e9483a5130e1c21",
+      "size": 1067
+    },
+    {
+      "path": "sources/animated-umbrella/animated-umbrella-readme.md",
+      "sha256": "df3f24bb1fc8e3968706a711ce0e03b95c6ee47e9fb81b577eedab31b82c2987",
+      "size": 149430
     },
     {
       "path": "sources/animated-umbrella/cms_crosswalk.html",
@@ -4589,14 +4259,14 @@
       "sha256": "b84dc097ccccaf3378f3a3d8094f150e6ae3025c8afa2d4e7763db5dc4fcf619"
     },
     {
-      "path": "sources/ez_multi_repo/README.md",
-      "size": 6446,
-      "sha256": "098563a76da38f7d7632dafd22480e3f7ae3d3de1f1bd83588dd763bfb3138bf"
-    },
-    {
       "path": "sources/ez_multi_repo/Termux_settup.txt",
       "size": 617,
       "sha256": "68127f23d4cbe7bb67a74bcb29a1a67f9773af6d4c8c28c265a51ebc224f80a8"
+    },
+    {
+      "path": "sources/ez_multi_repo/ez-multi-repo-readme.md",
+      "sha256": "098563a76da38f7d7632dafd22480e3f7ae3d3de1f1bd83588dd763bfb3138bf",
+      "size": 6446
     },
     {
       "path": "sources/ez_multi_repo/ez_address/cli.py",
@@ -4624,14 +4294,14 @@
       "sha256": "56d76db421ab2366456619fe8be84f5a8b5a2e8f7e393daec26bed952388ca8b"
     },
     {
-      "path": "sources/handover_session_20261106/HANDOVER.json",
-      "size": 32705,
-      "sha256": "d3fcc4dabebc5635e4df8c13f5d13fb7a7950cc9fdd97521dfbe70465a3d1237"
+      "path": "sources/handover_session_20261106/handover-session-20261106-handover.json",
+      "sha256": "d3fcc4dabebc5635e4df8c13f5d13fb7a7950cc9fdd97521dfbe70465a3d1237",
+      "size": 32705
     },
     {
-      "path": "sources/handover_session_20261106/verify_handover.py",
-      "size": 1402,
-      "sha256": "b805d24cf852b223ba97c80a1c6576b680e3420dcb87613af8d6f2fe42d34c16"
+      "path": "sources/handover_session_20261106/handover-session-20261106-verify-handover.py",
+      "sha256": "b805d24cf852b223ba97c80a1c6576b680e3420dcb87613af8d6f2fe42d34c16",
+      "size": 1402
     },
     {
       "path": "sources/home_audit.py",
@@ -4649,19 +4319,19 @@
       "sha256": "9ed9785298a83ce28a7c22a60cf75f08c8bfc51913f85793b4d6d5da0015da23"
     },
     {
-      "path": "sources/keystone-citation-auditor/README.md",
-      "size": 1124,
-      "sha256": "0ecdec56362ffe6339f37f0a8becbb6fa36cc8f73d88688a22819890a591ca2e"
+      "path": "sources/keystone-citation-auditor/keystone-cit.py",
+      "size": 10335,
+      "sha256": "153c128af7846c6dfcd88fa20d253b4bf09cbf51554ba03ae750e48438b41fcd"
     },
     {
-      "path": "sources/keystone-citation-auditor/keystone-cit.py",
-      "size": 6248,
-      "sha256": "81254a6cb5a636c20e312dc19d78731a0e211d0f5942a84ede66d83934ee4ad3"
+      "path": "sources/keystone-citation-auditor/keystone-citation-auditor-readme.md",
+      "sha256": "0ecdec56362ffe6339f37f0a8becbb6fa36cc8f73d88688a22819890a591ca2e",
+      "size": 1124
     },
     {
       "path": "sources/keystone-citation-auditor/tests/test_cit.py",
-      "size": 4388,
-      "sha256": "dbcafa243c8898ddbfa114c4eddf351b9f221b25b737fc502d96ebede44ee35e"
+      "size": 5621,
+      "sha256": "137184cfb79cf5f96f883fce41a1a7c895e43c449c517d70ac5cfae7bd02f2aa"
     },
     {
       "path": "sources/keystone-health-advocate-pa-medical-rights-wiki-forensic-tool/bun.lock",
@@ -4690,8 +4360,8 @@
     },
     {
       "path": "sources/keystone-health-advocate-pa-medical-rights-wiki-forensic-tool/scripts/fdcpa_freeze_bot.py",
-      "size": 217,
-      "sha256": "7503fb5f85d1700569663b4efcc15ee1138ce082af52f1065680317ebb0600d2"
+      "size": 225,
+      "sha256": "388706e000e941bb72e9281a146d233159611c2b0b4b1e3016c1293d0cfa67a2"
     },
     {
       "path": "sources/keystone-health-advocate-pa-medical-rights-wiki-forensic-tool/src/components/TemplateDemo.tsx",
@@ -4919,6 +4589,36 @@
       "sha256": "80b1bfc3760af7bbb57190aadbcc195006fd6b3ae57a844d3901068f208cf635"
     },
     {
+      "path": "sources/keystone-health-tui/.github/workflows/ci.yml",
+      "sha256": "5ebdf53a97f3e3db5d6f63e3d1dc3db1674840216af5aec977dedff9f5f9d599",
+      "size": 499
+    },
+    {
+      "path": "sources/keystone-health-tui/.github/workflows/tui_test.yml",
+      "sha256": "8d8b17100f10bd45d5020e53c0e9f004ff2d7a2a78c5a941458b6f62db744816",
+      "size": 1528
+    },
+    {
+      "path": "sources/keystone-health-tui/.gitignore",
+      "sha256": "c2a0eb42718e8aefc02b1a854a30c10c89ea4c4d97885abb3c3f82d892566531",
+      "size": 92
+    },
+    {
+      "path": "sources/keystone-health-tui/kh_tui.py",
+      "sha256": "a3046385f6c7784181f5b143ee34f459bba9edbb950e9efb79ab71429b0c45ed",
+      "size": 37793
+    },
+    {
+      "path": "sources/keystone-health-tui/setup_salt.py",
+      "sha256": "deca5a7dbe5fa510b9beb313cf618ddb9df5a785baf0c6abea4e0d739dca17bc",
+      "size": 1748
+    },
+    {
+      "path": "sources/keystone-health-tui/tests/test_kh_tui.py",
+      "sha256": "b67a2da4dedd9078bbaf7173ede55327ea2331c72a06921888b2cb0705b3ec6d",
+      "size": 9093
+    },
+    {
       "path": "sources/keystone-health/All_files.md",
       "size": 92741,
       "sha256": "2f07251e009687243444479d3d6c75b6c485cec72033d88f9b49343daca2fd57"
@@ -5007,11 +4707,6 @@
       "path": "sources/keystone-sync/Evaluation and Coaching.md",
       "size": 2745,
       "sha256": "36bf05d809f2df47d0680c0ea887cfe1bc7ccf80443f09b404e9b73819afc6f3"
-    },
-    {
-      "path": "sources/keystone-sync/HANDOVER.json",
-      "size": 4159,
-      "sha256": "f54972e0f9da7e021d59c114366ae3e577267a9786e37703df29da0977e04f7d"
     },
     {
       "path": "sources/keystone-sync/Home.md",
@@ -5159,11 +4854,6 @@
       "sha256": "84d84f4863469137bcecab01a14f4e8524ac404bb4ab1827888ca106c8f3dbb7"
     },
     {
-      "path": "sources/keystone-sync/README.md",
-      "size": 1297,
-      "sha256": "1f55c64e91f81dc73bce1bcad2f2e83e566a329b06a10e4bb071760e6f6b48d0"
-    },
-    {
       "path": "sources/keystone-sync/Rating-Area-Profiles.md",
       "size": 9294,
       "sha256": "457856aad898d41ec9eb7e207563af5e4582c975de0422f6bfb16d6825769ef7"
@@ -5227,6 +4917,16 @@
       "path": "sources/keystone-sync/index.html",
       "size": 1042,
       "sha256": "ce791041fb029b185bd87709f31cf939cd6c158172aec1fdb82507b33a071485"
+    },
+    {
+      "path": "sources/keystone-sync/keystone-sync-handover.json",
+      "sha256": "f54972e0f9da7e021d59c114366ae3e577267a9786e37703df29da0977e04f7d",
+      "size": 4159
+    },
+    {
+      "path": "sources/keystone-sync/keystone-sync-readme.md",
+      "sha256": "1f55c64e91f81dc73bce1bcad2f2e83e566a329b06a10e4bb071760e6f6b48d0",
+      "size": 1297
     },
     {
       "path": "sources/keystone-sync/pa_ra_validated_dataset.json",
@@ -5804,19 +5504,14 @@
       "sha256": "89eda44ae59dea4e9c9a359b02a197885a6c78be180d5ae0802c29b6a13a4d7a"
     },
     {
-      "path": "sources/keystone_health/.gitignore",
-      "size": 690,
-      "sha256": "7486b08b70038872037000d905e35e2e26616780dd14f361d9841fb00485b8a0"
-    },
-    {
       "path": "sources/keystone_health/FOLD_MANIFEST.json",
-      "size": 546654,
-      "sha256": "67c2d2f8d1e4e40844d781b0a58a08b715ec336898724afec951455ebd8a04a3"
+      "size": 294475,
+      "sha256": "c0018ad7b38ff4d770a4b9af8ecf0ffc9e0520b86e6840f5948945190c0e9bad"
     },
     {
       "path": "sources/keystone_health/FOLD_MANIFEST.sha256",
-      "size": 401431,
-      "sha256": "8e8a54840763d3e7ce7644e41bb60c2b2dc0398ee407b7a81075f4da3ea0c501"
+      "size": 85,
+      "sha256": "b04c254447292a34f0b4643a3ef60fde1ec97b9aa0141a25b2ab3b07385672fa"
     },
     {
       "path": "sources/keystone_health/Formal Debt Validation & Statutory Dispute Notice.txt",
@@ -5839,9 +5534,9 @@
       "sha256": "6b538021b200a5d1a5e163b6774c84929c4400efe843be2b71f380428b047727"
     },
     {
-      "path": "sources/keystone_health/pytest.ini",
-      "size": 139,
-      "sha256": "cba99b6199103d111d7f00a87756468595909a102d8b1c3e12e7e443b9553a3d"
+      "path": "sources/keystone_health/reconcile_fold_manifest.py",
+      "sha256": "4fcdfa6262c769961ddae5b9b4b28f5f8dd1786fc78ef260044e96553417f4a1",
+      "size": 11614
     },
     {
       "path": "sources/keystone_health/schema/debt_validation_dv001_014.schema.json",
@@ -5864,31 +5559,6 @@
       "sha256": "80c53402cdc87e8a57f9282b57b64f153d73b53840de401f6d77afe24b4e1c24"
     },
     {
-      "path": "sources/keystone_health/scripts/maintain.py",
-      "size": 12843,
-      "sha256": "b6a86542d1f13cabddcc8a40b4bcfd301e7335eaf5fb03105b4e7240986674c1"
-    },
-    {
-      "path": "sources/keystone_health/tests/medical_debt_cms.py",
-      "size": 3990,
-      "sha256": "98be5d57a8703cbbd6d6216df04fe8ef95eadfde923443699b91544bbc13bf7b"
-    },
-    {
-      "path": "sources/keystone_health/wiki/Home-es.md",
-      "size": 887,
-      "sha256": "faa4f1f133a21ccae38831885b639f5ab3a27a3f2e8da6f39235886c6883614d"
-    },
-    {
-      "path": "sources/keystone_health/wiki/Start-Here-es.md",
-      "size": 1157,
-      "sha256": "2b93f08a70082e798c179bae7393efced6c0220f6f49056033ea9b253ed3ddff"
-    },
-    {
-      "path": "sources/keystone_health/wiki/Template-Debt-Validation-Statutory-Dispute-Notice.md",
-      "size": 14438,
-      "sha256": "88931e0c34188abd23a69377dbdf4e87aa231f1b603cd9219307a814a9ecb627"
-    },
-    {
       "path": "sources/keystone_pdf_text/Healthcare Compliance CSV Finalization.txt",
       "size": 45111,
       "sha256": "4cd74a9910fe37c6a4fa726cc12da3523ed9e3d360cfc6c8e70ae1e282cd3c4d"
@@ -5900,8 +5570,8 @@
     },
     {
       "path": "sources/keystone_sync.py",
-      "size": 2293,
-      "sha256": "1a95443c8648cf21099e33636e3cedd101029937725817fef3ab07e388c704b9"
+      "size": 2197,
+      "sha256": "7d9e1c6f0b842ba268076331b58a32aae8e866ae2c0833130b8e650a2806ba8f"
     },
     {
       "path": "sources/keystone_triage.sh",
@@ -5959,14 +5629,14 @@
       "sha256": "ea9e377cebe98eca3bd67d6976f7bb6c85d16ead405eedaed3f6d3617cdd4ebf"
     },
     {
-      "path": "sources/pa_health_audits/README.md",
-      "size": 537,
-      "sha256": "e7fdacabf49a1d2f5dc53cc3e49b48c40688055b2c0054d14ebef50ee64a7526"
-    },
-    {
       "path": "sources/pa_health_audits/data/py2027/pa_rate_review_2027.json",
       "size": 658,
       "sha256": "262e53a85a8a8cb1114ceb15a3af217d8965e978d946b0248e3d897dbbf6b16a"
+    },
+    {
+      "path": "sources/pa_health_audits/pa-health-audits-readme.md",
+      "sha256": "e7fdacabf49a1d2f5dc53cc3e49b48c40688055b2c0054d14ebef50ee64a7526",
+      "size": 537
     },
     {
       "path": "sources/pa_health_audits/pyproject.toml",
@@ -6054,14 +5724,14 @@
       "sha256": "6a303bc66152af85a2344c3dbbf436baf488983f11f164fbf1eed7224860b534"
     },
     {
-      "path": "sources/pa_ra_onepagers/README.md",
-      "size": 4052,
-      "sha256": "e32338e56c1c07fab5c34955b5571fe6098b25180f853a8c129ae4dba11818bd"
-    },
-    {
       "path": "sources/pa_ra_onepagers/build_one_pagers.py",
       "size": 28734,
       "sha256": "9914eace7117fe3738cc5bd12278eba6af36cc0acdf8c390e47ad60a6d73418f"
+    },
+    {
+      "path": "sources/pa_ra_onepagers/pa-ra-onepagers-readme.md",
+      "sha256": "e32338e56c1c07fab5c34955b5571fe6098b25180f853a8c129ae4dba11818bd",
+      "size": 4052
     },
     {
       "path": "sources/pennsylvania-health-insurance-audit-2026/.github/dependabot.yml",
@@ -6139,16 +5809,6 @@
       "sha256": "2056585e4d183299b402e210fcfdfc9bf475526de53e079b53af2766fc2b0aec"
     },
     {
-      "path": "sources/pennsylvania-health-insurance-audit-2026/HANDOVER.json",
-      "size": 2808,
-      "sha256": "68cab7109b9fcd8424e150b81dda1aa9e3d508b8798e7c9e046c8aaffe602b94"
-    },
-    {
-      "path": "sources/pennsylvania-health-insurance-audit-2026/HANDOVER_1.0.json",
-      "size": 25633,
-      "sha256": "119421c9ce650f47e63ceff7b63c30115d193ed525419e94b4f08a2e876b750b"
-    },
-    {
       "path": "sources/pennsylvania-health-insurance-audit-2026/Incomplete.md",
       "size": 50613,
       "sha256": "06c03765747f299674805ca90613d8ab9b8393cd38b370d70a187cf00f9b622f"
@@ -6162,11 +5822,6 @@
       "path": "sources/pennsylvania-health-insurance-audit-2026/Pennsylvania_Health_Insurance_October_2026-main.zip",
       "size": 1549314,
       "sha256": "960064f446bc41b98d27e444bdb19e76007ae69da5fe221cb5cc607d38d422ea"
-    },
-    {
-      "path": "sources/pennsylvania-health-insurance-audit-2026/README.md",
-      "size": 137341,
-      "sha256": "9018fab8491a07b817c5668b1fb8afb571a2c22019514a06a0bdebca3a7e9485"
     },
     {
       "path": "sources/pennsylvania-health-insurance-audit-2026/Readme_beta",
@@ -6284,9 +5939,24 @@
       "sha256": "8119f3ef9da5ecee870e057e4551677599018f0bf5205bbcae783726e93c8bad"
     },
     {
+      "path": "sources/pennsylvania-health-insurance-audit-2026/pennsylvania-health-insurance-audit-2026-handover-1-0.json",
+      "sha256": "119421c9ce650f47e63ceff7b63c30115d193ed525419e94b4f08a2e876b750b",
+      "size": 25633
+    },
+    {
+      "path": "sources/pennsylvania-health-insurance-audit-2026/pennsylvania-health-insurance-audit-2026-handover.json",
+      "sha256": "68cab7109b9fcd8424e150b81dda1aa9e3d508b8798e7c9e046c8aaffe602b94",
+      "size": 2808
+    },
+    {
       "path": "sources/pennsylvania-health-insurance-audit-2026/pennsylvania-health-insurance-audit-2026-main.zip",
       "size": 319622,
       "sha256": "0ae692f16d8f8489919eefd7a2b4f603f3abfa2a2eea8dc6c9d5f6ec02eb9fea"
+    },
+    {
+      "path": "sources/pennsylvania-health-insurance-audit-2026/pennsylvania-health-insurance-audit-2026-readme.md",
+      "sha256": "9018fab8491a07b817c5668b1fb8afb571a2c22019514a06a0bdebca3a7e9485",
+      "size": 137341
     },
     {
       "path": "sources/pennsylvania-health-insurance-audit-2026/pyproject.toml",
@@ -6344,9 +6014,9 @@
       "sha256": "5483cdcc0ff552d4df18cf7620d77e9f522b9a4fb064140c3717b270eb711886"
     },
     {
-      "path": "sources/pennsylvania-health-insurance-audit-2026/tests/fixtures/README.md",
-      "size": 573,
-      "sha256": "a3e873ab56b78042e4b49e449996950eec38b0fdbe758021b3e50ca7a5971a36"
+      "path": "sources/pennsylvania-health-insurance-audit-2026/tests/fixtures/fixtures-readme.md",
+      "sha256": "a3e873ab56b78042e4b49e449996950eec38b0fdbe758021b3e50ca7a5971a36",
+      "size": 573
     },
     {
       "path": "sources/pennsylvania-health-insurance-audit-2026/tests/fixtures/key_statistics_golden.json",
@@ -7024,5 +6694,5 @@
       "size": 7871
     }
   ],
-  "reconciled_at": "2026-11-30T11:18:46Z"
+  "reconciled_at": "2026-12-01T15:03:34Z"
 }
