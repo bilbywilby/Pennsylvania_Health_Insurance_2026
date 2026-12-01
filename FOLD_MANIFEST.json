@@ -11,7 +11,7 @@
     "sources/pa_ra_onepagers",
     "sources/keystone_health"
   ],
-  "file_count": 1336,
+  "file_count": 1338,
   "files": [
     {
       "path": ".flake8",
@@ -95,8 +95,8 @@
     },
     {
       "path": "MANIFEST.sha256",
-      "sha256": "7a0b11eaa26dc5f2a45cc77c7b8e4a0570036c207e9dc1b290fc1c8a2961b531",
-      "size": 218868
+      "sha256": "6eb786d10e1f08581bec52f20d28b2d12f5632d08fc353a9135a4b1d13020f3b",
+      "size": 219065
     },
     {
       "path": "Makefile",
@@ -1182,6 +1182,11 @@
       "path": "scripts/split_and_fold.py",
       "sha256": "f640c539d62234b1b1904d7101d2ac4a3fdf09c4e48d856b547a9255f6fc641b",
       "size": 5822
+    },
+    {
+      "path": "scripts/sync_fold_manifests.sh",
+      "sha256": "b3715c8bd3c1981069cd2484385625837677e769a04f7e1ec5e517da0c829571",
+      "size": 1397
     },
     {
       "path": "scripts/validate_environment.py",
@@ -6194,6 +6199,11 @@
       "size": 14
     },
     {
+      "path": "tests/test_sync_fold_manifests.py",
+      "sha256": "b410c03aea655d8c586958b1bd7e8261fffbd5fb21d6202684589b3323d31a0b",
+      "size": 6026
+    },
+    {
       "path": "wiki/Appealing-a-Denied-Claim-or-Prior-Auth.md",
       "sha256": "f2f290aad10f24d00a69c4f6429b72b61ba6a1dd41f5667e7cb8fb2a67763bf3",
       "size": 1466
@@ -6694,5 +6704,5 @@
       "size": 7871
     }
   ],
-  "reconciled_at": "2026-12-01T15:03:34Z"
+  "reconciled_at": "2026-12-01T15:10:29Z"
 }
