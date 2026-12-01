@@ -32,7 +32,7 @@ log() {
 ################################################################################
 step1_verify_structure() {
     log "${BLUE}[STEP 1/6]${NC} Verifying repository structure..."
-
+    
     declare -a REQUIRED_FILES=(
         "README.md"
         "DISCLAIMER.md"
@@ -53,7 +53,7 @@ step1_verify_structure() {
         "docs/SETUP_GUIDE.md"
         "docs/USAGE_EXAMPLES.md"
     )
-
+    
     MISSING_COUNT=0
     for file in "${REQUIRED_FILES[@]}"; do
         if [[ ! -f "${REPO_ROOT}/${file}" ]]; then
@@ -61,7 +61,7 @@ step1_verify_structure() {
             ((MISSING_COUNT++)) || true
         fi
     done
-
+    
     if [[ $MISSING_COUNT -eq 0 ]]; then
         log "${GREEN}✓ All required files present${NC}"
         return 0
@@ -76,7 +76,7 @@ step1_verify_structure() {
 ################################################################################
 step2_validate_citations() {
     log "${BLUE}[STEP 2/6]${NC} Validating legal citations..."
-
+    
     # Check for banned citations
     BANNED_PATTERNS=(
         "42 U.S.C. § 300gg-4[12]"
@@ -84,9 +84,9 @@ step2_validate_citations() {
         "Pa. Stat. § 28-725"
         "Senate Bill 1071"
     )
-
+    
     CITATION_ERRORS=0
-
+    
     for template in templates/txt/*.txt; do
         for pattern in "${BANNED_PATTERNS[@]}"; do
             if grep -qiE "$pattern" "$template" 2>/dev/null; then
@@ -95,14 +95,14 @@ step2_validate_citations() {
             fi
         done
     done
-
+    
     # Verify required citations exist
     REQUIRED_CITATIONS=(
         "42 U.S.C. § 300gg-111"
         "45 C.F.R. § 149.4"
         "PHSA § 2799"
     )
-
+    
     MISSING_CITATIONS=0
     for citation in "${REQUIRED_CITATIONS[@]}"; do
         if ! grep -q "$citation" templates/txt/PROVIDER_DISPUTE_LETTER.txt 2>/dev/null; then
@@ -110,9 +110,9 @@ step2_validate_citations() {
             ((MISSING_CITATIONS++)) || true
         fi
     done
-
+    
     TOTAL_ERRORS=$((CITATION_ERRORS + MISSING_CITATIONS))
-
+    
     if [[ $TOTAL_ERRORS -eq 0 ]]; then
         log "${GREEN}✓ All citations validated${NC}"
         return 0
@@ -127,31 +127,31 @@ step2_validate_citations() {
 ################################################################################
 step3_validate_csv() {
     log "${BLUE}[STEP 3/6]${NC} Validating CSV tracker schema..."
-
+    
     CSV_FILE="spreadsheets/csv/no_surprises_dispute_tracker.csv"
-
+    
     # Check file exists
     if [[ ! -f "$CSV_FILE" ]]; then
         log "${RED}✗ CSV file not found${NC}"
         return 1
     fi
-
+    
     # Verify column count (should be 8)
     EXPECTED_COLS=8
     ACTUAL_COLS=$(head -1 "$CSV_FILE" | tr ',' '\n' | wc -l)
-
+    
     if [[ $ACTUAL_COLS -ne $EXPECTED_COLS ]]; then
         log "${RED}✗ Expected ${EXPECTED_COLS} columns, found ${ACTUAL_COLS}${NC}"
         return 1
     fi
-
+    
     # Check for stray quotes
     if grep -E '".*".*".*"' "$CSV_FILE" >/dev/null 2>&1; then
         log "${YELLOW}⚠ Warning: Potential stray quotes detected${NC}"
     else
         log "${GREEN}✓ CSV schema valid${NC}"
     fi
-
+    
     return 0
 }
 
@@ -160,33 +160,33 @@ step3_validate_csv() {
 ################################################################################
 step4_python_env() {
     log "${BLUE}[STEP 4/6]${NC} Checking Python environment..."
-
+    
     # Check Python 3.9+
     PYTHON_VERSION=$(python3 --version 2>&1 | cut -d' ' -f2 | cut -d'.' -f1,2)
     MIN_VERSION="3.9"
-
+    
     if [[ $(echo "$PYTHON_VERSION < $MIN_VERSION" | bc) -eq 1 ]]; then
         log "${RED}✗ Python ${MIN_VERSION}+ required, found ${PYTHON_VERSION}${NC}"
         return 1
     fi
-
+    
     log "${GREEN}✓ Python ${PYTHON_VERSION} OK${NC}"
-
+    
     # Check dependencies
     DEPENDENCIES=("pytest" "pandas" "python-dateutil")
     MISSING_DEPS=0
-
+    
     for dep in "${DEPENDENCIES[@]}"; do
         if ! python3 -c "import $dep" >/dev/null 2>&1; then
             log "${YELLOW}⚠ Missing:${NC} $dep (run: pip install $dep)"
             ((MISSING_DEPS++)) || true
         fi
     done
-
+    
     if [[ $MISSING_DEPS -eq 0 ]]; then
         log "${GREEN}✓ All Python dependencies present${NC}"
     fi
-
+    
     return 0
 }
 
@@ -195,25 +195,25 @@ step4_python_env() {
 ################################################################################
 step5_run_tests() {
     log "${BLUE}[STEP 5/6]${NC} Running unit tests..."
-
+    
     if ! command -v pytest &> /dev/null; then
         log "${YELLOW}⚠ pytest not installed, skipping automated tests${NC}"
         log "   To enable: pip install pytest"
         return 0
     fi
-
+    
     TEST_DIR="${REPO_ROOT}/tests"
-
+    
     if [[ ! -d "$TEST_DIR" ]]; then
         log "${YELLOW}⚠ No tests directory found, skipping automated tests${NC}"
         return 0
     fi
-
+    
     pytest "$TEST_DIR" --junitxml="$TEST_RESULTS" -q 2>/dev/null || {
         log "${RED}✗ Some tests failed${NC}"
         return 1
     }
-
+    
     log "${GREEN}✓ All tests passed${NC}"
     return 0
 }
@@ -223,16 +223,16 @@ step5_run_tests() {
 ################################################################################
 step6_security_scan() {
     log "${BLUE}[STEP 6/6]${NC} Scanning for hardcoded secrets..."
-
+    
     # Check for common secret patterns
     SECRET_PATTERNS=(
         "password\s*=\s*['\"][^'\"]+['\"]"
         "api_key\s*=\s*['\"][^'\"]+['\"]"
         "SMTP_PASSWORD\s*=\s*['\"][^'\"]+['\"]"
     )
-
+    
     SECRETS_FOUND=0
-
+    
     for pyfile in automation/python/*.py; do
         if [[ -f "$pyfile" ]]; then
             for pattern in "${SECRET_PATTERNS[@]}"; do
@@ -243,16 +243,16 @@ step6_security_scan() {
             done
         fi
     done
-
+    
     # Check .env file is ignored
     if [[ -f ".gitignore" ]] && ! grep -q "\.env" ".gitignore" 2>/dev/null; then
         log "${YELLOW}⚠ Warning: .env not in .gitignore${NC}"
     fi
-
+    
     if [[ $SECRETS_FOUND -eq 0 ]]; then
         log "${GREEN}✓ No hardcoded secrets detected${NC}"
     fi
-
+    
     return 0
 }
 
@@ -264,13 +264,13 @@ deploy_summary() {
     log "================================================================================"
     log "                         DEPLOYMENT SUMMARY"
     log "================================================================================"
-
+    
     OVERALL_STATUS="SUCCESS"
-
+    
     # Check visibility flag
     if [[ "$VISIBILITY" == "public" ]]; then
         log "Deployment Target: ${YELLOW}PUBLIC RELEASE${NC}"
-
+        
         # Require all steps to pass for public release
         if ! step1_verify_structure || ! step2_validate_citations || ! step3_validate_csv; then
             OVERALL_STATUS="FAILURE - Critical checks failed for public release"
@@ -279,7 +279,7 @@ deploy_summary() {
         log "Deployment Target: ${BLUE}PRIVATE/INTERNAL${NC}"
         log "Note: Some requirements relaxed for private testing"
     fi
-
+    
     # Run all steps
     step1_verify_structure || OVERALL_STATUS="WARNING - Structure issues"
     step2_validate_citations || OVERALL_STATUS="CRITICAL - Citation errors"
@@ -287,13 +287,13 @@ deploy_summary() {
     step4_python_env || OVERALL_STATUS="WARNING - Environment issues"
     step5_run_tests || OVERALL_STATUS="INFO - Test failures (optional)"
     step6_security_scan || OVERALL_STATUS="CRITICAL - Security issues"
-
+    
     # Final verdict
     log ""
     log "================================================================================"
     log "                         FINAL VERDICT"
     log "================================================================================"
-
+    
     case "$OVERALL_STATUS" in
         *SUCCESS*)
             log "${GREEN}███████████████████████████████████████${NC}"
@@ -312,7 +312,7 @@ deploy_summary() {
             log "${YELLOW}███████████████████████████████████████${NC}"
             ;;
     esac
-
+    
     log ""
     log "Deployment Log: ${LOG_FILE}"
     log "Test Results: ${TEST_RESULTS}"
@@ -333,9 +333,9 @@ main() {
     log "Starting deployment sequence at $(date)"
     log "Working directory: ${REPO_ROOT}"
     log ""
-
+    
     deploy_summary
-
+    
     log ""
     log "Deployment sequence complete."
 }

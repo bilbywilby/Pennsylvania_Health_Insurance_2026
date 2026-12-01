@@ -15,7 +15,7 @@ log_result() {
     local level="$1"
     local name="$2"
     local message="$3"
-
+    
     if [ "$level" -eq $L_CRITICAL ]; then
         echo "❌ [CRITICAL] $name: $message"
         OVERALL_STATUS=$L_CRITICAL

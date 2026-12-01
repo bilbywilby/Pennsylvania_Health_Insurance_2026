@@ -187,7 +187,7 @@ test_csv_validity.py
 ===================
 Automated integrity checks for no_surprises_dispute_tracker.csv and spreadsheet schemas.
 
-Validates structural alignment, column count, clean quoting, date parsing, and absence of
+Validates structural alignment, column count, clean quoting, date parsing, and absence of 
 NaN values in critical dispute tracking fields.
 """
 
@@ -383,7 +383,7 @@ def test_duplicate_email_prevention_logic(temp_environment):
 def test_min_calculation_guard_clause_empty_list():
     """Ensure min() evaluation with fallback prevents crashes when all phases are past due or empty."""
     phases = []
-
+    
     # Safe guard pattern tested: min(phases, default=None)
     next_due_phase = min(phases, key=lambda x: x.get("due_date", ""), default=None)
     assert next_due_phase is None, "Guard clause failed to return None for empty phase list"
@@ -400,7 +400,7 @@ def test_min_calculation_guard_clause_past_due():
     # Find earliest uncompleted phase safely
     uncompleted = [p for p in phases if not p["completed"]]
     next_phase = min(uncompleted, key=lambda x: x["due_date"], default=None)
-
+    
     assert next_phase is not None
     assert next_phase["phase"] in ["Phase 1", "Phase 2"]
 '''
@@ -421,3 +421,4 @@ print("Successfully generated pytest suite files in tests/ directory:")
 print("- tests/test_citation_accuracy.py")
 print("- tests/test_csv_validity.py")
 print("- tests/test_script_functionality.py")
+

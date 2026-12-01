@@ -80,7 +80,7 @@
       "C8_metal",
       "C9_csr"
     ],
-    "files_in_packet": 73
+    "files_in_packet": 74
   },
   "implemented_capabilities": {
     "calculations_reproducible": "scripts/calc_audit.py (Decimal arithmetic; writes audit/calc_results.json and audit/calc_schedule.csv)",
@@ -274,6 +274,7 @@
   ],
   "file_inventory": [
     ".gitattributes",
+    ".github/workflows/ci.yml",
     ".github/workflows/validate.yml",
     ".gitignore",
     "CHANGELOG.md",

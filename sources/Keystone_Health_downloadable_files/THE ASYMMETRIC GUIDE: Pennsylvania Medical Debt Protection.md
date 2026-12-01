@@ -133,7 +133,7 @@ def generate_fdcpa_dispute_letter(
 ) -> str:
     """FDCPA § 809(b) validation dispute + cease communication demand."""
     today = datetime.now().strftime("%B %d, %Y")
-
+    
     nsa_clause = (
         "Furthermore, this debt represents an illegal balance bill under the federal "
         "No Surprises Act (Public Law 116-260) and applicable Pennsylvania health laws. "
@@ -143,7 +143,7 @@ def generate_fdcpa_dispute_letter(
         else "The underlying charges are currently undergoing formal administrative appeal "
              "through the Pennsylvania Insurance Department external review process."
     )
-
+    
     return f'''{today}
 
 {patient_name}
@@ -159,26 +159,26 @@ RE: Account/Reference Number: {account_number}
 
 To Whom It May Concern,
 
-I am writing in response to your communication regarding the above-referenced account.
-Take notice that I am formally DISPUTING the validity of this debt in its entirety
-pursuant to the Fair Debt Collection Practices Act, 15 U.S.C. § 1692g(b), and the
+I am writing in response to your communication regarding the above-referenced account. 
+Take notice that I am formally DISPUTING the validity of this debt in its entirety 
+pursuant to the Fair Debt Collection Practices Act, 15 U.S.C. § 1692g(b), and the 
 Pennsylvania Fair Credit Extension Uniformity Act (FCEUA), 73 P.S. § 2270.4.
 
 {nsa_clause}
 
-Under 15 U.S.C. § 1692g(b), you are required to CEASE ALL COLLECTION ACTIVITY until
-you obtain verification of the debt or a copy of a judgment, and mail such verification
-to me.
+Under 15 U.S.C. § 1692g(b), you are required to CEASE ALL COLLECTION ACTIVITY until 
+you obtain verification of the debt or a copy of a judgment, and mail such verification 
+to me. 
 
-Furthermore, pursuant to 15 U.S.C. § 1692c(c), I hereby instruct you to CEASE ALL FURTHER
-COMMUNICATION with me regarding this debt, except to advise me that your collection
+Furthermore, pursuant to 15 U.S.C. § 1692c(c), I hereby instruct you to CEASE ALL FURTHER 
+COMMUNICATION with me regarding this debt, except to advise me that your collection 
 efforts are being terminated or that you are invoking specific statutory remedies.
 
-Be advised that reporting unverified or disputed debts to consumer credit reporting
+Be advised that reporting unverified or disputed debts to consumer credit reporting 
 agencies without noting the dispute violates 15 U.S.C. § 1692e(8) and 15 U.S.C. § 1681s-2(b).
 
-Any further contact with me regarding this account after receipt of this letter will
-be considered a willful violation of the FDCPA, for which I reserve the right to seek
+Any further contact with me regarding this account after receipt of this letter will 
+be considered a willful violation of the FDCPA, for which I reserve the right to seek 
 actual damages, statutory damages up to $1,000, and attorney's fees under 15 U.S.C. § 1692k.
 
 Sincerely,

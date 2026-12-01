@@ -42,7 +42,7 @@ Re: FINAL DEMAND FOR ADMINISTRATIVE HOLD & NOTICE OF REGULATORY ESCALATION
 
 Dear Billing Compliance Manager:
 
-I am writing in response to your rejection dated [Date of Rejection Letter] regarding my formal dispute of the balance bill referenced above.
+I am writing in response to your rejection dated [Date of Rejection Letter] regarding my formal dispute of the balance bill referenced above. 
 
 Your rejection fails to address the governing federal statutory protections established under Title I of Division BB of the Consolidated Appropriations Act, 2021 (Public Health Service Act §§ 2799A-1 through 2799A-3; 45 C.F.R. Part 149).
 

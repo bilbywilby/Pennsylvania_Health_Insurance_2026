@@ -60,11 +60,11 @@ Users may opt-in to anonymous analytics during first run:
 
 ## What We NEVER Track
 
-❌ Names, addresses, phone numbers
-❌ Medical condition details
-❌ Dollar amounts disputed
-❌ Provider/hospital names
-❌ Insurance company identities
+❌ Names, addresses, phone numbers  
+❌ Medical condition details  
+❌ Dollar amounts disputed  
+❌ Provider/hospital names  
+❌ Insurance company identities  
 
 ## Opt-Out Mechanism
 

@@ -2,8 +2,8 @@
 
 **Regulatory reference matrix, audit checklist, and deployment runbook for healthcare billing, collection, and PHI-handling operations.**
 
-Status: `v1.3 audit checklist` · `13 references` · `33 assertions` · `schema-validated`
-Last verification pass: 2026-11-02 / 2026-11-03
+Status: `v1.3 audit checklist` · `13 references` · `33 assertions` · `schema-validated`  
+Last verification pass: 2026-11-02 / 2026-11-03  
 Jurisdictional scope: United States federal law + Commonwealth of Pennsylvania
 
 ---

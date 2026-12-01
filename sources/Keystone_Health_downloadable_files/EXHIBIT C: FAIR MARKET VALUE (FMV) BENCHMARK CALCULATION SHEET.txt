@@ -6,7 +6,7 @@ PATIENT NAME:      [Patient Full Name]
 ACCOUNT NUMBER:    [Account / Invoice Number]
 DATE OF SERVICE:   [Date of Service]
 DISPUTED CPT CODE: 99214 (Office/Outpatient Visit, Established Patient)
-AUDIT METHODOLOGY: 2026 Medicare Physician Fee Schedule (MPFS) & Regional GPCI
+AUDIT METHODOLOGY: 2026 Medicare Physician Fee Schedule (MPFS) & Regional GPCI 
 
 --------------------------------------------------------------------------------
 1. NATIONAL BASE RELATIVE VALUE UNITS (RVUs)
@@ -50,8 +50,8 @@ LOCALIZED MEDICARE BASELINE VALUE:       $129.50
 --------------------------------------------------------------------------------
 5. COMMERCIAL FMV BENCHMARK SCALING
 --------------------------------------------------------------------------------
-Because commercial insurers reimburse above baseline Medicare rates, a standard
-market scaling multiplier of 175% is applied to establish an upper-bound Fair
+Because commercial insurers reimburse above baseline Medicare rates, a standard 
+market scaling multiplier of 175% is applied to establish an upper-bound Fair 
 Market Value benchmark.
 
   • Calculation:                         $129.50 × 1.75
@@ -69,7 +69,7 @@ FINAL CALCULATED COMMERCIAL FMV:         $226.63
 
 ================================================================================
 VERIFICATION & CERTIFICATION NOTE:
-All calculations are derived from published federal fee schedules (CMS-1832-F /
-2026 MPFS Final Rule) and state economic indices. This sheet serves as Exhibit C
+All calculations are derived from published federal fee schedules (CMS-1832-F / 
+2026 MPFS Final Rule) and state economic indices. This sheet serves as Exhibit C 
 supporting the formal administrative dispute and request for account adjustment.
 ================================================================================

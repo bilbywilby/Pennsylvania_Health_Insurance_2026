@@ -1,16 +1,4 @@
 #!/usr/bin/env python3
-try:
-    import requests
-except ModuleNotFoundError:
-    from types import SimpleNamespace
-    requests = SimpleNamespace(Session=object)
-
-def redact_account_id(value: str) -> str:
-    if not value:
-        return value
-    return value[:2] + '*' * max(0, len(value) - 4) + value[-2:] if len(value) > 4 else '***'
-
-
 """
 pytest unit tests for medical_debt_cms.py
 Note: This is a mock test; actual integration requires a live webhook URL.
@@ -18,6 +6,7 @@ Note: This is a mock test; actual integration requires a live webhook URL.
 
 import pytest
 from unittest.mock import patch, Mock
+import requests
 import json
 import datetime as dt
 import importlib.util
@@ -36,6 +25,7 @@ classify_risk = getattr(_mod, '_idempotency_key') if 'classify_risk' == '_idempo
 build_payload = getattr(_mod, '_idempotency_key') if 'build_payload' == '_idempotency_key' and not hasattr(_mod, '_idempotency_key') else getattr(_mod, 'build_payload')
 _idempotency_key = getattr(_mod, '_idempotency_key') if '_idempotency_key' == '_idempotency_key' and not hasattr(_mod, '_idempotency_key') else getattr(_mod, '_idempotency_key')
 current_date = getattr(_mod, '_idempotency_key') if 'current_date' == '_idempotency_key' and not hasattr(_mod, '_idempotency_key') else getattr(_mod, 'current_date')
+redact_account_id = getattr(_mod, 'redact_account_id')
 
 @pytest.fixture
 def sample_debts() -> list[dict]:

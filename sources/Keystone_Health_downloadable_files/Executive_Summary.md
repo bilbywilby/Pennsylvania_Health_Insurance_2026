@@ -17,7 +17,7 @@ The project consists of three primary interlocking components:
 
 ### B. The Consumer Plaintext Guide
 *   **Purpose:** User interface for the distressed consumer.
-*   **Architecture:**
+*   **Architecture:** 
     *   **Triage Quiz:** Routes users to "Type A" (NSA), "Type B" (FAP), or "Type C" (Standard) disputes.
     *   **Risk Framing:** High-visibility "Red Zone" warnings regarding court papers and "micro-payments."
     *   **Timeline:** Segmented into Day 0–7 (Preserve), Day 7–30 (Dispute), and Day 30–60 (Escalate).

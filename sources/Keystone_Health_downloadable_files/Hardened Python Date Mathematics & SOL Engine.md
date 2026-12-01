@@ -24,7 +24,7 @@ log_result() {
     local level="$1"
     local name="$2"
     local message="$3"
-
+    
     if [ "$level" -eq $L_CRITICAL ]; then
         echo "❌ [CRITICAL] $name: $message"
         OVERALL_STATUS=$L_CRITICAL
@@ -700,7 +700,7 @@ def redact_id(identifier: str, secret: str) -> str:
 def dispatch_orders():
     url = os.environ.get("DISPATCH_WEBHOOK_URL", "")
     secret = os.environ.get("HMAC_SECRET", "")
-
+    
     if not url.startswith("https://"):
         raise SecurityError("DISPATCH_WEBHOOK_URL must use HTTPS.")
     if len(secret) < 32:
@@ -725,10 +725,10 @@ def dispatch_orders():
 
         try:
             response = requests.post(
-                url,
-                json=payload,
+                url, 
+                json=payload, 
                 headers={"X-Idempotency-Key": idempotency_key},
-                allow_redirects=False,
+                allow_redirects=False, 
                 timeout=10
             )
             response.raise_for_status()
@@ -765,7 +765,7 @@ def generate_notices():
     secret = os.environ.get("HMAC_SECRET")
     if not secret or len(secret) < 32:
         raise EnvironmentError("Valid HMAC_SECRET (min 32 bytes) required.")
-
+    
     with open("data/debts.json", "r") as f:
         debts = json.load(f)
 
@@ -773,7 +773,7 @@ def generate_notices():
     for debt in debts:
         masked_id = hmac.new(secret.encode(), debt["account_id"].encode(), hashlib.sha256).hexdigest()
         notice_content = f"Notice for Account {masked_id}: "
-
+        
         if debt["violation_type"] == "501(r)":
             deadlines = calculate_501r_deadlines(debt["first_billing_date"])
             notice_content += f"ECA window ends {deadlines['eca_prohibition_end']}. FAP window ends {deadlines['fap_application_end']}."
@@ -781,9 +781,9 @@ def generate_notices():
             notice_content += "This debt is potentially time-barred under 42 Pa.C.S. § 5525(a). Please verify before payment."
         else:
             notice_content += "Please verify the validity of this debt."
-
+            
         notices.append({"document_id": debt["document_id"], "content": notice_content})
-
+    
     with open("data/generated_notices.json", "w") as f:
         json.dump(notices, f, indent=2)
 
@@ -1066,7 +1066,7 @@ def redact_id(identifier: str, secret: str) -> str:
 def dispatch_orders():
     url = os.environ.get("DISPATCH_WEBHOOK_URL", "")
     secret = os.environ.get("HMAC_SECRET", "")
-
+    
     if not url.startswith("https://"):
         raise SecurityError("DISPATCH_WEBHOOK_URL must use HTTPS.")
     if len(secret) < 32:
@@ -1091,10 +1091,10 @@ def dispatch_orders():
 
         try:
             response = requests.post(
-                url,
-                json=payload,
+                url, 
+                json=payload, 
                 headers={"X-Idempotency-Key": idempotency_key},
-                allow_redirects=False,
+                allow_redirects=False, 
                 timeout=10
             )
             response.raise_for_status()
@@ -1131,7 +1131,7 @@ def generate_notices():
     secret = os.environ.get("HMAC_SECRET")
     if not secret or len(secret) < 32:
         raise EnvironmentError("Valid HMAC_SECRET (min 32 bytes) required.")
-
+    
     with open("data/debts.json", "r") as f:
         debts = json.load(f)
 
@@ -1139,7 +1139,7 @@ def generate_notices():
     for debt in debts:
         masked_id = hmac.new(secret.encode(), debt["account_id"].encode(), hashlib.sha256).hexdigest()
         notice_content = f"Notice for Account {masked_id}: "
-
+        
         if debt["violation_type"] == "501(r)":
             deadlines = calculate_501r_deadlines(debt["first_billing_date"])
             notice_content += f"ECA window ends {deadlines['eca_prohibition_end']}. FAP window ends {deadlines['fap_application_end']}."
@@ -1147,9 +1147,9 @@ def generate_notices():
             notice_content += "This debt is potentially time-barred under 42 Pa.C.S. § 5525(a). Please verify before payment."
         else:
             notice_content += "Please verify the validity of this debt."
-
+            
         notices.append({"document_id": debt["document_id"], "content": notice_content})
-
+    
     with open("data/generated_notices.json", "w") as f:
         json.dump(notices, f, indent=2)
 

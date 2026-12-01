@@ -687,3 +687,4 @@ Signature: ______________________________     Date: _______________
 - [ ] Determine provider type (nonprofit hospital vs. other) — decides whether the FAP demand letter and 501(r) track apply
 - [ ] Reconcile the dispute tracker's October 2024 dates against actual correspondence dates
 ```
+

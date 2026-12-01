@@ -1,10 +1,10 @@
 # HANDOVER.md — Keystone Health No Surprises Act Dispute Toolkit
 
-**Repository:** `https://github.com/bilbywilby/Keystone_Health_downloadable_files`
-**Version:** 1.0.0 (Citation-Verified)
-**Last Updated:** November 4, 2026
-**Maintainer:** [Your Name/Contact]
-**Jurisdiction:** Pennsylvania, United States
+**Repository:** `https://github.com/bilbywilby/Keystone_Health_downloadable_files`  
+**Version:** 1.0.0 (Citation-Verified)  
+**Last Updated:** November 4, 2026  
+**Maintainer:** [Your Name/Contact]  
+**Jurisdiction:** Pennsylvania, United States  
 
 ---
 
@@ -550,9 +550,9 @@ echo "Repository restored from $(date)" | mail -s "KESTONE BACKUP RESTORED" main
 
 ## 📅 Last Maintenance Check
 
-**Date:** November 4, 2026
-**Performed By:** [Maintainer Name]
-**Next Scheduled Review:** February 4, 2027
+**Date:** November 4, 2026  
+**Performed By:** [Maintainer Name]  
+**Next Scheduled Review:** February 4, 2027  
 
 ### Audit Trail
 
@@ -588,6 +588,6 @@ echo "Repository restored from $(date)" | mail -s "KESTONE BACKUP RESTORED" main
 
 ---
 
-*Questions? Open an issue on GitHub or contact the maintainer directly.*
+*Questions? Open an issue on GitHub or contact the maintainer directly.*  
 *Last updated: November 4, 2026*
 ```

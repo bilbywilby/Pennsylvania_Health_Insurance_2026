@@ -50,8 +50,8 @@ Files with remaining flags are highlighted so reviewers can prioritize them.
 | QPA ghost-rate finding | A1.1 | 🟡 Secondary source — locate en banc opinion | § 1 QPA challenge |
 | IDR process changes 2026 | A2.1 | 🟡 Fee schedule [OPEN] — no number published | § 1 IDR note |
 
-**Total citations in README:** 32 unique references
-**Open verification flags:** 7 items (C1, C3, C4×2, C6, C2)
+**Total citations in README:** 32 unique references  
+**Open verification flags:** 7 items (C1, C3, C4×2, C6, C2)  
 **Files requiring legal review before publication:** 3 (those covering § 5533, FCEUA subsections, 201-9.2)
 
 ---
@@ -71,8 +71,8 @@ Files with remaining flags are highlighted so reviewers can prioritize them.
 | Court response deadline warning | C8 | 🔴 [OPEN] Varies by county | If you are sued |
 | PID external-review eligibility | C5 | 🟡 Scope not fully defined | Rejection section |
 
-**Total citations in Consumer Guide:** 10 unique references
-**Open verification flags:** 4 items (C1, C5, C8, partial 501(r) exceptions)
+**Total citations in Consumer Guide:** 10 unique references  
+**Open verification flags:** 4 items (C1, C5, C8, partial 501(r) exceptions)  
 **Priority for consumer-facing accuracy:** Resolve C1 (CMS phone) and C8 (court deadline range)
 
 ---
@@ -90,8 +90,8 @@ Files with remaining flags are highlighted so reviewers can prioritize them.
 | PID phone: 1-877-881-6388 | B3 | ✅ | Section 3 regulators |
 | CMS phone placeholder "[VERIFY]" | C1 | 🔴 [OPEN] Must resolve before mailing | Section 3 regulators |
 
-**Total citations in Template #8:** 8 unique references
-**Open verification flags:** 2 items (C1, C4)
+**Total citations in Template #8:** 8 unique references  
+**Open verification flags:** 2 items (C1, C4)  
 **Action required:** Update CMS placeholder with resolved number; fill 2270.4 pin cite
 
 ---
@@ -108,8 +108,8 @@ Files with remaining flags are highlighted so reviewers can prioritize them.
 | NSA reference | A2.9 | ✅ | Final paragraph |
 | FCEUA reference | B1 | ✅ | Final paragraph |
 
-**Total citations in Template #9:** 7 unique references
-**Open verification flags:** 3 items (501(r)(5), 501(r)(6), C6 regulation)
+**Total citations in Template #9:** 7 unique references  
+**Open verification flags:** 3 items (501(r)(5), 501(r)(6), C6 regulation)  
 **Priority:** Pull Treasury regulation text to confirm 120/240-day exact rules
 
 ---
@@ -126,8 +126,8 @@ Files with remaining flags are highlighted so reviewers can prioritize them.
 | 73 P.S. § 2270.4 | C4 | 🔴 [OPEN] Pin cite missing | Statutory grounds C |
 | PID phone: 1-877-881-6388 | B3 | ✅ | Header |
 
-**Total citations in Template #10:** 7 unique references
-**Open verification flags:** 1 item (C4)
+**Total citations in Template #10:** 7 unique references  
+**Open verification flags:** 1 item (C4)  
 **Priority:** Low — PID will validate statute internally anyway
 
 ---
@@ -143,8 +143,8 @@ Files with remaining flags are highlighted so reviewers can prioritize them.
 | 45 C.F.R. § 149.230 | A2.1 | ✅ | Violation allegation □ AIR AMBULANCE |
 | CMS phone placeholder "[VERIFY]" | C1 | 🔴 [OPEN] Must resolve before submission | Opening paragraph |
 
-**Total citations in Template #11:** 6 unique references
-**Open verification flags:** 1 item (C1)
+**Total citations in Template #11:** 6 unique references  
+**Open verification flags:** 1 item (C1)  
 **Priority:** High — CMS portal accepts complaints 24/7; wrong number wastes time
 
 ---
@@ -166,8 +166,8 @@ Files with remaining flags are highlighted so reviewers can prioritize them.
 | CMS phone: 1-800-985-3059 [VERIFY] | C1 | 🔴 [OPEN] Conflict unresolved | Section 3 |
 | PID phone: 1-877-881-6388 | B3 | ✅ | Section 3 |
 
-**Total citations in Template #12:** 12 unique references
-**Open verification flags:** 3 items (C1, C4×2)
+**Total citations in Template #12:** 12 unique references  
+**Open verification flags:** 3 items (C1, C4×2)  
 **Priority:** High — this is the enforcement-threat letter; credibility depends on accurate pin cites
 
 ---
@@ -183,8 +183,8 @@ Files with remaining flags are highlighted so reviewers can prioritize them.
 | 45 C.F.R. § 149.510 | A2.1 | ✅ | Section 3 relief 3 |
 | PID phone: 1-877-881-6388 | B3 | ✅ | Submission header |
 
-**Total citations in Template #13:** 6 unique references
-**Open verification flags:** 0 items (all resolved)
+**Total citations in Template #13:** 6 unique references  
+**Open verification flags:** 0 items (all resolved)  
 **Priority:** None — ready for shipment
 
 ---
@@ -209,8 +209,8 @@ Files with remaining flags are highlighted so reviewers can prioritize them.
 | PID phone: 1-877-881-6388 | B3 | ✅ | Section 4 |
 | PA AG phone: 1-877-888-4877 | B3 | ✅ | Section 4 |
 
-**Total citations in Template #8A:** 15 unique references
-**Open verification flags:** 5 items (C1, C3, C4, B4 pin cites ×2)
+**Total citations in Template #8A:** 15 unique references  
+**Open verification flags:** 5 items (C1, C3, C4, B4 pin cites ×2)  
 **Priority:** Highest — this is the most legally dense letter; credibility hinges on resolved statutory pins
 
 ---
@@ -224,8 +224,8 @@ Files with remaining flags are highlighted so reviewers can prioritize them.
 | SOL Reference date formula | C3 | 🔴 [NOTE] Header says "NOT a lawsuit deadline" | Column K header |
 | STATUS_ALERT formula | N/A | ✅ Internal logic — no external citations | Column N |
 
-**Total citations in Tracker:** 0 external citations (formula-based)
-**Open verification flags:** 3 disclaimer notes (built into headers as cautionary language)
+**Total citations in Tracker:** 0 external citations (formula-based)  
+**Open verification flags:** 3 disclaimer notes (built into headers as cautionary language)  
 **Priority:** Low — disclaimers properly warn users to verify actual rules
 
 ---
@@ -242,8 +242,8 @@ Files with remaining flags are highlighted so reviewers can prioritize them.
 | Certified Mail necessity | B1 | ✅ | Three Things section |
 | Plan-type screening guidance | B1 | ✅ | Three Things section |
 
-**Total citations in Reddit Draft:** 7 unique references
-**Open verification flags:** 2 items (C1, C3)
+**Total citations in Reddit Draft:** 7 unique references  
+**Open verification flags:** 2 items (C1, C3)  
 **Priority:** Moderate — Reddit post will drive traffic; wrong numbers waste readers' time
 
 ---
