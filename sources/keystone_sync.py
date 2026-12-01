@@ -1,4 +1,3 @@
-cat > ~keystone_sync.py <<'PYEOF'
 #!/usr/bin/env python3
 from __future__ import annotations
 
@@ -65,6 +64,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-PYEOF
-chmod 700 ~/keystone_sync.py
-python3 ~/keystone_sync.py
