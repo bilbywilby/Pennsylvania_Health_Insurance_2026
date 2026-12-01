@@ -1,3 +1,4 @@
+from __future__ import annotations
 import os
 """Cross-validation engine for derived public datasets.
 
@@ -7,7 +8,6 @@ upstream source values, flagging drift. This is the mechanism that keeps
 Sibling to audit_manifest.py, which covers file integrity, not semantics.
 """
 
-from __future__ import annotations
 import json
 
 CHECK_ITEM_KEYS = {"field", "derived_value", "source_value", "tolerance_pct"}

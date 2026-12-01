@@ -1,3 +1,4 @@
+from __future__ import annotations
 import json
 """Situation-based entry routing.
 
@@ -6,7 +7,6 @@ visit") to ordered next steps and the add-on modules that handle each part,
 so users never need taxonomy navigation.
 """
 
-from __future__ import annotations
 
 from . import pathways
 
