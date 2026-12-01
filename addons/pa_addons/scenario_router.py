@@ -1,3 +1,4 @@
+import json
 """Situation-based entry routing.
 
 Maps plain-language problem statements ("I got a $2,300 bill after an ER

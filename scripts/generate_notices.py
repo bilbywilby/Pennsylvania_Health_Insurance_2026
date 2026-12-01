@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+import sys
+import datetime
 """
 Generate legally grounded enforcement documents from debt records.
 Usage: python generate_notices.py data/debts.json > output/notices.txt

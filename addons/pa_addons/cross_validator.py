@@ -1,3 +1,4 @@
+import os
 """Cross-validation engine for derived public datasets.
 
 Compares numbers in derived metrics (FMV lookups, rate snapshots) against

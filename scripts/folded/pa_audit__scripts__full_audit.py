@@ -1,6 +1,6 @@
 ## The Complete `full_audit.py` (The Script That Ties Everything Together)
 
-```python
+# ```python
 #!/usr/bin/env python3
 """full_audit.py — Complete EOB audit: variance + NCCI + MUE + add-on + balance billing.
 
@@ -347,13 +347,13 @@ def main():
 
 if __name__ == "__main__":
     main()
-```
+# ```
 
 ## The `eob.json` Input Format (What You Actually Type)
 
-This is the file you create by hand (or OCR) from the patient's documents. Every field:
+# This is the file you create by hand (or OCR) from the patient's documents. Every field:'
 
-```json
+# ```json
 {
   "payer": "Highmark",
   "member_id": "HM123456789",
@@ -399,65 +399,65 @@ This is the file you create by hand (or OCR) from the patient's documents. Every
     }
   ]
 }
-```
+# ```
 
-**Where each field comes from:**
+# **Where each field comes from:**
 
-| Field | Source | Notes |
-|-------|--------|-------|
-| `payer` | Top of EOB | Payer name |
-| `member_id` | EOB header | Patient's insurance ID |
-| `date_of_service` | EOB or itemized bill | The date the service was rendered |
-| `provider_npi` | Itemized bill header | 10 digits |
-| `facility_in_network` | EOB (network status column) | Yes/No for the facility |
-| `provider_in_network` | EOB (network status column) | Yes/No for the rendering provider |
-| `dual_eligible` | Patient tells you / Medicare card | True if they have both Medicare + Medicaid |
-| `deductible_met` | EOB ("Deductible met: Yes/No") | Affects the balance billing check |
-| `coinsurance_rate` | EOB or plan documents | Usually 10%, 20%, or 30% |
-| `oop_remaining` | EOB ("OOP max remaining: $X") | Affects whether patient should owe anything |
-| `lines[].cpt` | Itemized bill (CPT column) | 5 alphanumeric chars |
-| `lines[].modifier` | Itemized bill (modifier column) | 2 chars or blank |
-| `lines[].pos` | Itemized bill or context | 11=office, 22=outpatient, 24=ER |
-| `lines[].billed` | Itemized bill (charge column) | What the provider charged |
-| `lines[].allowed` | EOB (allowed column) | What the payer approved |
-| `lines[].patient_responsibility` | EOB (your responsibility column) | What the patient was told to pay |
-| `lines[].carc` | EOB (adjustment code) | 2-5 char code (OB-157, OE-132, etc.) |
+# | Field | Source | Notes |
+# |-------|--------|-------|
+# | `payer` | Top of EOB | Payer name |
+# | `member_id` | EOB header | Patient's insurance ID |'
+# | `date_of_service` | EOB or itemized bill | The date the service was rendered |
+# | `provider_npi` | Itemized bill header | 10 digits |
+# | `facility_in_network` | EOB (network status column) | Yes/No for the facility |
+# | `provider_in_network` | EOB (network status column) | Yes/No for the rendering provider |
+# | `dual_eligible` | Patient tells you / Medicare card | True if they have both Medicare + Medicaid |
+# | `deductible_met` | EOB ("Deductible met: Yes/No") | Affects the balance billing check |
+# | `coinsurance_rate` | EOB or plan documents | Usually 10%, 20%, or 30% |
+# | `oop_remaining` | EOB ("OOP max remaining: $X") | Affects whether patient should owe anything |
+# | `lines[].cpt` | Itemized bill (CPT column) | 5 alphanumeric chars |
+# | `lines[].modifier` | Itemized bill (modifier column) | 2 chars or blank |
+# | `lines[].pos` | Itemized bill or context | 11=office, 22=outpatient, 24=ER |
+# | `lines[].billed` | Itemized bill (charge column) | What the provider charged |
+# | `lines[].allowed` | EOB (allowed column) | What the payer approved |
+# | `lines[].patient_responsibility` | EOB (your responsibility column) | What the patient was told to pay |
+# | `lines[].carc` | EOB (adjustment code) | 2-5 char code (OB-157, OE-132, etc.) |
 
-**The 30-second cross-check before running the audit:**
+# **The 30-second cross-check before running the audit:**
 
-```
-For each line:
-  billed - allowed = write_off (should be ≥ 0)
-  If deductible met: patient_resp ≈ allowed × coinsurance_rate
-  If patient_resp > allowed: STOP. You probably misread a column.
-```
+# ```
+# For each line:
+# billed - allowed = write_off (should be ≥ 0)
+# If deductible met: patient_resp ≈ allowed × coinsurance_rate
+# If patient_resp > allowed: STOP. You probably misread a column.
+# ```
 
 ## Case Management: The INDEX.md
 
-As you accumulate cases, `~/pa_audit/cases/INDEX.md` tracks everything:
+# As you accumulate cases, `~/pa_audit/cases/INDEX.md` tracks everything:
 
-```markdown
+# ```markdown
 # Case Index
 
-| Case ID | Patient | Payer | CPT | Flag | Status | Deadline |
-|---------|---------|-------|-----|------|--------|----------|
-| 2026-11-11_smith | J. Smith | Highmark | 72148-26 | BALANCE BILLING | Awaiting billing office | 2027-05-10 (180d) |
-| 2026-11-12_jones | M. Jones | UPMC | 27447 | OA-16 DENIAL | LMN drafted, awaiting signature | 2027-05-11 (180d) |
-| 2026-11-14_doe | R. Doe | Keystone | 99213 | PASS | Closed | — |
+# | Case ID | Patient | Payer | CPT | Flag | Status | Deadline |
+# |---------|---------|-------|-----|------|--------|----------|
+# | 2026-11-11_smith | J. Smith | Highmark | 72148-26 | BALANCE BILLING | Awaiting billing office | 2027-05-10 (180d) |
+# | 2026-11-12_jones | M. Jones | UPMC | 27447 | OA-16 DENIAL | LMN drafted, awaiting signature | 2027-05-11 (180d) |
+# | 2026-11-14_doe | R. Doe | Keystone | 99213 | PASS | Closed | — |
 
 ## Active Deadlines (sorted)
 
-| Deadline | Case | Action |
-|----------|------|--------|
-| 2026-11-25 | jones | Get physician signature on LMN |
-| 2026-12-01 | jones | File internal appeal with UPMC |
-| 2027-01-15 | jones | If denied: file PA DOI external review |
-| 2027-05-10 | smith | 180-day deadline (hard stop) |
-```
+# | Deadline | Case | Action |
+# |----------|------|--------|
+# | 2026-11-25 | jones | Get physician signature on LMN |
+# | 2026-12-01 | jones | File internal appeal with UPMC |
+# | 2027-01-15 | jones | If denied: file PA DOI external review |
+# | 2027-05-10 | smith | 180-day deadline (hard stop) |
+# ```
 
-**The deadline calculation:**
+# **The deadline calculation:**
 
-```python
+# ```python
 from datetime import date, timedelta
 
 def appeal_deadline(eob_date_str):
@@ -474,69 +474,69 @@ def external_review_deadline(denial_date_str):
     month = (month - 1) % 12 + 1
     day = min(denial.day, 28)  # Avoid month-length issues
     return date(year, month, day)
-```
+# ```
 
 ## Legal Liability: Operating as an Unpaid Patient Advocate
 
-This is the question nobody asks until it matters. You're not a lawyer, not a registered agent, not a licensed insurance adjuster. What are you?
+# This is the question nobody asks until it matters. You're not a lawyer, not a registered agent, not a licensed insurance adjuster. What are you?'
 
-**In PA, the relevant categories:**
+# **In PA, the relevant categories:**
 
-| Role | License Required? | What You Can Do | What You Can't Do |
-|------|:---:|----------------|------------------|
-| **Patient advocate** (unpaid, for a specific person) | No | Help them read their EOB, make phone calls, draft letters, file complaints | Give legal advice, represent them in court, charge a fee for "legal services" |
-| **Insurance agent/adjuster** | Yes (PA DOI license) | Negotiate with insurers for compensation, file claims on behalf of clients | — |
-| **Attorney** | Yes (PA Bar) | File lawsuits, represent in external review (formally), give legal advice | — |
-| **Medical billing auditor** (for providers) | No (but CPA/CPC certification common) | Audit provider billing, identify coding errors | Bill patients, give legal advice |
+# | Role | License Required? | What You Can Do | What You Can't Do |'
+# |------|:---:|----------------|------------------|
+# | **Patient advocate** (unpaid, for a specific person) | No | Help them read their EOB, make phone calls, draft letters, file complaints | Give legal advice, represent them in court, charge a fee for "legal services" |
+# | **Insurance agent/adjuster** | Yes (PA DOI license) | Negotiate with insurers for compensation, file claims on behalf of clients | — |
+# | **Attorney** | Yes (PA Bar) | File lawsuits, represent in external review (formally), give legal advice | — |
+# | **Medical billing auditor** (for providers) | No (but CPA/CPC certification common) | Audit provider billing, identify coding errors | Bill patients, give legal advice |
 
-**The safe zone:** If you're helping a specific person (family member, friend, volunteer) for free, and you're:
-- Reading documents they gave you
-- Making phone calls they authorize
-- Drafting letters they sign and send
-- Filing complaints with PA DOI / CMS on their behalf (with their written authorization)
+# **The safe zone:** If you're helping a specific person (family member, friend, volunteer) for free, and you're:
+# - Reading documents they gave you
+# - Making phone calls they authorize
+# - Drafting letters they sign and send
+# - Filing complaints with PA DOI / CMS on their behalf (with their written authorization)
 
-...you're a **patient advocate**, not a lawyer or agent. No license required. This is explicitly permitted.
+# ...you're a **patient advocate**, not a lawyer or agent. No license required. This is explicitly permitted.'
 
-**The line you must not cross:**
+# **The line you must not cross:**
 
-| Action | Risk |
-|--------|------|
-| Telling a patient "you have a legal right to X" | Fine (stating the law) |
-| Telling a patient "you should sue the provider" | **Crosses into legal advice** |
-| Charging a patient $50/hour for your time | **Requires insurance agent license** (PA DOI) |
-| Taking a percentage of the recovered amount | **Requires insurance agent license + contract** |
-| Filing a small claims complaint on their behalf | **Requires attorney license** (or they file it themselves) |
-| Signing documents as their "representative" without a HIPAA release | **HIPAA violation** |
+# | Action | Risk |
+# |--------|------|
+# | Telling a patient "you have a legal right to X" | Fine (stating the law) |
+# | Telling a patient "you should sue the provider" | **Crosses into legal advice** |
+# | Charging a patient $50/hour for your time | **Requires insurance agent license** (PA DOI) |
+# | Taking a percentage of the recovered amount | **Requires insurance agent license + contract** |
+# | Filing a small claims complaint on their behalf | **Requires attorney license** (or they file it themselves) |
+# | Signing documents as their "representative" without a HIPAA release | **HIPAA violation** |
 
-**The HIPAA release:** Before you look at anyone's EOB, medical records, or make any call on their behalf, you need a signed **HIPAA authorization** (45 CFR § 164.508). It's a one-page form:
+# **The HIPAA release:** Before you look at anyone's EOB, medical records, or make any call on their behalf, you need a signed **HIPAA authorization** (45 CFR § 164.508). It's a one-page form:
 
-```
-HIPAA AUTHORIZATION FOR DISCLOSURE OF PROTECTED HEALTH INFORMATION
+# ```
+# HIPAA AUTHORIZATION FOR DISCLOSURE OF PROTECTED HEALTH INFORMATION
 
-I, [Patient Name], authorize [Your Name] to receive and discuss
-my protected health information, including billing records,
-Explanations of Benefits, and claim status, with the following
-healthcare providers and health plans:
+# I, [Patient Name], authorize [Your Name] to receive and discuss
+# my protected health information, including billing records,
+# Explanations of Benefits, and claim status, with the following
+# healthcare providers and health plans:
 
-  Providers: [list or "any"]
-  Health Plans: [list or "any"]
+# Providers: [list or "any"]
+# Health Plans: [list or "any"]
 
-Purpose: To assist me in reviewing my medical bills and
-          pursuing any applicable disputes or appeals.
+# Purpose: To assist me in reviewing my medical bills and
+# pursuing any applicable disputes or appeals.
 
 Expiration: [Date or "treatment, payment, health care operations"]
 
-Signature: ________________________  Date: __________
+# Signature: ________________________  Date: __________
 
-I understand that I may revoke this authorization in writing at
-any time, and that my treatment will not be affected by whether
-I sign or revoke this authorization.
-```
+# I understand that I may revoke this authorization in writing at
+# any time, and that my treatment will not be affected by whether
+# I sign or revoke this authorization.
+# ```
 
-**The practical risk:** Low, if you stay in the "helping a specific person for free" zone. The PA DOI does not regulate patient advocates. The PA Bar does not regulate non-legal assistance. The only real risk is if you start doing this for multiple people, charging money, or giving advice that crosses into "practice of law" or "unlicensed insurance adjustment."
+# **The practical risk:** Low, if you stay in the "helping a specific person for free" zone. The PA DOI does not regulate patient advocates. The PA Bar does not regulate non-legal assistance. The only real risk is if you start doing this for multiple people, charging money, or giving advice that crosses into "practice of law" or "unlicensed insurance adjustment."
 
-**The disclaimer to include in every case file:**
+# **The disclaimer to include in every case file:**
 
-```
-I am not an attorney, insurance agent, or licensed adjuster.
-I am assisting [Pati
+# ```
+# I am not an attorney, insurance agent, or licensed adjuster.
+# I am assisting [Pati
