@@ -87,7 +87,7 @@
     "@cloudflare/vite-plugin": "^1.70.1",
     "@cloudflare/workers-types": "^4.20250424.0",
     "@eslint/js": "^9.22.0",
-    "@types/node": "^22.15.3",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.3.1",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
