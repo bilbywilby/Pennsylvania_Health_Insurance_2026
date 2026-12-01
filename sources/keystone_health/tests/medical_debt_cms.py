@@ -1,4 +1,16 @@
 #!/usr/bin/env python3
+try:
+    import requests
+except ModuleNotFoundError:
+    from types import SimpleNamespace
+    requests = SimpleNamespace(Session=object)
+
+def redact_account_id(value: str) -> str:
+    if not value:
+        return value
+    return value[:2] + '*' * max(0, len(value) - 4) + value[-2:] if len(value) > 4 else '***'
+
+
 """
 pytest unit tests for medical_debt_cms.py
 Note: This is a mock test; actual integration requires a live webhook URL.
