@@ -1479,12 +1479,12 @@
       "sha256": "61f334d3b62cef518d9e3bffa0c5f10b0260ee4634b7c8d1322d0a695ceecb2d"
     },
     {
-      "path": "sources/Keystone_Health_November_2026/keystone-health-november-2026-keystone-health-november-2026-generate-handover.py",
+      "path": "sources/Keystone_Health_November_2026/keystone-health-november-2026-generate-handover.py",
       "sha256": "9316d483d2e25e4edb7906b4f110be5029df90d0e6eeef7a81554e6e5a62368d",
       "size": 13104
     },
     {
-      "path": "sources/Keystone_Health_November_2026/keystone-health-november-2026-keystone-health-november-2026-handover.json",
+      "path": "sources/Keystone_Health_November_2026/keystone-health-november-2026-handover.json",
       "sha256": "5afd6fe1fae03d5f683195d90620d963d9e3faa60dd461b0bb9c3f6bd439ff97",
       "size": 13430
     },
@@ -1659,12 +1659,12 @@
       "size": 1124
     },
     {
-      "path": "sources/Keystone_Health_downloadable_files/keystone-health-downloadable-files-keystone-health-downloadable-files-handover.json",
+      "path": "sources/Keystone_Health_downloadable_files/keystone-health-downloadable-files-handover.json",
       "sha256": "fb6b04fc94c75f052c855ee7216b5e17091dadc3636cd5919acb24eb6a1b23b3",
       "size": 11534
     },
     {
-      "path": "sources/Keystone_Health_downloadable_files/keystone-health-downloadable-files-keystone-health-downloadable-files-handover.md",
+      "path": "sources/Keystone_Health_downloadable_files/keystone-health-downloadable-files-handover.md",
       "sha256": "128f0b143486f519e2b907c8a7695714a5f385dc5cdca69e2b960c5c68f32ba9",
       "size": 22825
     },
@@ -1734,7 +1734,7 @@
       "sha256": "6a6638f3aea9cbb04516f85837baed0c0f71cadde2a5ea32dacf2f6ed56e6ad6"
     },
     {
-      "path": "sources/Pennsylvania_Health_Insurance_November_2026/pennsylvania-health-insurance-november-2026-pennsylvania-health-insurance-november-2026-handover.json",
+      "path": "sources/Pennsylvania_Health_Insurance_November_2026/pennsylvania-health-insurance-november-2026-handover.json",
       "sha256": "287f5d2b51765799ce750250601569671303ef4c5d484bde4bf936d6a416a236",
       "size": 14624
     },
@@ -2839,7 +2839,7 @@
       "size": 1490
     },
     {
-      "path": "sources/Pennsylvania_Healthcare_September_2026/pennsylvania-healthcare-september-2026-pennsylvania-healthcare-september-2026-pii-purge-project-handover-document.md",
+      "path": "sources/Pennsylvania_Healthcare_September_2026/pennsylvania-healthcare-september-2026-pii-purge-project-handover-document.md",
       "sha256": "c47a19f66240f76df6017371ef8057bb9f17d7a48aaa07f5dad1639df7976c28",
       "size": 5948
     },
@@ -4054,7 +4054,7 @@
       "sha256": "8e4dc32770ed133b822d121c72bbfa37e66d0a361ea7aa22e8c99ffa3f5aca47"
     },
     {
-      "path": "sources/animated-umbrella/animated-umbrella-animated-umbrella-handover.json",
+      "path": "sources/animated-umbrella/animated-umbrella-handover.json",
       "sha256": "2329b7a19166f88ed7b203ac3743780a7ae4d52b363cb080e6cecc992de52f3c",
       "size": 3073
     },
@@ -4294,12 +4294,12 @@
       "sha256": "56d76db421ab2366456619fe8be84f5a8b5a2e8f7e393daec26bed952388ca8b"
     },
     {
-      "path": "sources/handover_session_20261106/handover-session-20261106-handover-session-20261106-handover.json",
+      "path": "sources/handover_session_20261106/handover-session-20261106-handover.json",
       "sha256": "d3fcc4dabebc5635e4df8c13f5d13fb7a7950cc9fdd97521dfbe70465a3d1237",
       "size": 32705
     },
     {
-      "path": "sources/handover_session_20261106/handover-session-20261106-handover-session-20261106-verify-handover.py",
+      "path": "sources/handover_session_20261106/handover-session-20261106-verify-handover.py",
       "sha256": "b805d24cf852b223ba97c80a1c6576b680e3420dcb87613af8d6f2fe42d34c16",
       "size": 1402
     },
@@ -4919,7 +4919,7 @@
       "sha256": "ce791041fb029b185bd87709f31cf939cd6c158172aec1fdb82507b33a071485"
     },
     {
-      "path": "sources/keystone-sync/keystone-sync-keystone-sync-handover.json",
+      "path": "sources/keystone-sync/keystone-sync-handover.json",
       "sha256": "f54972e0f9da7e021d59c114366ae3e577267a9786e37703df29da0977e04f7d",
       "size": 4159
     },
