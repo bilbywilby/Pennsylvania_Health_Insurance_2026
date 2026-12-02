@@ -11,7 +11,7 @@
     "sources/pa_ra_onepagers",
     "sources/keystone_health"
   ],
-  "file_count": 1674,
+  "file_count": 1681,
   "files": [
     {
       "path": ".flake8",
@@ -57,6 +57,41 @@
       "path": ".manifests/MANIFEST.sha256.part-01",
       "sha256": "252d0c022b95d741edc7308cd37f28f1c7732a2b4818430193b4cfc28ddcd583",
       "size": 2685562
+    },
+    {
+      "path": ".manifests/sources_Pennsylvania_Healthcare_September_2026_Pennsylvania Health Insurance Market Volatility.pdf.part-00",
+      "sha256": "9b47f22a88fb5a320ce15d0bdae080bd2545ceac95b83a6dcbb0ff9d29b62609",
+      "size": 4194304
+    },
+    {
+      "path": ".manifests/sources_Pennsylvania_Healthcare_September_2026_Pennsylvania Health Insurance Market Volatility.pdf.part-01",
+      "sha256": "fe8043e1a7a2101f1eddae564194d7b096f22aa41e04cc7dc780aeeff403aa3f",
+      "size": 4194304
+    },
+    {
+      "path": ".manifests/sources_Pennsylvania_Healthcare_September_2026_Pennsylvania Health Insurance Market Volatility.pdf.part-02",
+      "sha256": "e11b7ef087814431526a2ef76168e80408291271cb24f8a156f84c387e2f6a2b",
+      "size": 3107693
+    },
+    {
+      "path": ".manifests/sources_keystone_health_Pennsylvania Health Market Forensic Audit.pptx.part-00",
+      "sha256": "c8140a1c73afc7f397f182bd6def2b1f011ffd9ee7dc6076436b6a4c9d261ae5",
+      "size": 4194304
+    },
+    {
+      "path": ".manifests/sources_keystone_health_Pennsylvania Health Market Forensic Audit.pptx.part-01",
+      "sha256": "477a4982cb61e3635b70472000ebdb854c80c5052fd7086c06125e87ac8b7418",
+      "size": 4194304
+    },
+    {
+      "path": ".manifests/sources_keystone_health_Pennsylvania Health Market Forensic Audit.pptx.part-02",
+      "sha256": "e7dc7e9d7a84d2acb0a7ff97b4ab907b6824eb0d7c1d9cbd6b7579c41a51c19b",
+      "size": 4194304
+    },
+    {
+      "path": ".manifests/sources_keystone_health_Pennsylvania Health Market Forensic Audit.pptx.part-03",
+      "sha256": "1c96e8dd48dcdc06d84f9d086b93d6afe85905bf3345eac751a4b634d7d07c4f",
+      "size": 1324074
     },
     {
       "path": "CONTRIBUTING.md",
@@ -8384,5 +8419,5 @@
       "size": 7871
     }
   ],
-  "reconciled_at": "2026-12-02T12:41:17Z"
+  "reconciled_at": "2026-12-02T12:45:58Z"
 }
