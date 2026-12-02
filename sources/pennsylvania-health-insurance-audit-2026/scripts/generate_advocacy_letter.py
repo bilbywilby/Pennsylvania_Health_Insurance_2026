@@ -2,21 +2,30 @@
 from __future__ import annotations
 
 import importlib.util
-from pathlib import Path
 import sys
+from pathlib import Path
 
-_SRC_FILE = Path(__file__).resolve().parent.parent / "src" / "generate_advocacy_letter.py"
-_MOD_NAME = "generate_advocacy_letter"
-_SPEC = importlib.util.spec_from_file_location(_MOD_NAME, _SRC_FILE)
-if _SPEC is None or _SPEC.loader is None:
-    raise ImportError(f"Unable to load {_SRC_FILE}")
-_MOD = sys.modules.get(_MOD_NAME)
-if _MOD is None:
-    _MOD = importlib.util.module_from_spec(_SPEC)
-    sys.modules[_MOD_NAME] = _MOD
-_SPEC.loader.exec_module(_MOD)
+_MOD_NAME = "pa_health_advocacy_letter_src"
+_SRC_PATH = Path(__file__).resolve().parent.parent / "src" / "generate_advocacy_letter.py"
 
-main = _MOD.main
+
+def _load_src_module():
+    existing = sys.modules.get(_MOD_NAME)
+    if existing is not None:
+        return existing
+    spec = importlib.util.spec_from_file_location(_MOD_NAME, str(_SRC_PATH))
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Unable to load module spec from {_SRC_PATH}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[_MOD_NAME] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def main(argv: list[str] | None = None) -> int:
+    mod = _load_src_module()
+    return mod.main(argv)
+
 
 if __name__ == "__main__":
     raise SystemExit(main())
