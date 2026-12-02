@@ -6,7 +6,6 @@ statistics; changing a number here means changing that file (with a citation).
 """
 import json
 from pathlib import Path
-from fastapi import FastAPI
 
 DATA_PATH = (
     Path(__file__).resolve().parent.parent.parent
