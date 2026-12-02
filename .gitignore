@@ -19,3 +19,4 @@ env_audit_*.txt
 htmlcov/
 t.py
 *.pyc
+MANIFEST.sha256

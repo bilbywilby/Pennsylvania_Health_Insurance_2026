@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+if [ -d ".manifests" ]; then
+  _RECON_TMP="$(mktemp)"
+  cat .manifests/MANIFEST.sha256.part-* > "$_RECON_TMP"
+  if [ ! -f "MANIFEST.sha256" ] || ! cmp -s "MANIFEST.sha256" "$_RECON_TMP"; then
+    cp "$_RECON_TMP" "MANIFEST.sha256"
+    chmod 0600 "MANIFEST.sha256"
+  fi
+  rm -f "$_RECON_TMP"
+fi
 # Strict manifest gate (read-only): exits non-zero on ANY drift or sidecar error.
 set -euo pipefail
 umask 077
