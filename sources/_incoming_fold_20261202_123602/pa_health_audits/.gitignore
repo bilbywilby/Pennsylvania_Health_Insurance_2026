@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+*.tsbuildinfo
+MANIFEST.sha256.old*
+.env
+*.pem
+*.key
