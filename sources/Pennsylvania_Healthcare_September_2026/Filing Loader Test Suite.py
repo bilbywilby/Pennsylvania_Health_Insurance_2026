@@ -4,8 +4,8 @@ from pathlib import Path
 # Path bootstrap for standalone execution
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-import pytest
 import schema_reconciliation as sr
+
 
 def test_validated_filings_flow_through_exposure():
     """Integration bridge proving validated filings schema compatibility with exposure calculation."""
@@ -18,6 +18,7 @@ def test_validated_filings_flow_through_exposure():
     exposure = sr.compute_rating_area_exposure(validated)
     assert exposure[1]["weighted_rate_change"] == 17.50
     assert exposure[1]["verified"] is True
+
 
 def test_unverified_row_poisons_group_verification_status(tmp_path):
     """Any unverified row within a serff-group poisons the group's verified flag."""

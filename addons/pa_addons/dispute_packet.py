@@ -4,7 +4,6 @@ Bundles role-tagged vault records (bill, EOB, denial letter, etc.) into a
 packet manifest whose digest covers the canonical document set and live
 vault file digests, so post-intake tampering is detected during assembly.
 """
-from __future__ import annotations
 
 import hashlib
 import json

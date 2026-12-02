@@ -10,8 +10,6 @@ Key goals:
 """
 
 import argparse
-import hashlib
-import json
 import logging
 import os
 import shutil
@@ -25,6 +23,8 @@ log.setLevel(logging.INFO)
 # ----------------------------------------------------------------------
 # Helper: storage‑cap verification (shared with existing script)
 # ----------------------------------------------------------------------
+
+
 def enough_space(dst: Path, max_mb: int) -> bool:
     """Return True if copying another file of size ≤ max_mb keeps us under the quota."""
     usage = shutil.disk_usage(dst.parent)
@@ -34,6 +34,8 @@ def enough_space(dst: Path, max_mb: int) -> bool:
 # ----------------------------------------------------------------------
 # Resilient staging function – the core of the patch
 # ----------------------------------------------------------------------
+
+
 def stage_file(src: Path, dst: Path, max_mb: int) -> bool:
     """
     Stage a single file from ``src`` to ``dst``.
@@ -77,6 +79,8 @@ def stage_file(src: Path, dst: Path, max_mb: int) -> bool:
 # ----------------------------------------------------------------------
 # Main orchestration (simplified example)
 # ----------------------------------------------------------------------
+
+
 def main(argv: List[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Stage files with hard‑link fallback.")
     parser.add_argument("--src-dir", required=True, help="Directory containing source files")

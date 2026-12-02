@@ -32,6 +32,8 @@ ALLOWED_EXTRA = set("\u00b7\u2013\u2014\u2022\u00d7\u2020\u2021")  # characters 
 
 
 # --------------------------------------------------------------------------- data + validation
+
+
 def load():
     return json.loads(DATA.read_text(encoding="utf-8"))
 
@@ -112,6 +114,8 @@ def validate(ds, cmap):
 
 
 # --------------------------------------------------------------------------- derived metrics
+
+
 def derive(ds, cmap):
     st = ds["statewide"]
     ind, sg = ds["individual"], ds["small_group"]
@@ -168,6 +172,8 @@ def derive(ds, cmap):
 
 
 # --------------------------------------------------------------------------- rendering
+
+
 def render(ds, derived, only_check=False):
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import letter
@@ -330,7 +336,6 @@ def render(ds, derived, only_check=False):
         flow.append(Spacer(1, 5))
 
         # mid band: cross-area chart + findings
-        cap = max(m["per_county"].items(), key=lambda kv: (kv[1]["on_pennie"], kv[0]))
         fewest = [c for c, v in m["per_county"].items() if v["on_pennie"] == m["min_on_pennie"]]
         thin = m["thin_counties"]
         thin_txt = f" ({', '.join(thin)})" if 0 < len(thin) <= 7 else ""
@@ -396,7 +401,6 @@ def render(ds, derived, only_check=False):
         flow.append(Spacer(1, 4))
 
         pe = st["pennie_enrollment"]
-        oe = st["open_enrollment_2027"]
         ctx = (f"<b>Statewide context.</b> PID approved 2027 averages of {sp(STATE_IND)} (individual; requested {ds['_chk']['ind27req']:+.2f}%, computed from PID, 2026a) and "
                f"{sp(STATE_SG)} (small group) (PID, 2026e). Pennie enrollment: {pe['2025_peak']:,} (2025 peak), {pe['2026-01-31_oe_close']:,} (OE close, 1/31/26), "
                f"{pe['2026-03-24']:,} (3/24/26) (Pennie, 2026b; PHLP, 2026). Open enrollment for 2027: Nov. 1, 2026 to Jan. 15, 2027; enroll by Dec. 15 for Jan. 1 coverage (PHLP, 2026). "
@@ -443,6 +447,7 @@ def render(ds, derived, only_check=False):
 
     results = []
     OUT.mkdir(exist_ok=True)
+
     def fit(a):
         fs = 8.2
         while True:

@@ -1,5 +1,4 @@
 import csv
-import json
 from pathlib import Path
 import pytest
 from bootstrap.pa_crosswalk_data import (

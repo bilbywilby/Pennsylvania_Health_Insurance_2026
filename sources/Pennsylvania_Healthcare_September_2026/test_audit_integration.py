@@ -2,7 +2,6 @@
 """
 Integration tests for bootstrap/04_audit.py (carrier rate filing auditor).
 """
-import csv
 import importlib.util
 import json
 import shutil
@@ -20,6 +19,7 @@ spec.loader.exec_module(audit_module)
 
 
 class BaseAuditTest(unittest.TestCase):
+
     def setUp(self):
         self.temp_dir = tempfile.mkdtemp()
         self.data_dir = Path(self.temp_dir) / "data"
@@ -53,6 +53,7 @@ class BaseAuditTest(unittest.TestCase):
 
 
 class TestSchemaErrors(BaseAuditTest):
+
     def test_missing_file_raises_schema_error(self):
         with self.assertRaises(audit_module.AuditSchemaError):
             audit_module.audit_carrier_rates()
@@ -75,6 +76,7 @@ class TestSchemaErrors(BaseAuditTest):
 
 
 class TestStructuralFindings(BaseAuditTest):
+
     def test_valid_row_with_bare_rating_area_passes(self):
         self.write_rates("carrier_name,approved_rate_change,rating_area\nHighmark,17.7,1\n")
         result = audit_module.audit_carrier_rates()

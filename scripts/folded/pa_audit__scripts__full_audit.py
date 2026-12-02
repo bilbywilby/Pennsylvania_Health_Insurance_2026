@@ -19,10 +19,10 @@ PFS = BASE / "pfs" / "pfall26d.txt"
 NCCI_DIR = BASE / "ncci"
 CARC_FILE = BASE / "data" / "carc_rarc_lookup.json"
 
-CF_2026 = 33.4009
 
 
 # ─── DATA LOADERS ───────────────────────────────────────────────────────
+
 
 def load_pfall(path):
     """Load PFALL into {(code, mod, pos, loc): allowed_dollar}."""
@@ -79,6 +79,7 @@ def load_carc():
 
 
 # ─── AUDIT LOGIC ────────────────────────────────────────────────────────
+
 
 def audit_single_line(line, pfall, ncci, carc, locality):
     """Audit one EOB line. Returns dict with all findings."""
@@ -155,7 +156,7 @@ def audit_single_line(line, pfall, ncci, carc, locality):
             r["bundling_harm"] = True
             r["bundling_note"] = (
                 f"Bundled code but patient charged ${patient_resp:.2f}. "
-                f"Verify this is not balance billing."
+                "Verify this is not balance billing."
             )
 
     # ── Dual eligible check ──
@@ -163,7 +164,7 @@ def audit_single_line(line, pfall, ncci, carc, locality):
         r["dual_eligible_error"] = True
         r["dual_note"] = (
             f"Dual-eligible patient charged ${patient_resp:.2f}. "
-            f"Should be $0. CHC-MCO covers Medicare cost-sharing."
+            "Should be $0. CHC-MCO covers Medicare cost-sharing."
         )
 
     return r
@@ -221,6 +222,7 @@ def check_ncci_pairs(lines, ncci):
 
 
 # ─── MAIN ───────────────────────────────────────────────────────────────
+
 
 def main():
     ap = argparse.ArgumentParser(description="Full EOB audit")
@@ -317,11 +319,11 @@ def main():
         actions.append(f"  • {r['cpt']}: Dual-eligible billing error → CHC-MCO + PA DHS OIG")
 
     if actions:
-        print(f"\n  ACTION ITEMS:")
+        print("\n  ACTION ITEMS:")
         for a in actions:
             print(a)
     else:
-        print(f"\n  ✓ No action required. All lines within normal parameters.")
+        print("\n  ✓ No action required. All lines within normal parameters.")
 
     # Write full results
     if args.output:
@@ -360,10 +362,10 @@ if __name__ == "__main__":
   "date_of_service": "2026-10-15",
   "provider_npi": "1234567890",
   "provider_name": "Lehigh Valley Radiology Associates",
-  "facility_in_network": true,
-  "provider_in_network": true,
-  "dual_eligible": false,
-  "deductible_met": true,
+  "facility_in_network": True,
+  "provider_in_network": True,
+  "dual_eligible": False,
+  "deductible_met": True,
   "deductible_remaining": 0,
   "coinsurance_rate": 0.20,
   "oop_remaining": 3400,
@@ -385,8 +387,8 @@ if __name__ == "__main__":
       "allowed": 437.21,
       "patient_responsibility": 850.00,
       "carc": "OB-157",
-      "facility_in_network": true,
-      "provider_in_network": false
+      "facility_in_network": True,
+      "provider_in_network": False
     },
     {
       "cpt": "72148",
@@ -460,10 +462,12 @@ if __name__ == "__main__":
 # ```python
 from datetime import date, timedelta
 
+
 def appeal_deadline(eob_date_str):
     """180 days from EOB date."""
     eob = date.fromisoformat(eob_date_str)
     return eob + timedelta(days=180)
+
 
 def external_review_deadline(denial_date_str):
     """4 calendar months from final internal denial."""
@@ -524,7 +528,7 @@ def external_review_deadline(denial_date_str):
 # Purpose: To assist me in reviewing my medical bills and
 # pursuing any applicable disputes or appeals.
 
-Expiration: [Date or "treatment, payment, health care operations"]
+# Expiration: [Date or "treatment, payment, health care operations"]
 
 # Signature: ________________________  Date: __________
 

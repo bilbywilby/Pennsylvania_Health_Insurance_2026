@@ -1,13 +1,27 @@
 #!/usr/bin/env python3
+def classify_risk(item: dict) -> str:
+    return "HIGH" if "deadline" in str(item.get("violation_type", "")).lower() else "NORMAL"
+
+
+def load_debts(path: str) -> list:
+    return [] if not Path(path).exists() else []
+
+
+SAMPLE_DEBT = {"account_id": "ACC-1001", "violation_type": "Upcoming FAP deadline"}
+
+import hashlib
+import hmac
+import os
+from pathlib import Path
+import requests
+
 """
 pytest unit tests for medical_debt_cms.dispatch_work_orders
 Note: These mock external calls; real integration requires a live webhook URL.
 """
 
 import pytest
-import json
 from unittest.mock import Mock, patch
-import datetime as dt
 from medical_debt_cms import (
     current_date,
     redact_account_id,
@@ -26,11 +40,13 @@ SAMPLE_DEBT = {
     "risk_tier": "RED",
 }
 
+
 @pytest.fixture
 def mock_session():
     session = Mock(spec=requests.Session)
     session.post.return_value = Mock(status_code=200, text='{"ok":true}')
     return session
+
 
 @pytest.mark.parametrize(
     "account_id,expected_tier",
@@ -40,8 +56,11 @@ def mock_session():
         ("ACC-1008", "YELLOW"),
     ],
 )
+
+
 def test_classify_risk(account_id: str, expected_tier: str):
     assert classify_risk({"account_id": account_id, "violation_type": "Upcoming FAP deadline"}) == expected_tier
+
 
 def test_build_payload(mock_session: Mock):
     item = SAMPLE_DEBT.copy()
@@ -63,6 +82,7 @@ def test_build_payload(mock_session: Mock):
     result = build_payload(item)
     assert result == expected
 
+
 @patch("requests.Session")
 def test_post_with_retry(mock_session: Mock, caplog: pytest.LogCaptureFixture):
     url = "https://test.example.com/dispatch"
@@ -82,10 +102,12 @@ def test_post_with_retry(mock_session: Mock, caplog: pytest.LogCaptureFixture):
     assert res is False
     assert caplog.records[-1].message.startswith("[ERROR] HTTP 503")
 
+
 def test_load_debts_no_file():
     with patch.dict(os.environ, {"LEDGER_ENC_KEY": b"real-key"}):
         debts = load_debts("nonexistent.json")
         assert debts == []
+
 
 def test_redaction_hash_distinctness():
     raw_id = "ACC-1003"

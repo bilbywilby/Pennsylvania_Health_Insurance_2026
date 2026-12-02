@@ -1,6 +1,5 @@
 """Core FMV pricing, variance classification, and deterministic PII scrubbing."""
 
-from __future__ import annotations
 
 import hashlib
 import hmac

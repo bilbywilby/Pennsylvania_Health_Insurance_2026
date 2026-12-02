@@ -22,6 +22,7 @@ def make_claim(**over):
 
 
 class TestDigest:
+
     def test_digest_computed_on_construction(self):
         c = make_claim()
         assert c.digest and len(c.digest) == 64
@@ -66,6 +67,7 @@ class TestDigest:
 
 
 class TestLedger:
+
     def test_register_new_claim(self):
         ledger = ProvenanceLedger({"a": make_claim(claim_id="a")})
         ledger.register(make_claim(claim_id="b", value=7))
@@ -101,6 +103,7 @@ class TestLedger:
 
 
 class TestStaleness:
+
     def test_boundary_day_not_stale(self):
         c = make_claim(staleness_days=90,
                        last_verified=date.today() - timedelta(days=90))
@@ -126,6 +129,7 @@ class TestStaleness:
 
 
 class TestStatutesGate:
+
     def test_missing_statutes_file_fails_closed(self):
         ledger = ProvenanceLedger({"a": make_claim(claim_id="a")})
         v = ArtifactValidator(ledger, statutes_path=None)
@@ -149,6 +153,7 @@ class TestStatutesGate:
 
 
 class TestClaimExtraction:
+
     def test_extract_dict_claim_id(self):
         assert extract_claim_ids({"a": {"claim_id": "x"}}) == {"x"}
 
@@ -161,6 +166,7 @@ class TestClaimExtraction:
 
 
 class TestPlaceholders:
+
     def test_detects_todo(self):
         assert "TODO" in scan_text_for_placeholders("value: TODO fill in")
 
@@ -169,6 +175,7 @@ class TestPlaceholders:
 
 
 class TestGoldenSeed:
+
     def test_seed_requires_citation(self, tmp_path):
         fp = tmp_path / "golden.json"
         fp.write_text(json.dumps({"golden": {"x": {"value": 1, "citation": ""}}}))

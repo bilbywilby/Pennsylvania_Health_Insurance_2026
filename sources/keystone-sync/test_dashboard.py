@@ -20,6 +20,7 @@ TOKEN = "t" * 24
 
 
 class HelperTests(unittest.TestCase):
+
     def test_safe_name_rejects_untrusted(self):
         bad = ["", None, "../etc/passwd", "a/b", "..", ".hidden", "a b",
                "x" * 200, "a\\b", "a\x00b", "/abs"]
@@ -66,7 +67,6 @@ class HelperTests(unittest.TestCase):
 
 
 class AppBase(unittest.TestCase):
-    token = TOKEN
 
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
@@ -109,6 +109,7 @@ class AppBase(unittest.TestCase):
 
 
 class AuthTests(AppBase):
+
     def test_token_required_on_api(self):
         self.assertEqual(self.c.get("/api/dags").status_code, 401)
         self.assertEqual(self.c.get("/api/dags", headers={"X-TM-Token": "wrong"}).status_code, 401)
@@ -144,6 +145,7 @@ class AuthTests(AppBase):
 
 
 class CsrfTests(AppBase):
+
     def test_post_without_csrf_rejected(self):
         r = self.c.post("/api/run", query_string={"dag": "nightly.json"}, headers=self.auth())
         self.assertEqual(r.status_code, 403)
@@ -184,6 +186,7 @@ class CsrfTests(AppBase):
 
 
 class TraversalTests(AppBase):
+
     def test_run_rejects_bad_names(self):
         for dag in ("../../etc/passwd", "..%2fx", "a/b", ".hidden", "nope.json", ""):
             with self.subTest(dag=dag):
@@ -207,6 +210,7 @@ class TraversalTests(AppBase):
 
 
 class MainTests(unittest.TestCase):
+
     def run_main(self, argv, env):
         err = io.StringIO()
         base = {k: v for k, v in os.environ.items() if k != "TM_DASHBOARD_TOKEN"}

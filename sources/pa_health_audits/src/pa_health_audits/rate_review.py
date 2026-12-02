@@ -1,6 +1,5 @@
 """Loader and schema/range validator for PY2027 Pennsylvania rate review data."""
 
-from __future__ import annotations
 
 import json
 from dataclasses import dataclass

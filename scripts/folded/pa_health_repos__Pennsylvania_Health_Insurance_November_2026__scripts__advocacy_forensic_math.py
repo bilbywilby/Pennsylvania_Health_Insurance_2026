@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Pure-Python stdlib port of FPL subsidy, resilience, and claim variance formulas."""
-from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 from decimal import Decimal, ROUND_HALF_UP

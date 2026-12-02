@@ -67,17 +67,17 @@ def main() -> None:
     """Main execution workflow."""
     args = parse_args()
 
-    print(f"==================================================")
+    print("==================================================")
     print(f" Starting {Config.APP_NAME} (v{Config.VERSION})")
     print(f" Audit Target Year: {Config.AUDIT_YEAR}")
-    print(f"==================================================")
+    print("==================================================")
 
     # Load custom dataset if available
     external_data = load_external_data(args.data_file)
-    
+
     # Instantiate Auditor
     auditor = MarketAuditor()
-    
+
     # If external data provided, override default carrier dicts if present
     if "carriers" in external_data:
         if "2026" in external_data["carriers"]:
@@ -87,7 +87,7 @@ def main() -> None:
 
     # Run Audit Summary
     summary = auditor.generate_summary_report()
-    
+
     # Recalculate high risk carriers based on CLI threshold parameter
     high_risk_carriers = auditor.get_high_risk_carriers(threshold=args.threshold)
     summary["statistics"]["high_risk_threshold_pct"] = args.threshold

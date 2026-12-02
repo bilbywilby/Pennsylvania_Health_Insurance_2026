@@ -33,7 +33,6 @@ client = TestClient(app)
 # --- ADAPT: path to the report whose Key Statistics table should
 # --- mirror /metrics/summary.
 REPORT_PATH = Path("docs/reports/statewide_status_report.docx")
-PARAMETRIZE_ALL_REPORTS = False  # flip True + glob REPORT_DIR if metrics
                                    # are duplicated across all nine
                                    # rating-area reports instead
 

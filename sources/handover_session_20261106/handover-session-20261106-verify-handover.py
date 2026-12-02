@@ -5,8 +5,12 @@ from pathlib import Path
 p = Path(sys.argv[1] if len(sys.argv) > 1 else Path.home() / "handover_session_20261106" / "HANDOVER.json")
 EXPECT_LINES, EXPECT_SHA = 659, "d3fcc4dabebc5635e4df8c13f5d13fb7a7950cc9fdd97521dfbe70465a3d1237"
 MUST = ["EXPOSE-001", "STAGE-001", "BACKUP-001", "G1 run_or_dry", "project_context", "os.link", "Never git add -A", "next_actions"]
+
+
 def bad(msg):
     print("error:", msg); sys.exit(1)
+
+
 if not p.is_file():
     bad(f"missing {p}")
 raw = p.read_bytes()

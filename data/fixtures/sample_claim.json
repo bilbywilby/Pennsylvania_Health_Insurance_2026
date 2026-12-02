@@ -1,0 +1,30 @@
+{
+  "claim_id": "CLM-PA-2027-0001",
+  "patient_token": "SAMPLE_TOKEN_NO_REAL_PII_0001",
+  "rating_area": "RA3",
+  "plain_language_guide": {
+    "billed_amount": "Amount the provider initially charged on the bill.",
+    "allowed_amount": "Negotiated or benchmark rate used to calculate coverage.",
+    "potential_savings_check": "Compare billed charges, allowed amounts, and code pairings before paying."
+  },
+  "is_facility": false,
+  "emergency_oon": false,
+  "lines": [
+    {
+      "line_id": 1,
+      "hcpcs": "99214",
+      "units": 1,
+      "billed_amount": 185.0,
+      "allowed_amount": 130.45,
+      "note": "Billed above sample reference rate; verify plan allowance and cost-sharing."
+    },
+    {
+      "line_id": 2,
+      "hcpcs": "72148",
+      "units": 1,
+      "billed_amount": 490.0,
+      "allowed_amount": 215.0,
+      "note": "Large gap between billed charge and reference amount; request itemized bill if unclear."
+    }
+  ]
+}

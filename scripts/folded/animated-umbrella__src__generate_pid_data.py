@@ -17,7 +17,7 @@ from datetime import datetime
 ROOT = Path(__file__).resolve().parent / "data"
 ROOT.mkdir(exist_ok=True)
 
-CARriers_DATA = [
+CARRIERS_DATA = [
     {"code": "AHP", "name": "Ambetter", "approved_2026": 37.85, "requested_2027": 40.90, "approved_2027_rate": 35.13, "action": "Cut"},
     {"code": "KPPL", "name": "Keystone Health Plan Central", "approved_2026": 22.41, "requested_2027": 33.83, "approved_2027_rate": 33.39, "action": "Cut"},
     {"code": "HPPP", "name": "Health Partners Plans", "approved_2026": 16.67, "requested_2027": 15.90, "approved_2027_rate": 18.35, "action": "Amended upward"},
@@ -66,6 +66,7 @@ INDIVIDUAL_2026_ONLY = {
     "share25": 0.0
 }
 
+
 def compute_weighted_avg(carriers, value_key, share_key="share26"):
     """Compute weighted average (handles carriers with None values)."""
     valid = [(c[value_key], c.get(share_key, 0)) for c in carriers if c.get(value_key) is not None and c.get(share_key, 0) > 0]
@@ -74,26 +75,28 @@ def compute_weighted_avg(carriers, value_key, share_key="share26"):
     values, shares = zip(*valid)
     return sum(v * s for v, s in valid) / sum(shares)
 
+
 def validate_dataset(carriers):
     """Validate dataset against PID published figures."""
     avg_approved = compute_weighted_avg(carriers, "approved_2027_rate")
     avg_requested = compute_weighted_avg(carriers, "requested_2027")
-    
+
     print(f"Computed weighted average approved: {avg_approved:.2f}%")
     print(f"Computed weighted average requested: {avg_requested:.2f}%")
     print(f"PID published approved: {STATEWIDE['pid_individual_2027_avg_approved']:.2f}%")
     print(f"PID published requested: {STATEWIDE['pid_individual_2027_avg_requested']:.2f}%")
-    
+
     # Note: This is a simplified check. Real validation needs actual market share weights
     tolerance = 2.0  # Higher tolerance until shares are populated
-    
+
     if abs(avg_approved - STATEWIDE['pid_individual_2027_avg_approved']) > tolerance:
         print(f"⚠️  WARNING: Computed average deviates from PID by {abs(avg_approved - STATEWIDE['pid_individual_2027_avg_approved']):.2f} points")
         print("   This suggests carrier mix or individual figures need verification.")
         return False
-    
+
     print("✓ Weighted average within expected range")
     return True
+
 
 def generate_json(carriers, output_path):
     """Generate the JSON dataset file."""
@@ -118,7 +121,7 @@ def generate_json(carriers, output_path):
             "PHLP2026": {"apa": "Pennsylvania Health Law Project (2026)", "url": "https://phlp.org"}
         }
     }
-    
+
     # Populate carrier basic info (expand as needed for full build_one_pagers.py compatibility)
     for c in carriers:
         carrier_entry = {
@@ -134,29 +137,31 @@ def generate_json(carriers, output_path):
         if c.get("approved_2026") is not None:
             carrier_entry["approved_2026"] = c["approved_2026"]
         dataset["individual"].append(carrier_entry)
-    
+
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(dataset, f, indent=2, ensure_ascii=False)
-    
+
     print(f"✓ Generated {output_path}")
     return output_path
+
 
 def generate_csv(carriers, output_path):
     """Generate the CSV file."""
     fieldnames = ["code", "name", "approved_2026", "requested_2027", "approved_2027_rate", "action"]
-    
+
     with open(output_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
-        
+
         for c in carriers:
             row = {k: v for k, v in c.items()}
             # Handle None values for CSV
             row["requested_2027"] = "" if row["requested_2027"] is None else row["requested_2027"]
             writer.writerow(row)
-    
+
     print(f"✓ Generated {output_path}")
     return output_path
+
 
 def main():
     print("=" * 60)
@@ -165,18 +170,18 @@ def main():
     print(f"Output directory: {ROOT}")
     print(f"Number of carriers: {len(CARRIERS_DATA)}")
     print()
-    
+
     # Validate
     if not validate_dataset(CARRIERS_DATA):
         print("\n⚠️  Dataset validation warnings. Review figures before publishing.")
-    
+
     # Generate files
     json_path = ROOT / "pa_ra_dataset_corrected.json"
     csv_path = ROOT / "carrier_rates.csv"
-    
+
     generate_json(CARRIERS_DATA, json_path)
     generate_csv(CARRIERS_DATA, csv_path)
-    
+
     # Summary
     print()
     print("=" * 60)
@@ -191,6 +196,7 @@ def main():
     print("  3. Populate county assignments from CMS crosswalk")
     print("  4. Run: python3 build_one_pagers.py --check")
     print("=" * 60)
+
 
 if __name__ == "__main__":
     main()

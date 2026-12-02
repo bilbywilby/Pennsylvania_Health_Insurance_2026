@@ -24,6 +24,7 @@ class Server:
         outer = self
 
         class H(BaseHTTPRequestHandler):
+
             def do_GET(self):
                 i = min(outer.hits, len(outer.script) - 1)
                 outer.hits += 1
@@ -59,6 +60,7 @@ def page(mutate=None):
 
 
 class TestFetch(unittest.TestCase):
+
     def run_fetch(self, script, **kw):
         srv, sleeps = Server(script), []
         try:
@@ -100,6 +102,7 @@ class TestFetch(unittest.TestCase):
 
 
 class TestCompare(unittest.TestCase):
+
     def run_cli(self, text, *extra):
         with tempfile.TemporaryDirectory() as d:
             f = Path(d) / "page.html"

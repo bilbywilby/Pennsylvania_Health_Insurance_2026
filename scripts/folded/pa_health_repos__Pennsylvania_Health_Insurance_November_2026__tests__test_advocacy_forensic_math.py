@@ -20,6 +20,7 @@ from advocacy_forensic_math import (
 
 
 class TestAdvocacyForensicMathPipeline(unittest.TestCase):
+
     def test_fpl_subsidy_cliff_and_enhanced(self) -> None:
         income_200 = (FPL_2026_BASE * Decimal("2")).quantize(Decimal("0.01"))
         std = calculate_fpl_subsidy(income_200, 1, "650.00", enhanced_credits_active=False)

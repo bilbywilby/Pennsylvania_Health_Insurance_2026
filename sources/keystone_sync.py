@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-from __future__ import annotations
 
 import os
 import subprocess
@@ -12,6 +11,7 @@ REPO_PATH = Path(os.environ.get(
 STATE_DIR = Path(os.environ.get(
     "KEYSTONE_STATE_DIR", Path.home() / ".local/state/keystone_sync"))
 LOG_FILE = STATE_DIR / "failures.log"
+
 
 def ensure_secure_storage() -> None:
     STATE_DIR.mkdir(parents=True, exist_ok=True)
@@ -26,6 +26,7 @@ def ensure_secure_storage() -> None:
     except OSError:
         pass
 
+
 def log_failure(exit_code: int, stdout: str, stderr: str) -> None:
     ensure_secure_storage()
     ts = datetime.now().isoformat(timespec="seconds")
@@ -37,6 +38,7 @@ def log_failure(exit_code: int, stdout: str, stderr: str) -> None:
     )
     with LOG_FILE.open("a", encoding="utf-8") as f:
         f.write(entry)
+
 
 def main() -> int:
     if not REPO_PATH.is_dir():
@@ -61,6 +63,7 @@ def main() -> int:
         return result.returncode
     print("[INFO] Git sync completed successfully.")
     return 0
+
 
 if __name__ == "__main__":
     sys.exit(main())

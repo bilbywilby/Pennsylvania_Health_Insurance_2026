@@ -5,7 +5,6 @@ provably references the documents received that day. Mirrors the repository's
 FOLD_MANIFEST integrity pattern at user-evidence granularity.
 """
 
-from __future__ import annotations
 
 import hashlib
 import json
@@ -41,6 +40,7 @@ def _atomic_write_json(path: Path, payload: dict[str, object]) -> None:
 
 
 class EvidenceVault:
+
     def __init__(self, vault_dir: Path) -> None:
         self.vault_dir = Path(vault_dir)
         self.manifest_path = self.vault_dir / MANIFEST_NAME

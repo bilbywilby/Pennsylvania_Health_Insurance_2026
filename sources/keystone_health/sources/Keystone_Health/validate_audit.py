@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-validate_audit.py - Strict Pydantic Schema Validation Utility 
+validate_audit.py - Strict Pydantic Schema Validation Utility
 For Keystone Health Forensic Navigator
 """
 
@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 from pydantic import BaseModel, Field, ValidationError
 
+
 class ChecklistItem(BaseModel):
     id: str
     label: str
@@ -17,19 +18,23 @@ class ChecklistItem(BaseModel):
     sublines: list[str] = Field(default_factory=list)
     category: str | None = None
 
+
 class ChecklistSchema(BaseModel):
     categories: list[str] = Field(default_factory=list)
     items: list[ChecklistItem]
+
 
 class AuditResultItem(BaseModel):
     item_id: str
     status: str = Field(..., description="Status must be 'pass', 'fail', or 'pending'")
     notes: str | None = None
 
+
 class AuditResultsSchema(BaseModel):
     audit_id: str
     timestamp: str
     results: list[AuditResultItem]
+
 
 def load_json(filepath: Path) -> dict:
     """Load and parse JSON file with robust error handling."""
@@ -43,13 +48,14 @@ def load_json(filepath: Path) -> dict:
         print(f"[ERROR] Unable to read {filepath}: {e}", file=sys.stderr)
         sys.exit(1)
 
+
 def main():
     parser = argparse.ArgumentParser(
         description="Validate Keystone Health audit checklists and execution results against strict Pydantic schemas."
     )
     parser.add_argument("checklist", type=Path, help="Path to checklist JSON file")
     parser.add_argument("results", type=Path, nargs="?", help="Optional path to audit results JSON file")
-    
+
     args = parser.parse_args()
 
     print(f"==> Validating checklist schema: {args.checklist}")
@@ -75,6 +81,7 @@ def main():
     print("==> All verification checks completed successfully.")
     sys.exit(0)
 
+
 if __name__ == "__main__":
     main()
 
@@ -91,6 +98,7 @@ STATUS = {"pass", "fail", "na", "unverified"}
 REQ_A = ("id", "claim", "field", "expect", "evidence", "basis")
 STALE_DAYS = 120
 
+
 def walk(o, path=""):
     if isinstance(o, dict):
         for k, v in o.items():
@@ -99,6 +107,7 @@ def walk(o, path=""):
     elif isinstance(o, list):
         for i, v in enumerate(o):
             yield from walk(v, f"{path}[{i}]")
+
 
 def check_checklist(d, today):
     E, W = [], []
@@ -149,6 +158,7 @@ def check_checklist(d, today):
             W.append(f"open todo at {path}: {v}")
     return E, W, aids
 
+
 def check_results(res, aids):
     E, W = [], []
     rows = res.get("results")
@@ -170,6 +180,7 @@ def check_results(res, aids):
     if counts["fail"]: W.append("at least one FAIL: check fail_stop triggers before closing the quarter")
     return E, W
 
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("checklist"); ap.add_argument("results", nargs="?")
@@ -188,11 +199,13 @@ def main():
         W.append("schema check skipped (jsonschema not installed); built-in checks still ran")
     if a.results and not E:
         e2, w2 = check_results(yaml.safe_load(open(a.results)), aids)
-        E += e2; W += w2
+        E += e2
+        W += w2
     for w in W: print("WARN ", w)
     for e in E: print("ERROR", e)
     print(f"{'FAIL' if E else 'OK'}: {len(E)} errors, {len(W)} warnings, {len(aids)} assertions")
     sys.exit(1 if E else 0)
+
 
 if __name__ == "__main__":
     main()

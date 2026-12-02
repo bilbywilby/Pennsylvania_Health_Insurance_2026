@@ -6,7 +6,6 @@ contestable under the No Surprises Act versus ordinary balance billing.
 Heuristic only - confirm against the actual EOB and plan documents.
 """
 
-from __future__ import annotations
 
 CONTESTABLE_TYPES = {"facility", "professional", "ancillary"}
 

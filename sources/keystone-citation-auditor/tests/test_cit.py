@@ -33,6 +33,7 @@ def test_run_audit_exit_codes_and_seed_flag(tmp_path: Path, capsys):
     cit = load_cit_module()
 
     class Args:
+
         def __init__(self, p: Path, seed: bool = False, style: str = "bracket"):
             self.path = p
             self.seed = seed
@@ -73,6 +74,7 @@ def test_run_discover_output(tmp_path: Path, capsys):
     cit = load_cit_module()
 
     class Args:
+
         def __init__(self, p: Path, style: str = "bracket"):
             self.path = p
             self.style = style
@@ -92,7 +94,6 @@ def test_seed_generates_json_and_md_ledgers(tmp_path: Path):
     doc.write_text("Use [CIT-100] and [CIT-200]\n", encoding="utf-8")
 
     class Args:
-        path = tmp_path
         style = "bracket"
 
     cit.run_seed(Args())
@@ -144,6 +145,7 @@ def test_run_verify_fresh_and_stale(tmp_path: Path, capsys):
     stale_str = (datetime.now() - timedelta(days=200)).strftime("%Y-%m-%d")
 
     class VerifyArgs:
+
         def __init__(self, p: Path, stale_days: int = 180):
             self.path = p
             self.stale_days = stale_days

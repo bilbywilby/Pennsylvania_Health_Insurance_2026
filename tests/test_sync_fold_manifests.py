@@ -1,4 +1,3 @@
-from __future__ import annotations
 
 import hashlib
 import json
@@ -6,8 +5,6 @@ import os
 import shutil
 import subprocess
 from pathlib import Path
-
-import pytest
 
 
 def _sha256_file(path: Path) -> str:

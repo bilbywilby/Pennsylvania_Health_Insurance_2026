@@ -50,11 +50,13 @@ AREA_ASSIGNMENTS: Dict[str, List[str]] = {
     "9": ["AHP", "GENG"]
 }
 
+
 def compute_weighted_avg(carriers: List[Dict[str, Any]], value_key: str, share_key: str = "share26") -> float:
     valid = [(c[value_key], c[share_key]) for c in carriers if c.get(value_key) is not None and c.get(share_key, 0) > 0]
     if not valid:
         return 0.0
     return sum(v * s for v, s in valid) / sum(s for _, s in valid)
+
 
 individual_carriers: List[Dict[str, Any]] = []
 for c in CARRIER_DATA:

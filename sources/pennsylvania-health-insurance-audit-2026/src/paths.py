@@ -10,8 +10,10 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
+
 def data_input(env_var: str, *rel_parts: str) -> Path:
     return Path(os.getenv(env_var, str(REPO_ROOT.joinpath(*rel_parts))))
+
 
 def data_output(*rel_parts: str) -> Path:
     return REPO_ROOT.joinpath(*rel_parts)

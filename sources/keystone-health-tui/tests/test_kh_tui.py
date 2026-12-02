@@ -105,6 +105,7 @@ def test_lmp_save_and_load_roundtrip(tmp_path: Path, monkeypatch):
     monkeypatch.setattr(curses, "has_colors", lambda: False)
 
     class DummyScreen:
+
         def getmaxyx(self):
             return (24, 80)
 
@@ -127,6 +128,7 @@ def test_check_citations_synergy_subprocess_paths(tmp_path: Path, monkeypatch):
     auditor.write_text("#!/usr/bin/env python3\n", encoding="utf-8")
 
     class DummyCompleted:
+
         def __init__(self, returncode: int, stdout: str = "", stderr: str = ""):
             self.returncode = returncode
             self.stdout = stdout
@@ -174,6 +176,7 @@ def test_inspect_workspace_live_manifest_and_git(tmp_path: Path, monkeypatch):
     (repo_dir / ".git").mkdir()
 
     class DummyProc:
+
         def __init__(self, returncode: int, stdout: str):
             self.returncode = returncode
             self.stdout = stdout

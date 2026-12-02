@@ -1,0 +1,5 @@
+hcpcs,service_name,plain_summary,non_facility_rate,facility_rate,work_rvu,pe_non_fac_rvu,pe_fac_rvu,mp_rvu
+99214,Office visit (moderate),Typical doctor office visit for an established patient,130.45,98.20,1.92,1.65,0.95,0.15
+72148,Lumbar spine MRI (no contrast),Lower-back MRI scan without contrast dye,215.00,110.50,1.75,4.10,1.20,0.32
+45378,Diagnostic colonoscopy,Colonoscopy to investigate symptoms or findings,340.80,185.40,3.69,5.40,2.10,0.28
+99285,Emergency room visit (high severity),High-complexity emergency department visit,245.00,190.00,5.10,1.10,0.85,0.45

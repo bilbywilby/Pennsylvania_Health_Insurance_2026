@@ -4,7 +4,6 @@ Verifies that FOLD_MANIFEST.sha256 matches the manifest and that each add-on
 file's recorded SHA-256 matches the file on disk. Run after every fold.
 """
 
-from __future__ import annotations
 
 import hashlib
 import json

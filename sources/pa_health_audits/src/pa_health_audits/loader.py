@@ -1,4 +1,6 @@
-import json
-from .core import f
-import pa_health_audits
-PATH="py2027/pa_rate_review_2027.json"
+"""Fixture and schedule loader helpers for pa_health_audits."""
+
+from pathlib import Path
+
+def resolve_fixture_path(base_dir: Path, filename: str) -> Path:
+    return base_dir / filename

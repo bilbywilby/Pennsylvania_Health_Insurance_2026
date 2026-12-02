@@ -61,6 +61,8 @@ def mock_session() -> Mock:
         (SAMPLE_DEBTS[2], "YELLOW"),
     ],
 )
+
+
 def test_classify_risk(debt_item: dict, expected_tier: str):
     assert classify_risk(debt_item) == expected_tier
 

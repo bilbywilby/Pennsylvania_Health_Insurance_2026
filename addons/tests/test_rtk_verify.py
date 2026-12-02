@@ -1,6 +1,5 @@
 """Tests for the verify-marker scanner and draft CLI."""
 
-import pytest
 
 from pa_addons import rtk_verify
 

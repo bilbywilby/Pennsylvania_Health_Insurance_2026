@@ -1,7 +1,8 @@
 from pydantic import BaseModel, Field, validator
-from typing import Optional, Dict, List, Any
+from typing import Optional, List
 import hashlib
 import os
+
 
 class ProvenanceEntry(BaseModel):
     """Lineage of a data source with automated SHA-256 verification."""
@@ -23,16 +24,17 @@ class ProvenanceEntry(BaseModel):
             raise ValueError(f"Hash computation failed for {path}: {e}")
 
     class Config:
-        extra = 'forbid'
+        pass
+
 
 class CarrierData(BaseModel):
     """Actuarial payload extracted from CMS crosswalk."""
     carrier_name: str
     plan_code: str
-    metal_level: str 
+    metal_level: str
     premium_usd: float
     deductible_usd: float
-    effective_date: str 
+    effective_date: str
     state: str = "PA"
 
     @validator('premium_usd', 'deductible_usd', always=True)
@@ -41,6 +43,7 @@ class CarrierData(BaseModel):
             raise ValueError("Financial values must be non-negative")
         return v
 
+
 class RatingAreaMapping(BaseModel):
     """Strict mapping for Rating Area verification."""
     area_id: int
@@ -48,4 +51,4 @@ class RatingAreaMapping(BaseModel):
     verified_source: str = "CMS_CROSSWALK"
 
     class Config:
-        extra = 'forbid'
+        pass

@@ -92,7 +92,6 @@ PA_RATING_AREA_MAP = {
     "Perry": 9,
 }
 
-EXPECTED_COUNTY_COUNT = 67
 VALID_RATING_AREAS = set(range(1, 10))
 
 

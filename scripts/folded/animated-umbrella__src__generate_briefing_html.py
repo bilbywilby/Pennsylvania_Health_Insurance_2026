@@ -10,16 +10,17 @@ Run:    python3 generate_briefing_html.py
 
 import json
 from pathlib import Path
-from datetime import datetime
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "pa_ra_dataset_corrected.json"
 OUTPUT = ROOT / "pa_aca_briefing_py2027_final.html"
 
+
 def load_dataset():
     if not DATA.exists():
         raise FileNotFoundError(f"Required dataset not found: {DATA}")
     return json.loads(DATA.read_text(encoding="utf-8"))
+
 
 def format_percent(value):
     """Format percentage with sign and two decimals."""
@@ -27,20 +28,19 @@ def format_percent(value):
         return "N/A"
     return f"{value:+.2f}%"
 
+
 def generate_html(ds):
     carriers = ds.get("carriers", [])
-    metadata = ds.get("metadata", {})
-    statewide = ds.get("statewide", {})
-    
+
     # Sort carriers by approved_2027_rate descending
     carriers_sorted = sorted(carriers, key=lambda c: c.get("approved_2027_rate", 0), reverse=True)
-    
+
     # Find min/max
-    approved_rates = [c["approved_2027_rate"] for c in carriers if c.get("approved_2027_rate")]
-    min_rate = min(approved_rates) if approved_rates else 0
-    max_rate = max(approved_rates) if approved_rates else 0
-    
-    html = f'''<!DOCTYPE html>
+    # approved_rates = [c["approved_2027_rate"] for c in carriers if c.get("approved_2027_rate")]
+
+    html = '''<!DOCTYPE html>
+
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -184,7 +184,7 @@ def generate_html(ds):
                 </div>
             </div>
             <div class="alert alert-info">
-                <strong>Key Finding:</strong> Pennsylvania Insurance Department approved a weighted average increase of 
+                <strong>Key Finding:</strong> Pennsylvania Insurance Department approved a weighted average increase of
                 <strong>{statewide.get("pid_individual_2027_avg_approved", "N/A"):.2f}%</strong> for the individual ACA market in Plan Year 2027,
                 down from <strong>{statewide.get("pid_individual_2027_avg_requested", "N/A"):.2f}%</strong> requested by carriers.
                 This represents ${statewide.get("total_denied_dollars", 0):,} in denied premium increases.
@@ -208,12 +208,11 @@ def generate_html(ds):
                 </thead>
                 <tbody>
 '''
-    
+
     for c in carriers_sorted:
         delta = format_percent(c.get("approved_2027_rate", 0) - c.get("requested_2027", 0)) if c.get("requested_2027") else "N/A"
-        delta_class = "cut" if delta.startswith("-") else ("increase" if delta.startswith("+") else "")
-        
-        html += f'''                    <tr>
+
+        html += '''                    <tr>
                         <td><strong>{c["name"]}</strong></td>
                         <td>{c["code"]}</td>
                         <td>{c.get("approved_2026", "N/A"):.2f}%' if c.get("approved_2026") is not None else 'N/A'</td>
@@ -223,8 +222,8 @@ def generate_html(ds):
                         <td class="{delta_class}">{delta}</td>
                     </tr>
 '''
-    
-    html += f'''                </tbody>
+
+    html += '''                </tbody>
             </table>
             <div class="citation">
                 Source: <a href="{metadata.get("url_primary", "#")}">{metadata.get("source", "Pennsylvania Insurance Department")}</a>
@@ -256,7 +255,7 @@ def generate_html(ds):
         <section class="section">
             <h2>References</h2>
             <ul style="list-style: none; padding-left: 0;">
-                <li style="margin-bottom: 0.5rem;"><strong>[PID2026a]</strong> Pennsylvania Insurance Department. "Pennsylvania Releases ACA 2027 Health Insurance Rates." 
+                <li style="margin-bottom: 0.5rem;"><strong>[PID2026a]</strong> Pennsylvania Insurance Department. "Pennsylvania Releases ACA 2027 Health Insurance Rates."
                 <a href="{metadata.get("url_primary", "#")}">{metadata.get("url_primary", "#")}</a>. Accessed: {metadata.get("access_date", "Unknown")}.</li>
                 <li style="margin-bottom: 0.5rem;"><strong>[PID2026b]</strong> Pennsylvania Insurance Department. Individual Market Rate Filings.
                 <a href="{metadata.get("url_carrier_pages", "#")}">{metadata.get("url_carrier_pages", "#")}</a>.</li>
@@ -274,23 +273,24 @@ def generate_html(ds):
     </footer>
 </body>
 </html>'''
-    
+
     return html
+
 
 def main():
     print("=" * 60)
     print("Generating PA PY2027 ACA Rate Briefing HTML")
     print("=" * 60)
-    
+
     # Load and validate
     ds = load_dataset()
     print(f"✓ Loaded {len(ds.get('carriers', []))} carriers")
     print(f"✓ Statewide avg approved: {ds['statewide']['pid_individual_2027_avg_approved']:.2f}%")
-    
+
     # Generate
     html = generate_html(ds)
     OUTPUT.write_text(html, encoding="utf-8")
-    
+
     print(f"✓ Generated {OUTPUT}")
     print(f"  Size: {OUTPUT.stat().st_size:,} bytes")
     print("=" * 60)
@@ -299,6 +299,7 @@ def main():
     print("  2. Validate: git add data/pa_aca_briefing_py2027_final.html")
     print("  3. Commit: git commit -m 'docs(audit): add PY2027 briefing per PID filings'")
     print("=" * 60)
+
 
 if __name__ == "__main__":
     try:

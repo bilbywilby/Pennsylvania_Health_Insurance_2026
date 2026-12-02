@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """src/provenance.py - Provenance with Pydantic v2 computed fields."""
 
-from __future__ import annotations
 
 import argparse
 import hashlib
@@ -11,7 +10,7 @@ import sys
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 from pydantic import BaseModel, Field, computed_field
 
@@ -19,6 +18,8 @@ from pydantic import BaseModel, Field, computed_field
 # ──────────────────────────────────────────────────────────────────────────────
 # HELPER: Atomic JSON Write
 # ──────────────────────────────────────────────────────────────────────────────
+
+
 def atomic_write_json(filepath: Path, data: Dict[str, Any]) -> None:
     """Write atomically via temp file + rename."""
     filepath.parent.mkdir(parents=True, exist_ok=True)
@@ -37,6 +38,8 @@ def atomic_write_json(filepath: Path, data: Dict[str, Any]) -> None:
 # ──────────────────────────────────────────────────────────────────────────────
 # PYDANTIC V2 PROVENANCE MODELS WITH COMPUTED FIELDS
 # ──────────────────────────────────────────────────────────────────────────────
+
+
 class ProvenanceEntry(BaseModel):
     """Provenance entry with immutably-bound SHA-256 hash."""
     name: str
@@ -96,6 +99,8 @@ class ProvenanceTracker(BaseModel):
 # ──────────────────────────────────────────────────────────────────────────────
 # HANDOVER JSON GENERATOR
 # ──────────────────────────────────────────────────────────────────────────────
+
+
 def generate_handover(
     critical_issue: Dict[str, Any],
     completed_work: Dict[str, Any],
@@ -118,6 +123,8 @@ def generate_handover(
 # ──────────────────────────────────────────────────────────────────────────────
 # CLI ENTRY POINT
 # ──────────────────────────────────────────────────────────────────────────────
+
+
 def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Record artifact provenance")
     parser.add_argument("--name", required=True, help="Human-readable artifact name")

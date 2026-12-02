@@ -58,6 +58,7 @@ FORBIDDEN_SOURCE_HOSTS = (
 # Errors
 # ---------------------------------------------------------------------------
 
+
 class ProvenanceError(Exception):
     """Base error for all provenance violations."""
 
@@ -77,6 +78,7 @@ class InvalidLedgerError(ProvenanceError):
 # ---------------------------------------------------------------------------
 # Claim model
 # ---------------------------------------------------------------------------
+
 
 class Claim(BaseModel):
     """One verifiable factual assertion with full sourcing."""
@@ -110,7 +112,7 @@ class Claim(BaseModel):
             if host in v:
                 raise ValueError(
                     f"source_url {v!r} points at {host} — placeholders are "
-                    f"forbidden in the ledger. Verify a real source."
+                    "forbidden in the ledger. Verify a real source."
                 )
         if not (v.startswith(("http://", "https://")) or Path(v).exists()):
             raise ValueError(
@@ -140,6 +142,7 @@ class Claim(BaseModel):
 # ---------------------------------------------------------------------------
 # Ledger
 # ---------------------------------------------------------------------------
+
 
 class ProvenanceLedger(Mapping[str, Claim]):
     """Loads, indexes, validates, and re-serializes the verification ledger.
@@ -200,7 +203,7 @@ class ProvenanceLedger(Mapping[str, Claim]):
         except KeyError:
             raise UnknownClaimError(
                 f"Claim {claim_id!r} is not in the ledger. A claim must be "
-                f"registered with a citation BEFORE it appears in an artifact."
+                "registered with a citation BEFORE it appears in an artifact."
             ) from None
 
     def __contains__(self, claim_id: object) -> bool:
@@ -223,7 +226,7 @@ class ProvenanceLedger(Mapping[str, Claim]):
         if claim.claim_id in self._claims and not overwrite:
             raise ProvenanceError(
                 f"Claim {claim.claim_id!r} already registered. Replacing a value "
-                f"requires explicit overwrite=True AND a fresh last_verified date."
+                "requires explicit overwrite=True AND a fresh last_verified date."
             )
         self._claims[claim.claim_id] = claim
 
@@ -287,6 +290,7 @@ def seed_from_golden_fixture(
 # Extraction helpers
 # ---------------------------------------------------------------------------
 
+
 def extract_claim_ids(node: Any, _depth: int = 0) -> set[str]:
     """Recursively collect every claim_id referenced anywhere in a structure.
 
@@ -300,7 +304,8 @@ def extract_claim_ids(node: Any, _depth: int = 0) -> set[str]:
     """
     PREFIX = "claim_id:"
     found: set[str] = set()
-    if _depth > 200:  # defensive; renderer enforces tighter bounds upstream
+    if _depth > 200:  # defensive
+        # renderer enforces tighter bounds upstream
         raise ValueError("extract_claim_ids: nesting exceeds 200 levels")
     if isinstance(node, dict):
         for key, value in node.items():
@@ -325,6 +330,7 @@ def scan_text_for_placeholders(text: str) -> list[str]:
 # ---------------------------------------------------------------------------
 # Validator
 # ---------------------------------------------------------------------------
+
 
 class ArtifactValidator:
     """Validates loaded artifacts against a ledger.
@@ -368,8 +374,8 @@ class ArtifactValidator:
         if citation not in self.verified_statutes:
             raise ProvenanceError(
                 f"Statutory citation {citation!r} is not in the verified column "
-                f"of statutes_2026.json — refusing to render. "
-                f"(This is the fabricated-citation guard.)"
+                "of statutes_2026.json — refusing to render. "
+                "(This is the fabricated-citation guard.)"
             )
 
     # -- validation --------------------------------------------------------------
@@ -433,6 +439,7 @@ class ArtifactValidator:
 # ---------------------------------------------------------------------------
 # CI entry point
 # ---------------------------------------------------------------------------
+
 
 def validate_tree(
     education_root: Path,

@@ -42,7 +42,6 @@ def main():
     ledger = rows("data/claims_ledger.csv")
     inventory = rows("data/public/source_inventory.csv")
     conflicts = rows("audit/conflicts_register.csv")
-    rates = rows("data/public/py2027_individual_rates_pid_2026-09-18.csv")
     calc = json.loads((ROOT / "audit" / "calc_results.json").read_text())
     audit = json.loads((ROOT / "audit" / "monthly_audit_2026-11.json").read_text())
     n_tests = len(re.findall(r"^\s+def test_", (ROOT / "tests" / "test_packet.py").read_text(), re.M))

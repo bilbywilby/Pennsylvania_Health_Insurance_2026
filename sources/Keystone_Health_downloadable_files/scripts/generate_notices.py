@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
+import datetime
+import sys
+
 """
 Generate legally grounded enforcement documents from debt records.
 Usage: python generate_notices.py data/debts.json > output/notices.txt
 """
 
 import json
-import os
 from pathlib import Path
 
 OUTPUT_DIR = Path("output/notices")
 OUTPUT_DIR.mkdir(exist_ok=True)
+
 
 def get_formatted_date(date_str: str) -> str:
     """Normalize date string for notices."""
@@ -19,14 +22,15 @@ def get_formatted_date(date_str: str) -> str:
     except Exception:
         return "[DATE]"
 
+
 def generate_pa_sol_notice(record: dict) -> str:
     """
     Generates a formal demand under 42 Pa.C.S. § 5525(a) asserting time-barred status.
     """
-    sol_expiration = record.get("sol_expiration_date", "[EXPIRATION_DATE]")
-    last_payment = record.get("last_payment_date", "[LAST_PAYMENT_DATE]")
 
-    notice = f"""LEGAL NOTICE: DEMAND TO CEASE COLLECTION ACTIVITY
+    notice = """LEGAL NOTICE: DEMAND TO CEASE COLLECTION ACTIVITY
+
+
 Date: {datetime.date.today().strftime('%m/%d/%Y')}
 Via Certified Mail (Return Receipt Requested)
 
@@ -59,15 +63,15 @@ Account Ref ID: {record['account_id']}
 Timestamp: {datetime.datetime.now().isoformat()}
 """
 
+
 def generate_irs_501r_complaint(record: dict) -> str:
     """
     Generates a regulatory complaint package under IRC § 501(r)(4)-(6) for submission alongside IRS Form 13909.
     """
-    hospital_ein = record.get('hospital_ein', 'EXEMPT-HOSPITAL')
-    facility_name = record.get('hospital_name', '[HOSPITAL_NAME]')
-    service_date = record.get('date_of_service', '[SERVICE_DATE]')
 
-    complaint = f"""REGULATORY COMPLAINT: VIOLATION OF IRC § 501(r) FINANCIAL ASSISTANCE & ECA RULES
+    complaint = """REGULATORY COMPLAINT: VIOLATION OF IRC § 501(r) FINANCIAL ASSISTANCE & ECA RULES
+
+
 Submission Type: IRS Form 13909 Attachment / PA Office of Attorney General Complaint
 Target Facility: {facility_name} (EIN: {hospital_ein})
 Facility Address: {record['hospital_address']}
@@ -103,6 +107,7 @@ Enforcement Tracking Key: {record['account_id']}
 Timestamp: {datetime.datetime.now().isoformat()}
 """
 
+
 def process_records(input_path: str = "data/debts.json") -> None:
     """Load debt records and write notices to output directory."""
     p_in = Path(input_path)
@@ -129,6 +134,7 @@ def process_records(input_path: str = "data/debts.json") -> None:
         with open(out_file, "w", encoding="utf-8") as out:
             out.write(content)
         print(f"✅ Generated: {out_file}")
+
 
 if __name__ == "__main__":
     process_records()

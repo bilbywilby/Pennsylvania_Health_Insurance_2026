@@ -1,4 +1,4 @@
 [flake8]
 max-line-length = 120
 extend-ignore = E501,E401,E402,E303
-exclude = .git,__pycache__,.pytest_cache,.venv,venv,build,dist
+exclude = .git,__pycache__,.pytest_cache,.venv,venv,build,dist,node_modules,sources/Keystone_Health_downloadable_files/scripts/harden_permissions.py

@@ -19,7 +19,6 @@ from typing import Any
 # Statutory thresholds and PY2027 PA marketplace reference metrics
 FMV_PASS_MAX_PCT = 15.0
 FMV_CRITICAL_MIN_PCT = 40.0
-DEFAULT_STALE_DAYS = 180
 SALT_FILENAME = ".keystone.salt"
 
 COLOR_PAIR_PASS = 1
@@ -66,7 +65,6 @@ TIER_PRIORITY = {
 class SaltManager:
     """Resolves PII HMAC salt from a 0600 vault file, environment variable, or fail-closed exit."""
 
-    ENV_VAR = "KEYSTONE_PII_SALT"
 
     @classmethod
     def salt_path_for(cls, workspace_dir: Path) -> Path:
@@ -535,7 +533,6 @@ def extract_finding_context(file_path: Path, record_id: str, salt: str, max_char
 
     scrubbed = scrub_pii(context, salt)
     return " ".join(scrubbed.split())[:max_chars]
-
 
 
 def inspect_workspace(workspace_dir: Path) -> dict[str, Any]:

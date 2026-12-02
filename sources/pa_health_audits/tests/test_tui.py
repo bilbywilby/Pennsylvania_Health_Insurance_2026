@@ -1,6 +1,5 @@
 """Unit tests for pa_health_audits.tui using monkeypatched curses and _run_cli."""
 
-from __future__ import annotations
 
 from collections import deque
 from pathlib import Path

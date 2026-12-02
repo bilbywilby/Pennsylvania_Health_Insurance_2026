@@ -7,7 +7,6 @@ being relied on in a dispute. Downstream tools (AIDecoder, wikis) should
 consume this module rather than embedding their own copies.
 """
 
-from __future__ import annotations
 
 TERMINOLOGY: dict[str, dict[str, str]] = {
     "deductible": {

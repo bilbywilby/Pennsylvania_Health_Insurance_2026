@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """src/tasks.py - Type-safe pipeline orchestration (replaces shell scripts)."""
 
-from __future__ import annotations
 
 import argparse
 import subprocess
@@ -10,6 +9,7 @@ from pathlib import Path
 from typing import List
 
 ROOT = Path(__file__).parent.parent.resolve()
+
 
 def run_cmd(args: List[str], check: bool = True) -> subprocess.CompletedProcess:
     """Run command with structured error handling."""
@@ -81,7 +81,7 @@ def pipeline_full() -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="PA ACA Rate Audit Pipeline Runner")
     subparsers = parser.add_subparsers(dest="command", required=True)
-    
+
     subparsers.add_parser("run", help="Execute full data pipeline")
     subparsers.add_parser("clean", help="Remove generated artifacts")
 

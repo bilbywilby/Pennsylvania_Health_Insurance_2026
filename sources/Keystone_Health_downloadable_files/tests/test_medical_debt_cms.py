@@ -24,9 +24,11 @@ ACCOUNTS = [
     {"id": "ACC-1015", "type": "Non-Profit", "first_statement": datetime.date(2020, 6, 1), "dvr_delivered": None},
 ]
 
+
 def calculate_sol(first_statement):
     # 4 years from first statement date (EDATE equivalent)
     return first_statement + relativedelta(years=4)
+
 
 @pytest.mark.parametrize("acc_id,expected_barred", [
     ("ACC-1001", False),
@@ -35,16 +37,21 @@ def calculate_sol(first_statement):
     ("ACC-1009", True),   # Expired Dec 15, 2025
     ("ACC-1015", True),   # Expired June 1, 2024
 ])
+
+
 def test_statute_of_limitations(acc_id, expected_barred):
     account = next(a for a in ACCOUNTS if a["id"] == acc_id)
     sol_date = calculate_sol(account["first_statement"])
     is_barred = CURRENT_DATE > sol_date
     assert is_barred == expected_barred, f"Account {acc_id} SOL status mismatch."
 
+
 @pytest.mark.parametrize("acc_id,expected_violation", [
     ("ACC-1011", True),   # FAP 240-day window expired April 2026
     ("ACC-1001", True),   # 240 days from 2026-02-01 is 2026-09-29 (< 2026-11-05)
 ])
+
+
 def test_fap_501r_compliance(acc_id, expected_violation):
     account = next(a for a in ACCOUNTS if a["id"] == acc_id)
     if account["type"] == "Non-Profit":

@@ -30,7 +30,6 @@ def main():
         m = derived[a]
         cs = m["counties"]
         ents = sorted(m["individual_filers"], key=lambda r: (-r["share26"], r["id"]))
-        full = {e["id"]: e for e in ds["individual"]}
         sgf = {e["id"]: e for e in ds["small_group"]}
         L = []
         L.append(f"# Rating Area {a}: PY2027 Audit\n")

@@ -1,4 +1,3 @@
-from __future__ import annotations
 import json
 """Situation-based entry routing.
 
@@ -8,7 +7,6 @@ so users never need taxonomy navigation.
 """
 
 
-from . import pathways
 
 ROUTES: dict[str, dict[str, object]] = {
     "er_surprise_bill": {

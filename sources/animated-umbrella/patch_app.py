@@ -1,4 +1,3 @@
-import re
 
 with open('src/App.jsx', 'r') as f:
     content = f.read()

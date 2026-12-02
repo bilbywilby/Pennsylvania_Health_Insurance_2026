@@ -6,7 +6,6 @@ PA Insurance Department complaint, collection defense). Interface layer is
 AppealGenerator; this module is the engine.
 """
 
-from __future__ import annotations
 
 PATHWAYS: dict[str, dict[str, object]] = {
     "claim_denial": {

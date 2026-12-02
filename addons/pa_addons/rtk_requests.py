@@ -4,7 +4,6 @@ Produces primary-source requests to PA agencies so repository datasets are
 refreshed from authorities rather than secondary coverage. Templates are drafting
 aids; confirm each agency's current submission channel before sending.
 """
-from __future__ import annotations
 
 AGENCIES: dict[str, dict[str, str]] = {
     "pa_insurance_department": {

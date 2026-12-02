@@ -5,7 +5,6 @@ Corrects all erroneous numbers from the previous draft.
 """
 
 from pathlib import Path
-import json
 from datetime import datetime
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -53,15 +52,11 @@ RATING_AREAS = {
 }
 
 # Statewide averages (VERIFIED: PID Sept 18, 2026)
-STATEWIDE_INDIVIDUAL_APPROVED = 15.97
-STATEWIDE_INDIVIDUAL_REQUESTED = 17.14
-STATEWIDE_SMALLGROUP_APPROVED = 10.28
-STATEWIDE_SMALLGROUP_REQUESTED = 11.49
-DENIED_PREMIUMS = 94.7  # Millions
 
 # ──────────────────────────────────────────────────────────────────────────────
 # HELPERS
 # ──────────────────────────────────────────────────────────────────────────────
+
 
 def pct(x):
     """Format percentage with sign."""
@@ -69,11 +64,13 @@ def pct(x):
         return "N/A"
     return f"+{x:.2f}%" if x >= 0 else f"{x:.2f}%"
 
+
 def compound(appr2026, appr2027):
     """Calculate two-year compounded rate."""
     if appr2026 is None or appr2027 is None:
         return None
     return ((1 + appr2026/100) * (1 + appr2027/100) - 1) * 100
+
 
 def sp(x, d=2):
     """Formatted string with sign."""
@@ -83,9 +80,9 @@ def sp(x, d=2):
 # GENERATE HTML
 # ──────────────────────────────────────────────────────────────────────────────
 
+
 def generate_html():
-    now = datetime.now().strftime("%Y-%m-%d %H:%M UTC")
-    
+
     # Build individual market table rows
     ind_rows = []
     for hios, name, pennie, appr26, req27, appr27, share, rationale in INDIVIDUAL_MARKET:
@@ -94,12 +91,9 @@ def generate_html():
             row += f'</td><td>N/A</td><td>{share:.2f}%</td><td>—</td></tr>'
             ind_rows.append(row)
             continue
-        compounded = compound(appr26, appr27)
-        delta = appr27 - req27
-        variance = sp(delta)
-        comp_str = f"{compounded:+.1f}%" if compounded else "N/A"
-        above_request = '<span style="color:green;font-weight:bold">▲</span>' if delta > 0 else ''
-        row = f'''<tr>
+        # compounded = compound(appr26, appr27)
+        # delta = appr27 - req27
+        row = '''<tr>
             <td>{name}</td>
             <td>{"✓" if pennie else "✗"}</td>
             <td>{pct(appr26)}</td>
@@ -111,23 +105,23 @@ def generate_html():
             <td>{rationale}</td>
         </tr>'''
         ind_rows.append(row)
-    
+
     # Build small group table rows
     sg_rows = []
     for name, req27, appr27, share in SMALL_GROUP_MARKET:
         row = f'<tr><td>{name}</td><td>{pct(req27)}</td><td><strong>{pct(appr27)}</strong></td><td>{share:.2f}%</td></tr>'
         sg_rows.append(row)
-    
+
     # Build rating area table rows
     ra_rows = []
     for ra_id in sorted(RATING_AREAS.keys()):
         ra = RATING_AREAS[ra_id]
-        counties = ', '.join(ra['counties'][:4]) + ('...' if len(ra['counties']) > 4 else '')
-        terms = ', '.join(f'{c}({pct_val}%)' for c, pct_val in ra['top_term'][:3]) if ra['top_term'] else 'None'
-        row = f'''<tr><td>{ra_id}</td><td>{counties}</td><td>{ra['n']}</td><td>{ra['mix']:.1f}% (#{ra['rank']})</td><td>{ra['thin']} of {ra['n']}</td><td>{terms}</td></tr>'''
+        row = '''<tr><td>{ra_id}</td><td>{counties}</td><td>{ra['n']}</td><td>{ra['mix']:.1f}% (#{ra['rank']})</td><td>{ra['thin']} of {ra['n']}</td><td>{terms}</td></tr>'''
         ra_rows.append(row)
-    
-    html = f'''<!DOCTYPE html>
+
+    html = '''<!DOCTYPE html>
+
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -158,7 +152,7 @@ def generate_html():
                 <strong><i class="fas fa-info-circle"></i> Important:</strong> This briefing has been <span class="verified-badge">VERIFIED</span> against PID's September 18, 2026 rate release. All figures cross-referenced with primary source filings.
             </div>
         </header>
-        
+
         <!-- Executive Summary Metrics -->
         <section class="mb-8">
             <h2 class="text-2xl font-bold mb-4"><i class="fas fa-chart-line"></i> Statewide Rate Approval Summary & Key Findings</h2>
@@ -184,7 +178,7 @@ def generate_html():
                     <div class="text-sm opacity-80 mt-1">HPP, KHPE, QCC</div>
                 </div>
             </div>
-            
+
             <div class="warning-box">
                 <strong><i class="fas fa-triangle-exclamation"></i> Corrections Applied (v1.1 vs v1.0):</strong>
                 <ul class="list-disc ml-5 mt-2">
@@ -196,7 +190,7 @@ def generate_html():
                 </ul>
             </div>
         </section>
-        
+
         <!-- Individual Market Table -->
         <section class="mb-8">
             <h2 class="text-2xl font-bold mb-4"><i class="fas fa-users"></i> Individual Market Rate Actions (VERIFIED: PID, 2026a)</h2>
@@ -225,7 +219,7 @@ def generate_html():
                 Carriers approved above request (<span style="color:green;font-weight:bold">▲</span>) justified by verified adverse risk pool morbidity.
             </div>
         </section>
-        
+
         <!-- Small Group Market Table -->
         <section class="mb-8">
             <h2 class="text-2xl font-bold mb-4"><i class="fas fa-building"></i> Small Group Rate Actions (VERIFIED: PID, 2026a)</h2>
@@ -245,7 +239,7 @@ def generate_html():
                 </table>
             </div>
         </section>
-        
+
         <!-- Rating Area Profiles -->
         <section class="mb-8">
             <h2 class="text-2xl font-bold mb-4"><i class="fas fa-map-marked-alt"></i> Rating Area Profiles (VERIFIED: CMS, 2024)</h2>
@@ -270,7 +264,7 @@ def generate_html():
                 <strong><i class="fas fa-info-circle"></i> Geographic Note:</strong> Lehigh and Northampton Counties are assigned to <strong>Rating Area 6</strong> per CMS crosswalk (not Area 7 as previously misstated).
             </div>
         </section>
-        
+
         <!-- Key Consumer Guidance -->
         <section class="mb-8">
             <h2 class="text-2xl font-bold mb-4"><i class="fas fa-hands-helping"></i> Consumer Guidance</h2>
@@ -278,7 +272,7 @@ def generate_html():
                 <h3 class="font-bold text-lg mb-2">Open Enrollment for PY2027</h3>
                 <p class="mb-4"><strong>Dates:</strong> November 1, 2026 – January 15, 2027<br/>
                 <strong>Deadline for Jan 1 Start:</strong> December 15, 2026</p>
-                
+
                 <h3 class="font-bold text-lg mb-2">What You Need to Know</h3>
                 <ul class="list-disc ml-5 space-y-2">
                     <li><strong>Verify your carrier's actual rate change:</strong> Statewide average masks wide variation (Oscar +1.38% to Ambetter +35.13%)</li>
@@ -286,7 +280,7 @@ def generate_html():
                     <li><strong>Compare across your rating area:</strong> See carrier footprints at <a href="https://pennie.com" class="text-blue-600 underline">pennie.com</a></li>
                     <li><strong>Know your appeal rights:</strong> Act 146 of 2022 grants binding external review through PID</li>
                 </ul>
-                
+
                 <div class="mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded">
                     <strong>Contact Information:</strong><br/>
                     • Pennie (enrollment): 1-844-844-8040<br/>
@@ -294,7 +288,7 @@ def generate_html():
                 </div>
             </div>
         </section>
-        
+
         <!-- Sources & Reproducibility -->
         <footer class="mt-12 pt-8 border-t border-gray-200">
             <h2 class="text-xl font-bold mb-4">Sources & Reproducibility</h2>
@@ -312,14 +306,16 @@ def generate_html():
     </div>
 </body>
 </html>'''
-    
+
     return html
+
 
 def main():
     html = generate_html()
     output_path = Path("pa_aca_briefing_py2027_final.html")
     output_path.write_text(html, encoding="utf-8")
     print(f"✅ Generated corrected briefing: {output_path} ({len(html)} bytes)")
+
 
 if __name__ == "__main__":
     main()

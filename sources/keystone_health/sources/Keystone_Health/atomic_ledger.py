@@ -27,7 +27,8 @@ from typing import Any, Dict, List, Union
 # TODO(security): Replace 0o600 placeholder once the compliance requirement
 # in TRP-006 (umask 077 bootstrap) is finalized. Track in a constant so it
 # is auditable from one place.
-LEDGER_FILE_MODE = 0o600          # owner read/write only; tighten or relax per policy
+LEDGER_FILE_MODE = 0o600          # owner read/write only
+# tighten or relax per policy
 LOCK_FILE_MODE = 0o600            # lock file holds no secrets but keep it consistent
 
 
@@ -231,7 +232,8 @@ from typing import Any, Dict, List, Union
 # TODO(security): Replace 0o600 placeholder once the compliance requirement
 # in TRP-006 (umask 077 bootstrap) is finalized. Track in a constant so it
 # is auditable from one place.
-LEDGER_FILE_MODE = 0o600          # owner read/write only; tighten or relax per policy
+LEDGER_FILE_MODE = 0o600          # owner read/write only
+# tighten or relax per policy
 LOCK_FILE_MODE = 0o600            # lock file holds no secrets but keep it consistent
 
 

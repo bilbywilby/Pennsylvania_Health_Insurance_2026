@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+import time
+
 """
 Medical Debt Case Management System
 
@@ -15,7 +17,6 @@ pip install requests cryptography python-dateutil
 """
 
 import json
-import csv
 import hashlib
 import hmac
 import datetime as dt
@@ -23,7 +24,7 @@ from pathlib import Path
 import os
 import sys
 import requests
-from typing import Dict, List, Tuple
+from typing import Dict, List
 
 # ---------- CONFIGURATION ----------
 DISPATCH_WEBHOOK_URL = os.getenv("DISPATCH_WEBHOOK_URL")
@@ -37,17 +38,22 @@ OUTPUT_DIR = Path("output")
 OUTPUT_DIR.mkdir(exist_ok=True)
 
 # ---------- HELPER FUNCTIONS ----------
+
+
 def current_date():
     return dt.datetime.now(dt.timezone.utc)
+
 
 def parse_datetime(s: str) -> dt.datetime:
     """Parse ISO string to UTC."""
     return dt.datetime.fromisoformat(s.replace('Z', '+00:00'))
 
+
 def compute_days_until(deadline_str: str) -> int:
     """Return days until deadline from now."""
     deadline = parse_datetime(deadline_str)
     return (deadline - current_date()).days
+
 
 def redact_account_id(value: str) -> str:
     """Simple placeholder redaction for non-BAA channels."""
@@ -55,6 +61,7 @@ def redact_account_id(value: str) -> str:
         return "REDACTED_ID"
     # In real PHI handling you'd use stronger methods (tokenization, hashing with key stored elsewhere)
     return f"ID-{hashlib.sha256(value.encode()).hexdigest()[:16]}"
+
 
 def build_payload(account_id: str,
                  document_id: str,
@@ -77,10 +84,12 @@ def build_payload(account_id: str,
         "idempotency_key": _idempotency_key(account_id, violation_type, deadline_str),
     }
 
+
 def _idempotency_key(base: str, vtype: str, deadline: str) -> str:
     """Compute HMAC-SHA256 key used by the dispatcher script."""
     message = f"{base}|{vtype}|{deadline}"
     return hmac.new(HMAC_SECRET, message.encode("utf-8"), hashlib.sha256).hexdigest()
+
 
 def post_with_retry(session: requests.Session,
                    url: str,
@@ -106,12 +115,15 @@ def post_with_retry(session: requests.Session,
     return False
 
 # ---------- DATA LOADING ----------
+
+
 def load_debts(filepath: str = "data/debts.json") -> List[Dict]:
     """Load debt records from JSON file."""
     if not Path(filepath).exists():
         return []
     with open(filepath, "r", encoding="utf-8") as f:
         return json.load(f)
+
 
 def save_log(entry: Dict) -> None:
     """Append an event to the log with a SHA digest."""
@@ -122,6 +134,8 @@ def save_log(entry: Dict) -> None:
         f.write(log_line)
 
 # ---------- PRIORITY ALERT ENGINE ----------
+
+
 def classify_risk(row: Dict) -> str:
     """
     Map violation type to tier based on regulatory requirements.
@@ -134,6 +148,7 @@ def classify_risk(row: Dict) -> str:
         return "YELLOW"
     else:
         return "GREEN"   # default catch-all
+
 
 def main() -> int:
     debts = load_debts()
@@ -192,6 +207,7 @@ def main() -> int:
     print(f"\nDispatch Summary: {successes} succeeded, {failures} failed.")
 
     return failures
+
 
 if __name__ == "__main__":
     sys.exit(main())

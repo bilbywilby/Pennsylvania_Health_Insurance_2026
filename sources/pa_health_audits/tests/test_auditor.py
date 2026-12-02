@@ -1,6 +1,5 @@
 """Expanded unit tests for pa_health_audits.auditor."""
 
-from __future__ import annotations
 
 import hashlib
 import hmac
@@ -39,6 +38,8 @@ def test_compute_fmv_default_and_custom_modifiers():
         (-10.0, -2.0),
     ],
 )
+
+
 def test_compute_fmv_rejects_negative_inputs(base_rate: float, modifier: float):
     with pytest.raises(ValueError, match="non-negative"):
         compute_fmv(base_rate, modifier)
@@ -65,6 +66,8 @@ def test_compute_fmv_rejects_negative_inputs(base_rate: float, modifier: float):
         (0.0, 100.0, -100.0, "CRITICAL_OVERCHARGE"),
     ],
 )
+
+
 def test_classify_variance_all_tiers_and_boundaries(
     billed: float,
     fmv: float,

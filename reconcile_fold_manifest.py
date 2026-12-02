@@ -3,7 +3,6 @@
 Pure-Python zero-dependency reconciler and deduplicator for FOLD_MANIFEST.json.
 """
 
-from __future__ import annotations
 
 import argparse
 import hashlib
@@ -40,6 +39,8 @@ def _git_ignored_rel_paths(repo_root: Path, rel_paths: list[str], is_dir: bool) 
         return ignored
     except OSError:
         return set()
+
+
 import sys
 import tempfile
 
@@ -290,6 +291,7 @@ def _write_manifest_stable(path, new):
     """Skip the write when only timestamp-like fields differ."""
     import json
     volatile = {"reconciled_at"}
+
     def norm(o):
         if isinstance(o, dict):
             return {k: norm(v) for k, v in o.items()

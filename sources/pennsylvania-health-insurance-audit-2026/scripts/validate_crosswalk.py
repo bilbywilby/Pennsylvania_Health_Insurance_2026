@@ -4,7 +4,6 @@
 import sys
 import json
 import os
-from pathlib import Path
 
 # Locate crosswalk JSON
 possible_json_paths = [
@@ -103,7 +102,7 @@ if mismatches:
     sys.exit(1)
 else:
     print("✅ ALL VALIDATION CHECKS PASSED")
-    print(f"   • 67 counties present, no duplicates")
-    print(f"   • All FIPS codes match established crosswalk")
-    print(f"   • All rating area assignments match")
+    print("   • 67 counties present, no duplicates")
+    print("   • All FIPS codes match established crosswalk")
+    print("   • All rating area assignments match")
     sys.exit(0)

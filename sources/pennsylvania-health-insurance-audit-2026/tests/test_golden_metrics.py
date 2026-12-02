@@ -12,7 +12,6 @@ prose into an enforceable merge gate:
 import json
 from pathlib import Path
 
-import pytest
 from fastapi.testclient import TestClient
 
 from src.api.main import app
@@ -43,7 +42,7 @@ def test_every_metric_matches_reported_value():
             mismatches.append(
                 f"{key}: API={metrics[key]!r} but report says {spec['value']!r} "
                 f"({spec['citation']}). Update the golden row WITH a new "
-                f"citation before changing this value."
+                "citation before changing this value."
             )
     assert not mismatches, "Golden-file drift detected:\n" + "\n".join(mismatches)
 
@@ -61,7 +60,7 @@ def test_no_uncited_new_metrics():
     ]
     assert not orphans, (
         f"Uncited metrics shipped to /metrics/summary: {orphans}. "
-        f"Add a golden row with a citation from the status report first."
+        "Add a golden row with a citation from the status report first."
     )
 
 
@@ -85,5 +84,5 @@ def test_golden_fixture_integrity():
     for key, spec in golden.items():
         assert "citation" in spec and spec["citation"], (
             f"Golden row '{key}' lacks a citation — unverified data cannot "
-            f"enter the contract"
+            "enter the contract"
         )

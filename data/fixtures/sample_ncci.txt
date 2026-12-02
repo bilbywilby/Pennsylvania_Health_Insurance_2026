@@ -1,0 +1,4 @@
+Column_1	Column_2	Effective_Date	Deletion_Date	Modifier_Indicator	Plain_Note
+45378	99214	20200101		1	Check if a modifier is justified when billed with a related visit
+72148	99214	20200101		0	Usually not billed together without distinct clinical support
+99285	99214	20210101		0	Separate office and ER visit pairing check

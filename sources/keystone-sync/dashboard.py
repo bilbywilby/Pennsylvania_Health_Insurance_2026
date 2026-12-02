@@ -52,6 +52,8 @@ def _now():
 # --------------------------------------------------------------------------
 # helpers (pure, unit-tested)
 # --------------------------------------------------------------------------
+
+
 def safe_name(raw):
     """Return raw if it is a plain, safe file name, else None."""
     if not raw or not isinstance(raw, str):
@@ -250,6 +252,8 @@ pre{white-space:pre-wrap;overflow:auto;max-height:50vh;margin:0;font-size:.8rem}
 # --------------------------------------------------------------------------
 # app factory
 # --------------------------------------------------------------------------
+
+
 def create_app(storage=None, token=None, master_bin=None):
     storage = Path(storage or os.environ.get("MASTER_STORAGE")
                    or (Path.home() / ".termux_master"))
@@ -369,7 +373,8 @@ def create_app(storage=None, token=None, master_bin=None):
         except ImportError:
             return jsonify(error="psutil not available"), 500
 
-        def probe(fn):  # Android may deny /proc reads; degrade per metric
+        def probe(fn):  # Android may deny /proc reads
+            # degrade per metric
             try:
                 return fn()
             except Exception:
