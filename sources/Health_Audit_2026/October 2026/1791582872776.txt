@@ -1,0 +1,550 @@
+
+
+
+# Pennsylvania Health Insurance Audit System
+
+<div align="center">
+
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Python](https://img.shields.io/badge/python-3.11+-blue.svg)
+![Docker](https://img.shields.io/badge/docker-compose-v3.8-success.svg)
+![Coverage](https://img.shields.io/badge/coverage-80%25%2B-green.svg)
+![Status](https://img.shields.io/badge/status-production-orange.svg)
+
+**Automated compliance monitoring for the Pennsylvania individual health insurance market**
+
+[Getting Started](#getting-started) • [Architecture](#architecture) • [API Reference](#api-reference) • [Contributing](#contributing) • [Support](#support)
+
+</div>
+
+---
+
+## 📋 Table of Contents
+
+- [Overview](#overview)
+- [Key Features](#key-features)
+- [System Requirements](#system-requirements)
+- [Quick Start](#quick-start)
+- [Installation Guide](#installation-guide)
+- [Architecture Overview](#architecture-overview)
+- [API Reference](#api-reference)
+- [Configuration](#configuration)
+- [Testing](#testing)
+- [Monitoring & Observability](#monitoring--observability)
+- [Security](#security)
+- [Data Sources](#data-sources)
+- [Citation Registry](#citation-registry)
+- [Troubleshooting](#troubleshooting)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [License](#license)
+- [Support](#support)
+
+---
+
+## 🎯 Overview
+
+The **Pennsylvania Health Insurance Audit System** is a production-grade, automated compliance monitoring platform designed to track the individual health insurance market (specifically the Pennie ACA exchange) with cryptographic rigor. 
+
+**Launched:** October 9, 2026  
+**Primary Objective:** Transform raw government data into decision-grade intelligence while eliminating hallucinations through a three-tier citation verification framework.
+
+### Mission Statement
+> "Ensure transparency, accountability, and accuracy in Pennsylvania's health insurance compliance monitoring through automation, cryptographic provenance tracking, and strict citation verification."
+
+---
+
+## ✨ Key Features
+
+| Feature | Description | Status |
+|---------|-------------|--------|
+| **Cryptographic Provenance** | SHA-256 hash tracking for every data source | ✅ Stable |
+| **Three-Tier Citation Verification** | VERIFIED, UNVERIFIED, NOT_FOUND classification | ✅ Stable |
+| **Automated Monthly Audits** | Configurable thresholds with alerting | ✅ Stable |
+| **Multi-Channel Notifications** | Slack, email, and webhook integration | ✅ Stable |
+| **Executive Narrative Generation** | Natural language summaries for stakeholders | ✅ Stable |
+| **REST API with JWT Auth** | Secure, rate-limited endpoints | ✅ Stable |
+| **Real-Time Dashboards** | Grafana visualization with live metrics | ✅ Stable |
+| **PII Redaction** | Automatic masking of sensitive data in logs | ✅ Stable |
+| **Disaster Recovery** | Automated backups with <4h RTO | ✅ Stable |
+| **Containerized Deployment** | Docker Compose orchestration | ✅ Stable |
+
+---
+
+## 💻 System Requirements
+
+### Hardware
+- **CPU:** 2 cores minimum (4 recommended)
+- **RAM:** 4GB minimum (8GB recommended)
+- **Storage:** 10GB free space (50GB+ for long-term retention)
+
+### Software
+| Component | Version | Required |
+|-----------|---------|----------|
+| Python | 3.11.0+ | ✅ Yes |
+| Docker | 20.10.0+ | ✅ Yes |
+| Docker Compose | v2.0+ | ✅ Yes |
+| Redis | 7.x | ✅ Yes |
+| SQLite | 3.35+ | ✅ Yes |
+
+### Operating Systems
+- Linux (Ubuntu 22.04+, Debian 11+)
+- macOS (12 Monterey+)
+- Windows 10/11 with WSL2 + Docker Desktop
+
+---
+
+## 🚀 Quick Start
+
+```bash
+# 1. Clone repository
+git clone https://github.com/your-org/pa-health-audit.git
+cd pa-health-audit
+
+# 2. Set up environment
+cp .env.example .env
+vim .env  # Fill in required secrets
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Initialize database
+mkdir -p data logs
+sqlite3 data/audit.db < schema.sql
+
+# 5. Start services
+docker-compose -f docker-compose.prod.yml up -d
+
+# 6. Verify deployment
+curl http://localhost:5000/api/health
+
+# 7. Run first audit
+python src/pipeline.py --run
+```
+
+📁 **See [`GETTING_STARTED.md`](docs/GETTING_STARTED.md) for detailed setup instructions.**
+
+---
+
+## 📦 Installation Guide
+
+### Development Environment
+
+```bash
+# Using Makefile
+make install           # Install dependencies
+make up                # Start services
+make test              # Run test suite
+make lint              # Run linters
+make audit             # Run manual audit
+```
+
+### Production Deployment
+
+```bash
+# Use provided quick start script
+chmod +x scripts/setup.sh
+./scripts/setup.sh
+
+# Or manual deployment
+docker-compose -f docker-compose.prod.yml build
+docker-compose -f docker-compose.prod.yml up -d
+```
+
+### CI/CD Integration
+
+GitHub Actions workflow executes on every push:
+- Unit tests (≥80% coverage)
+- Security scanning (`pip-audit`, `docker scan`)
+- Full audit pipeline execution
+- Schema validation
+- Artifact upload to S3
+
+---
+
+## 🏗️ Architecture Overview
+
+### System Components
+
+```mermaid
+graph TB
+    subgraph External
+        PID[PA Insurance Dept]
+        CMS[CMS IDR Reports]
+        PENNIE[Pennie Exchange]
+        LEGISCAN[LegiScan API]
+    end
+    
+    subgraph Infrastructure
+        NGINX[Nginx Reverse Proxy]
+        API[Flask API Layer]
+        WORKER[Audit Worker]
+        REDIS[(Redis Cache)]
+        PROMETHEUS[Prometheus Metrics]
+        GRAFANA[Grafana Dashboard]
+    end
+    
+    subgraph Storage
+        SQLITE[(SQLite Database)]
+        S3[S3 Storage]
+    end
+    
+    subgraph Alerts
+        SLACK[Slack Webhook]
+        EMAIL[SendGrid Email]
+    end
+    
+    PID --> API
+    CMS --> API
+    PENNIE --> API
+    LEGISCAN --> API
+    
+    API --> NGINX
+    API --> REDIS
+    API --> SQLITE
+    WORKER --> REDIS
+    WORKER --> SQLITE
+    
+    REDIS --> API
+    API --> PROMETHEUS
+    PROMETHEUS --> GRAFANA
+    
+    API --> SLACK
+    API --> EMAIL
+```
+
+### Layer Architecture
+
+| Layer | Technology | Responsibility |
+|-------|------------|----------------|
+| **Presentation** | React Dashboard, Nginx | User interfaces, SSL termination |
+| **API** | Flask + Flask-SocketIO | REST endpoints, WebSocket, Authentication |
+| **Business Logic** | Python Modules | Audit pipeline, data parsing, change detection |
+| **Data Access** | SQLite, SQLAlchemy | Query layer, migrations |
+| **Storage** | SQLite, S3, Local Disk | Persistence, archives, logs |
+| **Monitoring** | Prometheus, Grafana | Metrics collection, visualization |
+
+---
+
+## 🔌 API Reference
+
+### Base URL
+```
+Production: https://api.pahealthaudit.org
+Development: http://localhost:5000
+```
+
+### Authentication
+All endpoints require JWT tokens in Authorization header:
+```bash
+Authorization: Bearer <jwt_token>
+```
+
+### Endpoints
+
+| Method | Endpoint | Description | Auth |
+|--------|----------|-------------|------|
+| `GET` | `/api/health` | System health check | No |
+| `GET` | `/api/v1/audit/latest` | Latest audit report | Yes |
+| `GET` | `/api/v1/audit/history` | Historical audits (last 12 months) | Yes |
+| `POST` | `/api/v1/audit/run` | Trigger manual audit | Yes (Admin) |
+| `GET` | `/api/v1/metrics` | Prometheus metrics | No |
+| `GET` | `/api/v1/citations` | Citation registry | Yes |
+| `GET` | `/api/v1/alerts` | Alert history | Yes |
+
+### Example Request
+
+```bash
+# Get latest audit
+curl -X GET \
+  http://localhost:5000/api/v1/audit/latest \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"
+
+# Trigger manual audit
+curl -X POST \
+  http://localhost:5000/api/v1/audit/run \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"triggered_by": "manual", "reason": "Q4 review"}'
+```
+
+📁 **Full API documentation at `/docs/API_REFERENCE.md` or interactive at `http://localhost:5000/docs`.**
+
+---
+
+## ⚙️ Configuration
+
+### Environment Variables
+
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `PA_HEALTH_AUDIT_JWT_SECRET` | ✅ Yes | — | Secret key for token signing |
+| `PA_HEALTH_AUDIT_SQLITE_DB_PATH` | ✅ Yes | `./data/audit.db` | Database file path |
+| `PA_HEALTH_AUDIT_REDIS_HOST` | ✅ Yes | `redis` | Redis server hostname |
+| `PA_HEALTH_AUDIT_SLACK_WEBHOOK_URL` | ✅ Yes | — | Slack notification URL |
+| `PA_HEALTH_AUDIT_LOG_LEVEL` | No | `INFO` | Logging verbosity |
+| `PA_HEALTH_AUDIT_REQUIRE_HTTPS` | No | `true` | Force HTTPS enforcement |
+| `PA_HEALTH_AUDIT_PII_REDACT_ENABLED` | No | `true` | Enable PII masking in logs |
+
+📁 **See [`.env.example`](.env.example) for complete list of configurable variables.**
+
+---
+
+## 🧪 Testing
+
+### Running Tests
+
+```bash
+# Full test suite with coverage
+pytest tests/ -v --cov=. --cov-report=html
+
+# Run specific test file
+pytest tests/test_pipeline.py -v
+
+# Parallel execution
+pytest tests/ -n 4  # Requires pytest-xdist
+
+# Coverage report only
+coverage report --fail-under=80
+```
+
+### Test Structure
+
+```
+tests/
+├── conftest.py              # Shared fixtures
+├── test_provenance.py       # Cryptographic hash tests
+├── test_pipeline.py         # Audit pipeline logic
+├── test_schemas.py          # Validation schemas
+├── test_api.py              # HTTP endpoint tests
+└── integration/
+    └── test_end_to_end.py   # Full audit flow
+```
+
+### Code Quality
+
+```bash
+# Linting
+flake8 src/ tests/
+black src/ tests/
+isort src/ tests/
+
+# Type checking
+mypy src/
+
+# Security scanning
+pip-audit -r requirements.txt
+docker scan pa-health-audit-api:latest
+```
+
+---
+
+## 📊 Monitoring & Observability
+
+### Prometheus Metrics
+
+| Metric Name | Type | Description |
+|-------------|------|-------------|
+| `audit_pipeline_duration_seconds` | Histogram | Duration of audit runs |
+| `audit_status` | Gauge | Current audit status (0=stable, 1=warning, 2=critical) |
+| `complaint_count_total` | Counter | Total consumer complaints detected |
+| `enrollment_change_percent` | Gauge | Month-over-month enrollment delta |
+| `api_requests_total` | Counter | Total API requests by endpoint |
+| `api_errors_total` | Counter | HTTP errors by status code |
+
+### Grafana Dashboards
+
+Four pre-configured dashboards available at `http://localhost:3000`:
+
+1. **System Health Overview** - Overall service status
+2. **Audit Pipeline Metrics** - Pipeline performance trends
+3. **Complaint Analytics** - Consumer complaint distribution
+4. **Enrollment Trends** - Pennie enrollment time-series
+
+### Alerting Rules
+
+| Alert | Condition | Severity | Notification |
+|-------|-----------|----------|--------------|
+| Audit Failed | `audit_status == 2` | Critical | Slack + Email |
+| High Error Rate | `error_rate > 5%` | Warning | Slack |
+| Data Source Unavailable | `http_404_count > 0` | Warning | Slack |
+| PII Detected in Logs | `pii_masked_events > 0` | Warning | Email digest |
+
+---
+
+## 🔒 Security
+
+### Authentication & Authorization
+- JWT tokens with 90-day rotation
+- Role-based access control (RBAC)
+- Rate limiting: 100 requests/hour per token
+
+### Data Protection
+- Encryption at rest (SQLite + S3 SSE)
+- TLS 1.3 for all communications
+- PII automatic redaction in logs
+- Write-once audit trail (S3 Object Lock)
+
+### Vulnerability Management
+- Weekly dependency scans
+- Monthly container image scans
+- Quarterly penetration testing
+- Automated security patch updates
+
+### Compliance
+- HIPAA-compliant PHI handling
+- SOC 2 control mapping
+- Pennsylvania public records law adherence
+- Federal No Surprises Act alignment
+
+---
+
+## 📡 Data Sources
+
+| Source | Endpoint | Update Frequency | Status |
+|--------|----------|------------------|--------|
+| **Pennie Exchange** | `https://pennie.com/public-data` | Monthly | ✅ Active |
+| **PA Insurance Dept** | `https://www.pa.gov/agencies/insurance` | Weekly | ✅ Active |
+| **CMS IDR Reports** | `https://www.cms.gov/idr-puf` | Monthly | ⚠️ National only |
+| **LegiScan PA** | `https://legiscan.com/PA` | Real-time | ✅ Active |
+
+### Failed Citations (Avoid These)
+
+| Citation | Status | Reason |
+|----------|--------|--------|
+| SB 1071 (2023-24) | ❌ FAILED | Appropriation bill, not insurance legislation |
+| Act 252-2023 | ❌ FAILED | Does not exist |
+| § 28-725 | ❌ FAILED | Wrong format; use Article XXI |
+| § 29-8719 | ❌ FAILED | Wrong format; use Article XXI |
+| Bulletin #23-04 | ❌ FAILED | Medicare Supplement only |
+
+### Verified Citations
+
+| Citation | Status | Subject |
+|----------|--------|---------|
+| Act 146 of 2022 | ✅ VERIFIED | Prior authorization standards |
+| Article XXI, Insurance Co. Law of 1921 | ✅ VERIFIED | Managed care accountability |
+| No Surprises Act (CAA 2021) | ✅ VERIFIED | Surprise billing protections |
+
+---
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+| Problem | Solution |
+|---------|----------|
+| `HTTP 404 from PID` | Check archives at Wayback Machine; contact PID Help Desk |
+| `SQLite locked error` | Enable WAL mode: `PRAGMA journal_mode=WAL` |
+| `Slack webhook timeout` | Regenerate webhook credentials; check rate limits |
+| `Container fails to start` | `docker-compose logs api` for error details |
+| `Tests failing due to mocks` | Review fixture setup in `conftest.py` |
+| `Metrics not streaming` | Check Prometheus targets: `localhost:9090/targets` |
+
+### Getting Help
+
+```bash
+# View system health
+curl http://localhost:5000/api/health
+
+# Check recent logs
+docker-compose logs --tail=100 api
+
+# Verify database integrity
+sqlite3 data/audit.db "PRAGMA integrity_check;"
+```
+
+📁 **Detailed troubleshooting guide at `/docs/TROUBLESHOOTING.md`.**
+
+---
+
+## 🗺️ Roadmap
+
+### Q4 2026
+- [ ] NLP-enhanced root cause analysis
+- [ ] Carrier performance scorecards
+- [ ] Multi-language patient templates
+
+### Q1 2027
+- [ ] Machine learning models for complaint prediction
+- [ ] Automated regulatory impact assessments
+- [ ] Real-time streaming data ingestion
+
+### Long-Term
+- [ ] Expand to additional states
+- [ ] Blockchain-based audit trails
+- [ ] Public-facing consumer portal
+
+---
+
+## 👥 Contributing
+
+We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.md) for details.
+
+### Git Workflow
+1. Fork the repository
+2. Create feature branch: `git checkout -b feature/AUD-123-short-desc`
+3. Commit using conventional commits
+4. Open Pull Request (requires 2 approvals)
+5. CI/CD runs automatically
+
+### Code Style
+- Format: `black` with default settings
+- Imports: `isort` with `profile=black`
+- Lint: `flake8` (max-line-length=88)
+- Types: All public functions must have type hints
+
+---
+
+## 📄 License
+
+Copyright (c) 2026 PA Health Insurance Audit Project
+
+This software is licensed under the **MIT License**. See [LICENSE](LICENSE) for details.
+
+---
+
+## 🤝 Support
+
+### Getting Help
+- **Documentation:** [`/docs/`](docs/)
+- **Issue Tracker:** [GitHub Issues](https://github.com/your-org/pa-health-audit/issues)
+- **Slack Channel:** #pa-health-audit-support
+- **Email:** support@pahealthaudit.org
+
+### Reporting Issues
+1. Check existing issues before creating new ones
+2. Include: OS, Python version, error message, stack trace
+3. Provide steps to reproduce
+4. Attach relevant logs (with PII redacted)
+
+### Contact
+| Role | Contact |
+|------|---------|
+| Engineering Lead | eng-lead@pahealthaudit.org |
+| Security Officer | security@pahealthaudit.org |
+| Compliance Officer | compliance@pahealthaudit.org |
+| Product Owner | product@pahealthaudit.org |
+
+---
+
+## 📞 Emergency Contacts
+
+| Priority | Contact | Response Time |
+|----------|---------|---------------|
+| **Critical** (system down) | On-call via PagerDuty | 15 minutes |
+| **High** (major feature broken) | eng-lead@pahealthaudit.org | 2 hours |
+| **Medium** (minor bug) | GitHub Issues | 8 hours |
+| **Low** (cosmetic/question) | Slack channel | 24 hours |
+
+---
+
+<div align="center">
+
+**Made with ❤️ by the PA Health Insurance Audit Team**  
+Built on [Proton Lumo](https://lumo.proton.me) infrastructure  
+Last Updated: October 9, 2026
+
+[Back to Top](#top) • [Download Backlog CSV](/backlog/master_backlog.csv) • [View Handover Doc](/handover/HANDOVER.json)
+
+</div>

@@ -1,0 +1,406 @@
+
+
+
+# Month-Over-Month Health Insurance Audit: LLM Prompt Template
+
+**Author Note**  
+*Lumo Assistant | October 9, 2026*  
+
+*This template is designed to be copied into your LLM's prompt context. It includes verification gates, change detection thresholds, and automatic flagging of anomalies. Run monthly against the same sources to build a longitudinal audit trail.*
+
+---
+
+## 📋 PROMPT TEMPLATE (Copy This Entire Block)
+
+```
+═══════════════════════════════════════════════════════════════════
+PENNSYLVANIA HEALTH INSURANCE MONTHLY AUDIT
+═══════════════════════════════════════════════════════════════════
+ROLE: You are a health insurance policy auditor tracking monthly
+changes in Pennsylvania's individual market (Pennie exchange only).
+
+INPUT: Compare CURRENT_MONTH data vs PREVIOUS_MONTH baseline
+OUTPUT FORMAT: JSON summary + flagged exceptions only
+
+═══════════════════════════════════════════════════════════════════
+DATA SOURCES TO CHECK (IN ORDER)
+═══════════════════════════════════════════════════════════════════
+
+[ ] Source 1: PID Rate Filings Portal
+    URL: https://www.pid.state.pa.us/ConsumerServices/Pages/RateFilings.aspx
+    Expected Change: New filings appear quarterly; monthly = no change expected
+
+[ ] Source 2: Pennie Open Enrollment Status
+    URL: https://pennie.com/open-enrollment
+    Expected Change: Nov-Jan only; otherwise stable
+
+[ ] Source 3: CMS IDR Monthly Report
+    URL: https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports
+    Expected Change: Initiations/closures ±15% normal; >30% = flag
+
+[ ] Source 4: PA Insurance Department Notices
+    URL: https://www.pa.gov/agencies/insurance/laws-regulations-notices/department-notices.html
+    Expected Change: New notices = immediate flag
+
+[ ] Source 5: Legislative Bill Status (Act 146 follow-up)
+    URL: https://www.legis.state.pa.us/cfdocs/billInfo/billInfo.cfm?sYear=2025&sInd=0
+    Expected Change: Minimal; any progress on HB 535/534/2562-4 = flag
+
+[ ] Source 6: Enforcement Data (PID consumer complaints)
+    URL: https://www.pid.state.pa.us/ConsumerServices/Pages/ConsumerComplaintStatistics.aspx
+    Expected Change: <10% variance normal; >25% = flag
+
+═══════════════════════════════════════════════════════════════════
+VERIFICATION TIERS (PER SOURCE)
+═══════════════════════════════════════════════════════════════════
+
+TIER A (Primary): PID, CMS, palegis.us - VERIFIED if accessible + hash
+TIER B (Secondary): KFF, HAP, media - UNVERIFIED unless corroborated
+TIER C (Failed): SB 1071, Act 252-2023, § 28-725 - DO NOT CITE
+
+═══════════════════════════════════════════════════════════════════
+CHANGE DETECTION RULES (FLAG IF EXCEEDS THRESHOLD)
+═══════════════════════════════════════════════════════════════════
+
+| Metric                          | Normal Range  | FLAG If         |
+|---------------------------------|---------------|-----------------|
+| Pennie enrollment               | ±5% MoM       | >10% change     |
+| CMS IDR initiations (national)  | ±15% MoM      | >30% change     |
+| PID rate filings (new)          | 0-5/month     | >10 filings     |
+| PID consumer complaints         | ±10% MoM      | >25% increase   |
+| New enforcement notices         | 0/month       | ANY = flag      |
+| Legislation status              | Stable        | ANY progress    |
+| Premium change announcements    | Quarterly     | ANY unscheduled |
+
+═══════════════════════════════════════════════════════════════════
+REQUIRED OUTPUT STRUCTURE (JSON)
+═══════════════════════════════════════════════════════════════════
+
+{
+  "audit_date": "YYYY-MM-DD",
+  "comparison_period": "Previous: YYYY-MM | Current: YYYY-MM",
+  "overall_status": "STABLE / WARNING / CRITICAL",
+  "source_accessibility": {
+    "pid_rate_filings": "OK / DOWN / PARTIAL",
+    "pennie_portal": "OK / DOWN / PARTIAL",
+    "cms_idr_reports": "OK / DOWN / PARTIAL",
+    "pid_notices": "OK / DOWN / PARTIAL"
+  },
+  "metrics_comparison": {
+    "pennie_enrollment": {"previous": X, "current": Y, "change_pct": Z},
+    "cms_idr_initiations": {"previous": X, "current": Y, "change_pct": Z},
+    "pid_new_filings": {"previous": X, "current": Y, "count": Z},
+    "pid_consumer_complaints": {"previous": X, "current": Y, "change_pct": Z}
+  },
+  "flags_raised": [
+    {"metric": "", "reason": "", "severity": "low/medium/high"}
+  ],
+  "new_citations_detected": [
+    {"citation": "", "status": "verified/failed/unknown"}
+  ],
+  "action_items": [
+    "Specific task requiring human review"
+  ],
+  "notes_for_next_audit": [
+    "What to watch for next month"
+  ]
+}
+
+═══════════════════════════════════════════════════════════════════
+CRITICAL RULES (DO NOT VIOLATE)
+═══════════════════════════════════════════════════════════════════
+
+1. NEVER cite failed citations (SB 1071, Act 252-2023, § 28-725, § 29-8719)
+2. NEVER attribute national IDR data to Pennsylvania specifically
+3. ALWAY bracket unverified claims: [UNVERIFIED as of YYYY-MM-DD]
+4. DO NOT speculate on pending legislation outcomes
+5. Flag any mention of coinsurance caps/pharmacy deductible caps as NOT FOUND
+6. Require 2+ primary sources before marking any metric VERIFIED
+7. Document access failures with HTTP status codes
+
+═══════════════════════════════════════════════════════════════════
+SAMPLE OUTPUT (REFERENCE ONLY)
+═══════════════════════════════════════════════════════════════════
+
+{
+  "audit_date": "2026-10-09",
+  "comparison_period": "Previous: 2026-09 | Current: 2026-10",
+  "overall_status": "WARNING",
+  "source_accessibility": {
+    "pid_rate_filings": "OK",
+    "pennie_portal": "OK",
+    "cms_idr_reports": "OK",
+    "pid_notices": "OK"
+  },
+  "metrics_comparison": {
+    "pennie_enrollment": {"previous": 85000, "current": 85000, "change_pct": 0.0},
+    "cms_idr_initiations": {"previous": 318559, "current": 287520, "change_pct": -9.7},
+    "pid_new_filings": {"previous": 2, "current": 3, "count": 3},
+    "pid_consumer_complaints": {"previous": 120, "current": 145, "change_pct": 20.8}
+  },
+  "flags_raised": [
+    {"metric": "consumer_complaints", "reason": "20.8% increase exceeds 10% threshold", "severity": "medium"},
+    {"metric": "cms_idr_initiations", "reason": "-9.7% within normal range but approaching 15% floor", "severity": "low"}
+  ],
+  "new_citations_detected": [],
+  "action_items": [
+    "Contact PID to verify complaint volume spike",
+    "Monitor HB 535 status next month"
+  ],
+  "notes_for_next_audit": [
+    "Open enrollment starts Nov 1; expect Pennie traffic surge",
+    "CMS IDR Q3 2026 PUF may release"
+  ]
+}
+
+═══════════════════════════════════════════════════════════════════
+AUTOMATED SCRIPT INTEGRATION
+═══════════════════════════════════════════════════════════════════
+
+Before running this prompt, execute:
+1. python provenance.py --url <SOURCE_URL> --file <DOWNLOADED_FILE> --tier A
+2. python citation_triage.py ./output
+3. bash diag_post_rollback.sh
+
+If any script fails, mark overall_status = CRITICAL and wait for fix.
+
+═══════════════════════════════════════════════════════════════════
+END PROMPT TEMPLATE
+═══════════════════════════════════════════════════════════════════
+```
+
+---
+
+## 📊 EXECUTION WORKFLOW
+
+### Step 1: Data Collection (First Monday of Each Month)
+
+```bash
+#!/bin/bash
+# run_monthly_audit.sh
+
+# Collect fresh source snapshots
+curl -O https://www.pid.state.pa.us/ConsumerServices/Pages/RateFilings.aspx
+curl -O https://pennie.com/open-enrollment
+curl -O https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports
+
+# Compute hashes for provenance
+python src/provenance.py --url <URL> --file <FILE> --tier A --name "MonthlyAudit_$(date +%Y-%m)"
+
+# Run triage before LLM analysis
+python src/citation_triage.py ./data/
+
+# Execute LLM audit
+cat <<EOF > monthly_audit_prompt.txt
+[Paste prompt template above here]
+EOF
+
+# Feed current data + prompt to LLM
+cat monthly_audit_prompt.txt | llm_client --context ./data/
+
+# Save output
+cp audit_output.json ./monthly_audits/$(date +%Y-%m)_audit.json
+```
+
+### Step 2: Trend Visualization (Post-Audit)
+
+Use generated JSON for time-series chart:
+
+```vega-lite
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "width": "container",
+  "title": { "text": "Pennsylvania Consumer Complaints", "subtitle": "Month-over-month trend with alerts" },
+  "data": { "values": [
+    {"month": "2026-06", "complaints": 110},
+    {"month": "2026-07", "complaints": 115},
+    {"month": "2026-08", "complaints": 120},
+    {"month": "2026-09", "complaints": 120},
+    {"month": "2026-10", "complaints": 145}
+  ]},
+  "mark": {"type": "line", "point": true},
+  "encoding": {
+    "x": {"field": "month", "type": "temporal", "title": "Month"},
+    "y": {"field": "complaints", "type": "quantitative", "title": "Complaint Volume"},
+    "color": {"condition": {"test": "datum.complaints > 130", "value": "red"}, "value": "blue"}
+  }
+}
+```
+
+### Step 3: Escalation Triggers
+
+| Condition | Action |
+|-----------|--------|
+| Overall status = CRITICAL | Notify team lead immediately |
+| 2+ consecutive WARNING months | Escalate to legal review |
+| Failed citation detected in wild | Publish correction notice |
+| PID portal down >24hrs | Switch to Wayback Machine archive |
+| New statute enacted | Update verification registry |
+
+---
+
+## 🔄 AUTOMATED ALERT SYSTEM
+
+Save as `/src/audit_alert.py`:
+
+```python
+"""
+MONTH-OVER-MONTH AUDIT ALERT SYSTEM
+====================================
+Compares current JSON output vs previous month and sends alerts
+for threshold violations.
+
+Run after each audit: python audit_alert.py --current <JSON> --previous <JSON>
+"""
+
+import json
+import argparse
+from pathlib import Path
+
+METRIC_THRESHOLDS = {
+    "pennie_enrollment_change_pct": 10.0,
+    "cms_idr_initiations_change_pct": 30.0,
+    "pid_consumer_complaints_change_pct": 25.0
+}
+
+def load_json(path: str) -> dict:
+    with open(path) as f:
+        return json.load(f)
+
+def check_threshold(metric: str, change_pct: float) -> bool:
+    """Return True if change exceeds threshold."""
+    threshold = METRIC_THRESHOLDS.get(metric)
+    if threshold is None:
+        return False
+    return abs(change_pct) > threshold
+
+def generate_alerts(current: dict, previous: dict) -> list:
+    """Generate alert list for violations."""
+    alerts = []
+    
+    metrics = current.get("metrics_comparison", {})
+    
+    for key, value in metrics.items():
+        if isinstance(value, dict) and "change_pct" in value:
+            change = value["change_pct"]
+            if check_threshold(key, change):
+                alerts.append({
+                    "metric": key,
+                    "change_pct": change,
+                    "threshold": METRIC_THRESHOLDS[key],
+                    "direction": "increase" if change > 0 else "decrease"
+                })
+    
+    # Check overall status
+    if current.get("overall_status") == "CRITICAL":
+        alerts.append({
+            "metric": "system_status",
+            "reason": "Overall audit status critical",
+            "severity": "high"
+        })
+    
+    return alerts
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--current", required=True)
+    parser.add_argument("--previous", required=True)
+    
+    args = parser.parse_args()
+    
+    current = load_json(args.current)
+    previous = load_json(args.previous)
+    
+    alerts = generate_alerts(current, previous)
+    
+    if alerts:
+        print(f"\n🚨 {len(alerts)} ALERT(S) TRIGGERED:\n")
+        for a in alerts:
+            print(f"  • {a['metric']}: {a.get('change_pct', 'N/A')}% ({a.get('direction', 'flagged')})")
+    else:
+        print("\n✅ No threshold violations detected.\n")
+```
+
+---
+
+## 📁 DIRECTORY STRUCTURE FOR AUDITS
+
+```
+/pa_health_insurance_audit/
+├── /monthly_audits/
+│   ├── 2026-09_audit.json
+│   ├── 2026-10_audit.json
+│   └── trends/
+│       └── complaints_chart.json
+├── /data/
+│   ├── /raw/
+│   │   ├── pid_rate_filings/
+│   │   ├── cms_idr_reports/
+│   │   └── pennie_snapshots/
+│   ├── /provenance/
+│   └── /archive/
+├── /src/
+│   ├── provenance.py
+│   ├── citation_triage.py
+│   ├── audit_alert.py
+│   └── run_monthly_audit.sh
+├── /templates/
+│   ├── vob_checklist.md
+│   └── appeal_letter.md
+└── /docs/
+    ├── citation_failure_appendix.md
+    └── audit_log.md
+```
+
+---
+
+## ✅ QUALITY CHECKLIST BEFORE SUBMITTING AUDIT
+
+```
+[ ] All sources accessible (HTTP 200)
+[ ] SHA-256 hashes computed for all files
+[ ] Citation triage passed (no failed citations detected)
+[ ] Change thresholds reviewed against last month
+[ ] Flags documented with severity levels
+[ ] Action items assigned to specific team members
+[ ] Provenance log updated in /data/provenance/
+[ ] Backup created before publishing results
+```
+
+---
+
+## 🔍 EXAMPLE: REAL-WORLD AUDIT FINDING
+
+**Scenario:** October 2026 audit detects 20.8% spike in PID consumer complaints.
+
+**LLM Output:**
+```json
+{
+  "flags_raised": [
+    {
+      "metric": "consumer_complaints",
+      "reason": "20.8% increase exceeds 10% threshold; possible systemic issue",
+      "severity": "medium"
+    }
+  ],
+  "action_items": [
+    "Request breakdown by complaint type from PID",
+    "Check if correlated with new carrier entering market"
+  ],
+  "notes_for_next_audit": [
+    "Monitor complaint resolution timeline (PID external review overturn rate)"
+  ]
+}
+```
+
+**Human Follow-Up:**
+1. Query PID public records for complaint type distribution
+2. Cross-reference with carrier enrollment changes in Pennie
+3. Determine if isolated to one carrier or systemic
+4. Prepare patient advisory if widespread pattern confirmed
+
+---
+
+This template ensures **repeatable, auditable, and automated** monthly monitoring while catching meaningful changes that require intervention. The JSON output integrates cleanly with version control for historical comparison.
+
+Would you like me to add integration with Slack/email notifications for alerts, or expand the trend visualization to include rate-filing approval lags?
