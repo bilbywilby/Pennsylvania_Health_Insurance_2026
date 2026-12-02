@@ -338,6 +338,53 @@ class TestEdgeCases(unittest.TestCase):
             self.assertNotIn("[", letter)  # No unpopulated brackets
             self.assertNotIn("{}", letter)
 
+    def test_empty_detail_key_rejected(self) -> None:
+        """Verifies empty keys in --detail entries fail cleanly."""
+        import generate_advocacy_letter as mod
+
+        with self.assertRaises(ValueError):
+            mod.parse_details(["=missing_key"])
+
+        rc = mod.main([
+            "--law", "act42",
+            "--patient", "Test",
+            "--id", "TEST",
+            "--detail", "   =whitespace_key",
+        ])
+        self.assertEqual(rc, 1)
+
+    def test_invalid_date_format_rejected(self) -> None:
+        """Verifies malformed --date values fail with exit code 1."""
+        import generate_advocacy_letter as mod
+
+        with self.assertRaises(ValueError):
+            mod.validate_iso_date("2026-02-30")
+
+        rc = mod.main([
+            "--law", "act42",
+            "--patient", "Test",
+            "--id", "TEST",
+            "--date", "12/02/2026",
+        ])
+        self.assertEqual(rc, 1)
+
+    def test_dynamic_utc_date_evaluation_per_invocation(self) -> None:
+        """Verifies default --date evaluates dynamically per main() call."""
+        import io
+        from unittest import mock
+        import generate_advocacy_letter as mod
+
+        buf = io.StringIO()
+        with mock.patch.object(mod, "utc_today_str", return_value="2099-12-31"):
+            with mock.patch("sys.stdout", buf):
+                rc = mod.main([
+                    "--law", "act42",
+                    "--patient", "Test",
+                    "--id", "TEST",
+                ])
+        self.assertEqual(rc, 0)
+        self.assertIn("Date: 2099-12-31", buf.getvalue())
+
 
 if __name__ == '__main__':
     unittest.main()

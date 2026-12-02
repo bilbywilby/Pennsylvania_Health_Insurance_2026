@@ -11,7 +11,7 @@
     "sources/pa_ra_onepagers",
     "sources/keystone_health"
   ],
-  "file_count": 1342,
+  "file_count": 1350,
   "files": [
     {
       "path": ".flake8",
@@ -5994,6 +5994,11 @@
       "sha256": "44fdf34dce466ba677ed02c0671347a794ae1dfb57652c38209c1b96d77563a6"
     },
     {
+      "path": "sources/pennsylvania-health-insurance-audit-2026/scripts/generate_advocacy_letter.py",
+      "sha256": "599f294991a7d5d440dfe66e54777509a253b56c00cf6ff0b8d9cb8ebc3bbb3a",
+      "size": 653
+    },
+    {
       "path": "sources/pennsylvania-health-insurance-audit-2026/scripts/scaffold_carriers.sh",
       "size": 1440,
       "sha256": "c34d91fa9ead13489e5b062d1627f7ff75053d613857105549a690224a747cb2"
@@ -6017,6 +6022,26 @@
       "path": "sources/pennsylvania-health-insurance-audit-2026/src/api/main.py",
       "size": 993,
       "sha256": "5c73d7904a565c3f9f4477a89b488c1a068a064bb0b3d7505b25c48e5b73fc01"
+    },
+    {
+      "path": "sources/pennsylvania-health-insurance-audit-2026/src/appeal_bundle_exporter.py",
+      "sha256": "6dfb764aa6d33350db8f780713563a5364e1ffefb8e69a0c88a89025ec73f06d",
+      "size": 9235
+    },
+    {
+      "path": "sources/pennsylvania-health-insurance-audit-2026/src/batch_audit_claims.py",
+      "sha256": "94942f01a88f8d7d97e8e624d7fff9612ec1cca43343035e7d9cace86219e64b",
+      "size": 5549
+    },
+    {
+      "path": "sources/pennsylvania-health-insurance-audit-2026/src/forensic_pricing_auditor.py",
+      "sha256": "c6dab5cebe80983c7c007006ef646fbda5e6f9fee99cfeba8106bdc3d5445e07",
+      "size": 10991
+    },
+    {
+      "path": "sources/pennsylvania-health-insurance-audit-2026/src/generate_advocacy_letter.py",
+      "sha256": "c7831f9c51525d7948edbe98cb699c6556d2b542e0fb7acc672d9b8efffca0da",
+      "size": 7061
     },
     {
       "path": "sources/pennsylvania-health-insurance-audit-2026/src/paths.py",
@@ -6069,9 +6094,24 @@
       "sha256": "d83e12fa3669a9851a291b2c470f383c0bae9f1c52b22d4efc197bfee2912c90"
     },
     {
+      "path": "sources/pennsylvania-health-insurance-audit-2026/tests/test_appeal_bundle_exporter.py",
+      "sha256": "3de5ad6ca301ec6652783f23219757f2b92ec901d043a0ef4825f81642d61d17",
+      "size": 7319
+    },
+    {
+      "path": "sources/pennsylvania-health-insurance-audit-2026/tests/test_batch_audit_claims.py",
+      "sha256": "889a76004f022611cbd4614a530c81d92b18fef4fa3b9a518f1bc77c57c19114",
+      "size": 4299
+    },
+    {
+      "path": "sources/pennsylvania-health-insurance-audit-2026/tests/test_forensic_pricing_auditor.py",
+      "sha256": "f88d27e3198d2a5b90dcb0e41b7d7f81d5d5771f256e2bf2b664f5fdbe019f95",
+      "size": 6392
+    },
+    {
       "path": "sources/pennsylvania-health-insurance-audit-2026/tests/test_generate_advocacy_letter.py",
-      "size": 12652,
-      "sha256": "fffc59e621602e4f590b212d0215a5312db4dcfe4efcbc1d65d2caa9b0ef8646"
+      "size": 14245,
+      "sha256": "42764ba79b0443f671e58835db6a079b4dfaa87512aa25e3f160982c3d24a7f3"
     },
     {
       "path": "sources/pennsylvania-health-insurance-audit-2026/tests/test_golden_metrics.py",
@@ -6724,5 +6764,5 @@
       "size": 7871
     }
   ],
-  "reconciled_at": "2026-12-02T11:51:45Z"
+  "reconciled_at": "2026-12-02T12:30:12Z"
 }
