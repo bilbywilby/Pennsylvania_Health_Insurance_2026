@@ -11,7 +11,7 @@
     "sources/pa_ra_onepagers",
     "sources/keystone_health"
   ],
-  "file_count": 1755,
+  "file_count": 1756,
   "files": [
     {
       "path": ".flake8",
@@ -47,6 +47,11 @@
       "path": ".gitignore",
       "sha256": "fc20fc00456ae26cc44a3f943e555bde9006a1a5c08fdc0ceb7211a6fa63a1d9",
       "size": 805
+    },
+    {
+      "path": ".manifest_excludes",
+      "sha256": "4c3e7ee22af028aacdcddff30a3a3592033faf64e8201bada9a6db4aab9d8d80",
+      "size": 81
     },
     {
       "path": ".manifests/MANIFEST.sha256.part-000",
@@ -625,8 +630,8 @@
     },
     {
       "path": "scripts/check_fold_manifest.sh",
-      "sha256": "cdfd1ae1de221677fddc23128e7f9097a863c8a40b967fea822538096950067b",
-      "size": 2018
+      "sha256": "898d915a0dfa1189cd9e6fe7788f9d1bb8e34e31ebccfb2090817325212912f7",
+      "size": 2193
     },
     {
       "path": "scripts/check_wiki_links.sh",
@@ -8789,5 +8794,5 @@
       "size": 7871
     }
   ],
-  "reconciled_at": "2026-12-02T13:24:42Z"
+  "reconciled_at": "2026-12-02T13:39:02Z"
 }
