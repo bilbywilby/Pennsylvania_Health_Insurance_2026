@@ -32,3 +32,4 @@ Secrets must be managed via environment variables:
 ```bash
 export SMTP_PASSWORD="your-app-password"
 python automation/python/nsa_dispute_reminder.py
+```

@@ -235,7 +235,6 @@ Use this when:
 - ☑ A collector has begun contacting you
 - ☑ You suspect the debt lacks proper documentation
 - ☑ The amount is significant (>$1,000) and you're prepared to escalate
-```
 
 ## Sending rules
 

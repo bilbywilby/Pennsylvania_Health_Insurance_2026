@@ -122,3 +122,4 @@ Open follow-ups (non-blocking)
 * actions/checkout@v4 Node 20 deprecation annotation — bump when a checkout major targeting Node 24 ships.
 * Backfill benchmark slots in §1.3 and §2.3 at the next codemod/release cycle.
 * Add a codemod lint rule rejecting { x, ...rest: expr } output patterns at generation time, closing the defect class at the source.
+```

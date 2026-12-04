@@ -590,4 +590,3 @@ echo "Repository restored from $(date)" | mail -s "KESTONE BACKUP RESTORED" main
 
 *Questions? Open an issue on GitHub or contact the maintainer directly.*
 *Last updated: November 4, 2026*
-```

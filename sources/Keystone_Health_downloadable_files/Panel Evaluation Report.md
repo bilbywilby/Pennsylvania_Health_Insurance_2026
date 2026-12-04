@@ -66,7 +66,6 @@
 `bootstrap_notices.sh` updated through `harden_v1_2.sh` provides an immutable, auditable, and resilient production baseline.
 
 Would you like to proceed with implementing the single-file PDF rendering module via ReportLab, or should we focus on expanding unit test coverage for multi-jurisdictional accrual rules?
-```
 
 ### Summary of Panel Evaluation Updates
 

@@ -501,4 +501,3 @@ USER ARRIVES WITH MEDICAL BILL
 ---
 
 *Map version: 1.0 · Compiled 05 Nov 2026 · Last maintenance review: TBD*
-```

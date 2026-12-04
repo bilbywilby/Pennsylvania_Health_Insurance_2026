@@ -156,7 +156,6 @@ This is educational information, not legal advice. Statutes and agency procedure
 ---
 
 **Print tip:** This fits on one 8.5"x11" page single-sided. Fold into tri-fold brochure if needed. Keep blank space on reverse for local clinic notes or handwritten reminders.
-```
 
 ---
 

@@ -1276,3 +1276,4 @@ DATABASE SCHEMA NOTES:
 6. Triggers maintain audit trails automatically
 7. No PII stored directly - use hashes for member identifiers
 8. C
+```

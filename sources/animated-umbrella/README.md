@@ -5014,3 +5014,4 @@ bcrypt,Apache 2.0,Permissive,Yes,Yes,Yes,No,Security library
 pandas,BSD 3-Clause,Permissive,Yes,Yes,Yes,No,Data manipulation
 plotly,MIT,Permissive,Yes,Yes,No,No,Visualization libr
 🦆 
+```

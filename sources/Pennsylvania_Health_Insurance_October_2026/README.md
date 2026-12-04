@@ -5051,3 +5051,4 @@ Rebuild: `pip install reportlab pypdf` then `python3 build_one_pagers.py` (`--ch
 - Highmark Coverage Advantage filed individual rates for 2026 (5.51% share) but has no 2027 individual filing on PID's page. Where its enrollees were mapped is unconfirmed.
 - Carrier-mix averages are a proxy: area-level enrollment is not published, so statewide shares weight each area.
 - Pennie terminations are the published top-20 only (through 2026-02-01); other counties are "at or below 19%".
+```

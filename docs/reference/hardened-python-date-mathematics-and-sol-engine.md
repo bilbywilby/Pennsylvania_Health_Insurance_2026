@@ -1185,7 +1185,6 @@ def test_501r_fap_window(sample_billing_date):
 def test_sol_logic():
     assert is_time_barred("2020-01-01") is True
     assert is_time_barred("2025-01-01") is False
-```
 
 ### 2. Legal Phrasing Remediation
 
@@ -1234,3 +1233,5 @@ python3 scripts/validate_env.py
 
  * Provision GitHub Repository Secrets: Ensure HMAC_SECRET (≥32 bytes) and DISPATCH_WEBHOOK_URL (HTTPS) are securely configured in your GitHub repository settings before pushing to main.
  * Legal Counsel Sign-Off: Obtain formal review for Pennsylvania SOL revival rules (common-law acknowledgment doctrine under Huntingdon Fin. Corp.) and Treasury Regulation § 1.501(r)-6 citations.
+```
+```

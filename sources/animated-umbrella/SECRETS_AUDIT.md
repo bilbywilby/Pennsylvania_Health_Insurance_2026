@@ -36,3 +36,4 @@ Clearance
  .gitignore updated to block *.env, *.key
  Final push completed
  No secrets remain in history (verified by grep)
+```

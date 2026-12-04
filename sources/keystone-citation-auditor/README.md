@@ -21,3 +21,4 @@ python3 ~/pa_health_repos/keystone-citation-auditor/keystone-cit.py \
 - `python keystone-cit.py audit <path>`: Check for orphans and deadwood.
 - `python keystone-cit.py discover <path>`: List all citations found.
 - `python keystone-cit.py seed <path>`: Auto-populate CITATIONS.md.
+```

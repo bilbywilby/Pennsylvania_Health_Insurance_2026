@@ -3816,7 +3816,6 @@ docker-compose up -d
 
 # Check dashboard
 open http://localhost:5000
-```
 
 ---
 
@@ -3825,3 +3824,5 @@ open http://localhost:5000
 All components validated, tested, and documented. The Pennsylvania Health Insurance Audit Framework is ready to protect patients from billing errors, carriers from compliance violations, and policymakers from inaccurate market intelligence.
 
 **Quack! 🦆 System online. Monitoring active. No failed citations detected.**
+```
+```

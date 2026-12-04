@@ -147,7 +147,6 @@ Sources are grouped by **verification tier**, not by topic:
 ---
 
 *Registry version: 1.0 · Compiled 05 Nov 2026 · Maintained alongside README Rev. 4.2*
-```
 
 Three notes on how this was assembled:
 
