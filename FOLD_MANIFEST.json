@@ -1,5 +1,5 @@
 {
-  "file_count": 1757,
+  "file_count": 1797,
   "files": [
     {
       "path": ".flake8",
@@ -133,8 +133,8 @@
     },
     {
       "path": "MANIFEST.sha256",
-      "sha256": "3cb43512791142680f2d8ab778069f27a41052bd3c305a9986aae4371b52e872",
-      "size": 6879866
+      "sha256": "eb62c684f04978807a0a9fd7df1a62b0d99cc3e3d3d5c3edc402e700ad0f860b",
+      "size": 270916
     },
     {
       "path": "Makefile",
@@ -205,6 +205,196 @@
       "path": "addons/exports/appeal_bundle.json",
       "sha256": "1174ef4811f578545b730ff798ef3dc90fe49f652daa3d64035bdb0df4ae497a",
       "size": 742
+    },
+    {
+      "path": "addons/keystone_forms_kit/README.txt",
+      "sha256": "e98123b1258fcb1cd8d362ce8c4cfcb1b8e4fd79eb650aafbfaebce57745f102",
+      "size": 2598
+    },
+    {
+      "path": "addons/keystone_forms_kit/build_keystone_forms.py",
+      "sha256": "0a723727a4de441854ae447e46ea0497c2176b5e396b4d8edd7daffc94be88df",
+      "size": 69400
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/csv/kh_bill_line_audit.csv",
+      "sha256": "7a2498d9633e97813db4e8ac5419485ba8231ff5e2553a02e11283128f900b76",
+      "size": 309
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/csv/kh_claim_tracker.csv",
+      "sha256": "9714b79873c9e88790514708fca59818fadcd9572932c3e478f7816df6cb95bc",
+      "size": 395
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/csv/kh_correspondence_log.csv",
+      "sha256": "ee92979b49eaf9bbc6d9ce0579a638356ab732b36e6faed1a091b125284620d9",
+      "size": 169
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/csv/kh_deadline_calendar.csv",
+      "sha256": "b9f9500a982244f86722ba89ee15c01e71d6b67e8afd24f2a12b4d1aef4c7ba9",
+      "size": 119
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/csv/kh_deadline_rules.csv",
+      "sha256": "c09bfad4a0df25b41dd6e07c658093b9b6d813d4121a1e6004888676d55a9592",
+      "size": 1221
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/csv/kh_form_authorities.csv",
+      "sha256": "4d978ef083c645f6fddc809fb3b7e9ec3e6ebc5a9472c65a854bb126983399b2",
+      "size": 3931
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/csv/kh_forms_index.csv",
+      "sha256": "bc33dc496331016d5a659ada51921a4bfc1059cfb7ed183689ac864749dd9c1e",
+      "size": 2233
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/csv/kh_vob_call_log.csv",
+      "sha256": "fa1330fbb6df6776e02d5dc43cd402310d99ec8c5d37707f2b2ed620b9acdb07",
+      "size": 375
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/pdf/KH-00_Case_File_Cover_Sheet.pdf",
+      "sha256": "70ba327af4b512f73e21b9b39d9b8254c873f07040dec7bd8d2cabdc6b624430",
+      "size": 9387
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/pdf/KH-01_VoB_Call_Record.pdf",
+      "sha256": "82399ef98b95739a5f09ab035c2671e2e5fea448512eee327ddab0c3548ef3a2",
+      "size": 9649
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/pdf/KH-02_Itemized_Bill_Request.pdf",
+      "sha256": "c83820e7f8cfa54d6bbdf8fde470203916e838d49b21791449b7034aeecb6f77",
+      "size": 5459
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/pdf/KH-03_EOB_vs_Bill_Worksheet.pdf",
+      "sha256": "a90f8178caea652d6ead15806859547da9870714dbb7630c7b59568e5fb1ec10",
+      "size": 8062
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/pdf/KH-04_Internal_Appeal_Letter.pdf",
+      "sha256": "d42e8697acdea3a853e42f86a30ede352eb88e5d170b8ae272b59c53065eb16a",
+      "size": 7997
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/pdf/KH-05_PA_External_Review_Checklist.pdf",
+      "sha256": "df7132a9aca70d07773b863f36b5b85b47a5f926ac63daed117bd8dd6205c239",
+      "size": 5754
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/pdf/KH-06_Formulary_Exception_Request.pdf",
+      "sha256": "43fd063ffd5e54430c71cd10cd2edcbad634d1672ec61b6008f7093655d0dda5",
+      "size": 5338
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/pdf/KH-07_NSA_Balance_Bill_Dispute.pdf",
+      "sha256": "ff00712cbe9b9c184f790dbb3d600af763a2a4daa2757eb30c6bc069cbc8977c",
+      "size": 7494
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/pdf/KH-08_NSA_Insurer_Reprocessing.pdf",
+      "sha256": "d11efe90719dde4345e9baaf1d532fe2f7824a83400b9a43fa0368e1299936b0",
+      "size": 5394
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/pdf/KH-09_Debt_Validation_Request.pdf",
+      "sha256": "b83ecb5cfd67ca8d69b076e5a9f3e8a2924f91bb6e551c751ca438f050decd3f",
+      "size": 7412
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/pdf/KH-10_PID_Complaint_Worksheet.pdf",
+      "sha256": "f694e4cf52126a0b4ccdc6bf2a40a25ac317f82b9d2742fa6a3c3caa47d41858",
+      "size": 8305
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/pdf/KH-11_Correspondence_Deadline_Log.pdf",
+      "sha256": "8f19c513073e50afc93783d7a3c24e26735ff18b5338f11db208b76a870f27e9",
+      "size": 10832
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/pdf/KH-IDX_START_HERE.pdf",
+      "sha256": "41d2253917e1b1b4ed53c6a6f4a2b8b188fa544b20c7bc78999ba3f2194ab063",
+      "size": 12904
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/pdf/KH_Forms_Packet.pdf",
+      "sha256": "d1c90053988372e452875c218221c3809e015208f8156482269d518e80b9a20e",
+      "size": 95260
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/txt/KH-00_Case_File_Cover_Sheet.txt",
+      "sha256": "edb3abf1760580a6695277bf1fae859d164c91a0da5b3881b5699b9713106f02",
+      "size": 4871
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/txt/KH-01_VoB_Call_Record.txt",
+      "sha256": "e5939420a203630ab7b29cdbe8f7ba87ef1241f640a12c213eb830c1d0f50465",
+      "size": 5092
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/txt/KH-02_Itemized_Bill_Request.txt",
+      "sha256": "e6cc3e0e2370636c5b9d20b4859aab2bf78d3a5ef9a7084d577095788d14261b",
+      "size": 2560
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/txt/KH-03_EOB_vs_Bill_Worksheet.txt",
+      "sha256": "1bf5b120cbf1a4fe4229d8ca562194e5feb56d08804dbf7a4e9857edc3f80bb5",
+      "size": 3936
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/txt/KH-04_Internal_Appeal_Letter.txt",
+      "sha256": "1529eae4b39a2ea967b3384a5fa15840b31fd1554c4217bdadd88d28220958a6",
+      "size": 3307
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/txt/KH-05_PA_External_Review_Checklist.txt",
+      "sha256": "cc1d8800605271aa57d1e4826ba5a60e979a8f695b4b178b0e6d2a106c10a5cb",
+      "size": 2531
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/txt/KH-06_Formulary_Exception_Request.txt",
+      "sha256": "b02d206bc98a40cccaef6fa4cb218ec6a395f9e52d4456025fa7de515a7e23d6",
+      "size": 2463
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/txt/KH-07_NSA_Balance_Bill_Dispute.txt",
+      "sha256": "49ca554df98cf80f5b659aec8b51fbb874119f7dfd387a61b1369c220688ff85",
+      "size": 3315
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/txt/KH-08_NSA_Insurer_Reprocessing.txt",
+      "sha256": "84bc81080e9c219081af5d181d31907c8a9660525339a3bcf888f6146b8824db",
+      "size": 2409
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/txt/KH-09_Debt_Validation_Request.txt",
+      "sha256": "8facfcd589b09e9125a449e16043f78f891535edf68307b04396d7e10d04d096",
+      "size": 3176
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/txt/KH-10_PID_Complaint_Worksheet.txt",
+      "sha256": "334cec414d262b4cd754196bcf998a00534492f94cda9e99a7b76243ac32603f",
+      "size": 4342
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/txt/KH-11_Correspondence_Deadline_Log.txt",
+      "sha256": "e142a552fcf49690c185c7a34babc5d16c4c2ea017ea00feb596965d1c1122de",
+      "size": 6831
+    },
+    {
+      "path": "addons/keystone_forms_kit/keystone_forms/txt/KH-IDX_START_HERE.txt",
+      "sha256": "f784e36b1ea42f32cd5efe70c7af2b30e6ac7c89ae6a846fb03ecc033f7edbf7",
+      "size": 7597
+    },
+    {
+      "path": "addons/keystone_forms_kit/kh_forms_check.py",
+      "sha256": "23b027d8f1615aa8ca59aa1a4abb35c9fc3bfc68ca308a61621593a584b629a8",
+      "size": 14577
     },
     {
       "path": "addons/pa_addons/__init__.py",
@@ -580,6 +770,11 @@
       "path": "folded_scripts/2026-11-30/keystone_pa_folder.py",
       "sha256": "f4cc0aeed5bcf2acaaf0121e1055bc1e84c00911fe293d0d031ba399210dde7c",
       "size": 5157
+    },
+    {
+      "path": "hooks/pre-commit",
+      "sha256": "0aa6924510285a02096ac69a1303c8c77d1c9d9633e5b0a06d7a70b049d6e0d9",
+      "size": 339
     },
     {
       "path": "no_surprises_dispute_tracker.csv",
@@ -1225,6 +1420,11 @@
       "path": "scripts/refresh_manifest.sh",
       "sha256": "a5d96da6e2c762b44ae573c24e9eae82462445b542238672ccaa9df63376dcd8",
       "size": 181
+    },
+    {
+      "path": "scripts/regen_manifest.py",
+      "sha256": "0961de60db36b0cc3ef551518ad675fecc5d0bea5be8a4727abbd1c224f8bdf0",
+      "size": 1681
     },
     {
       "path": "scripts/repo_verify.py",
@@ -8799,5 +8999,5 @@
     "sources/pa_ra_onepagers",
     "sources/keystone_health"
   ],
-  "reconciled_at": "2026-12-02T14:21:07Z"
+  "reconciled_at": "2026-12-04T06:41:47Z"
 }

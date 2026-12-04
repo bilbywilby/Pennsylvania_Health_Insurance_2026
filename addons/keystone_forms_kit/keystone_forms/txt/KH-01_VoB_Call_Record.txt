@@ -1,0 +1,104 @@
+==============================================================================
+KH-01  VERIFICATION OF BENEFITS (VOB) CALL RECORD
+==============================================================================
+Use when: Before non-emergency care, to confirm network status, coverage and
+    your likely cost.
+Keep: A verbal answer is not a guarantee of payment. The reference number and
+    a written follow-up are your evidence.
+
+1. CALL DETAILS
+---------------
+Date: ________________________________________________________
+Time started: ________________________________________________
+Time ended: __________________________________________________
+
+Insurance company: ___________________________________________
+Number dialed: _______________________________________________
+
+Agent name or ID: ____________________________________________
+Call reference number: _______________________________________
+
+[ ] I asked whether the call is recorded and asked for a reference number
+[ ] I asked for written confirmation of the answers below (portal message,
+    letter or email)
+
+
+2. THE SERVICE
+--------------
+Provider name: _______________________________________________
+Provider NPI: ________________________________________________
+
+Facility name: _______________________________________________
+Facility NPI: ________________________________________________
+
+CPT / HCPCS code(s): _________________________________________
+Diagnosis (if known): ________________________________________
+
+Planned date of service: _____________________________________
+Setting (office, outpatient, inpatient, ER): _________________
+
+
+3. QUESTIONS TO ASK (WRITE EACH ANSWER)
+---------------------------------------
+Question                           | Answer               | Notes
+-----------------------------------+----------------------+-----------------
+Is the provider in-network for my  |                      |
+plan today? (name, NPI)            |                      |
+-----------------------------------+----------------------+-----------------
+Is the facility in-network? (name, |                      |
+NPI)                               |                      |
+-----------------------------------+----------------------+-----------------
+Will anesthesia, pathology,        |                      |
+radiology and assistants at this   |                      |
+facility be in-network? How do I   |                      |
+confirm each?                      |                      |
+-----------------------------------+----------------------+-----------------
+Is each CPT/HCPCS code covered?    |                      |
+Any limits (visits, frequency,     |                      |
+site of care)?                     |                      |
+-----------------------------------+----------------------+-----------------
+Is prior authorization or a        |                      |
+referral required? Number and date |                      |
+approved                           |                      |
+-----------------------------------+----------------------+-----------------
+Deductible remaining (individual / |                      |
+family)                            |                      |
+-----------------------------------+----------------------+-----------------
+Out-of-pocket maximum remaining    |                      |
+(individual / family)              |                      |
+-----------------------------------+----------------------+-----------------
+Coinsurance % or copay for this    |                      |
+service                            |                      |
+-----------------------------------+----------------------+-----------------
+Separate facility or outpatient    |                      |
+fees? Who bills them?              |                      |
+-----------------------------------+----------------------+-----------------
+Will you send written              |                      |
+confirmation? Where and by when?   |                      |
+-----------------------------------+----------------------+-----------------
+
+
+4. PLANNING ESTIMATE OF YOUR COST
+---------------------------------
+NOTE: Planning model only. Your EOB controls. Copays and plan-specific rules
+      can change the result. Formula: let D = the lesser of A and B. Cost = D
+      + (C x (A - D)), capped at E.
+
+A. Allowed amount quoted $: __________________________________
+B. Deductible remaining $: ___________________________________
+C. Coinsurance %: ____________________________________________
+
+D. Lesser of A and B $: ______________________________________
+E. Out-of-pocket max remaining $: ____________________________
+Estimated cost (capped at E) $: ______________________________
+
+
+5. CLOSE-OUT
+------------
+[ ] I wrote down the agent name or ID and the reference number
+[ ] I followed up in writing with a summary of the answers
+[ ] I entered this call in the KH-11 log
+
+------------------------------------------------------------------------------
+Keystone Health forms v1.0.0 | formset 2026-12-03 | Information, not legal
+advice. Check each citation against the primary source.

@@ -1,0 +1,80 @@
+==============================================================================
+KH-07  NO SURPRISES ACT BALANCE-BILL DISPUTE (TO PROVIDER)
+==============================================================================
+Use when: A provider or facility billed you more than your in-network cost
+    sharing for (a) emergency services, or (b) non-emergency services by an
+    out-of-network provider at an in-network facility.
+Authority: No Surprises Act (Consolidated Appropriations Act, 2021, Division
+    BB, Title I): PHS Act sections 2799B-1 and 2799B-2; 45 CFR 149.410 and
+    149.420.
+Send to: The billing office on the bill. Send KH-08 to your insurer at the
+    same time.
+
+BEFORE YOU SEND, CHECK
+----------------------
+[ ] The care was emergency services, OR it was non-emergency care by an out-
+    of-network provider (for example anesthesia, pathology, radiology or an
+    assistant) at an in-network hospital, outpatient department or surgical
+    center
+[ ] I did not sign a notice-and-consent form to give up these protections (if
+    I did, attach it and check it against the rules)
+[ ] My EOB shows my cost sharing is $__________ and the provider billed me
+    $__________
+
+NOTE: Ground ambulance is not covered by these provider protections (per PID;
+      confirm). Some exceptions apply where proper notice and consent were
+      given.
+
+NOTE: Page 2 is the letter. Mail page 2 only; keep page 1 in your folder.
+
+
+[Your name]
+[Street address]
+[City, PA ZIP]
+[Phone]  |  [Email]
+[Date]
+
+[Provider or facility]
+Attn: Billing Department
+[Address]
+[City, State ZIP]
+
+RE: Balance-billing dispute under the No Surprises Act
+
+Account number: [ACCOUNT NUMBER]
+Patient: [PATIENT NAME]
+Date(s) of service: [DATES]
+Facility where care was provided: [FACILITY]
+
+To the Billing Department:
+
+I received the bill referenced above. The services were [ ] emergency services
+[ ] non-emergency services provided by an out-of-network provider at an in-
+network facility. My insurer's EOB (enclosed) shows my cost sharing for these
+services is $[AMOUNT]. You billed me $[AMOUNT], which is $[AMOUNT] more.
+
+Under the No Surprises Act, a provider may not bill a patient more than the
+in-network cost-sharing amount for these services unless an exception applies
+and the patient was given proper notice and gave written consent. I did not
+receive or sign such a notice and consent [or: attached is a copy of what I
+was given].
+
+I ask that you: (1) reissue my statement for no more than the in-network cost-
+sharing amount on my EOB; (2) refund any amount I paid above that amount; (3)
+stop collection activity and do not report this account to a credit bureau
+while this is resolved; and (4) confirm in writing within 30 days.
+
+If this is not resolved, I may file complaints with the federal No Surprises
+Help Desk (1-800-985-3059) and the Pennsylvania Insurance Department.
+
+Sincerely,
+
+Signature: ________________________________________  Date: ____________
+Printed name: ______________________________
+Phone / email: ______________________________
+
+Enclosures: [EOB] [bill] [notice and consent form, if any]
+
+------------------------------------------------------------------------------
+Keystone Health forms v1.0.0 | formset 2026-12-03 | Information, not legal
+advice. Check each citation against the primary source.

@@ -1,0 +1,63 @@
+==============================================================================
+KH-02  ITEMIZED BILL AND BILLING RECORDS REQUEST
+==============================================================================
+Use when: A bill or statement has no line-item detail, or does not match your
+    EOB.
+Send to: The provider's billing office. For hospital bills, also the
+    hospital's patient financial services.
+Authority: HIPAA right of access to billing records (45 CFR 164.524; 45 CFR
+    164.501).
+Keep: A copy of the letter and proof of delivery. Log it in KH-11.
+
+[Your name]
+[Street address]
+[City, PA ZIP]
+[Phone]  |  [Email]
+[Date]
+
+[Provider or facility name]
+Attn: Billing Department
+[Address]
+[City, State ZIP]
+
+RE: Request for itemized statement and billing records
+
+Account / statement number: [ACCOUNT NUMBER]
+Patient: [PATIENT NAME]
+Date(s) of service: [DATES]
+Amount billed to me: $[AMOUNT]
+
+To the Billing Department:
+
+I am requesting a complete itemized statement and the billing records for the
+account above. For every line, please include: the date of service; CPT/HCPCS
+code and modifiers; revenue code (facility bills); description; units; place
+of service; the billed charge; each payment, contractual adjustment and write-
+off; the insurer(s) billed, with claim numbers and dates submitted; the names
+and NPIs of the rendering and billing providers; and the current patient
+balance with the calculation.
+
+Please also send: (1) a copy of each claim submitted to my insurer (UB-04 or
+CMS-1500); (2) the insurer's remittance or EOB for this account; and (3) a
+statement of your network status with my plan on the date of service.
+
+Billing records are part of the designated record set under HIPAA. I am
+requesting access to them under 45 CFR 164.524 and ask for a response within
+30 days. Please send electronic copies if available. If you charge a copy fee,
+please tell me the amount before you send the records.
+
+While I review these records, please place the account on hold, do not refer
+it to collections, and do not report it to a credit bureau. Please confirm the
+hold in writing.
+
+Sincerely,
+
+Signature: ________________________________________  Date: ____________
+Printed name: ______________________________
+Phone / email: ______________________________
+
+Enclosures: [copy of the statement you received] [copy of the EOB]
+
+------------------------------------------------------------------------------
+Keystone Health forms v1.0.0 | formset 2026-12-03 | Information, not legal
+advice. Check each citation against the primary source.
