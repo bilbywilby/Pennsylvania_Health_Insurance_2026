@@ -133,8 +133,8 @@
     },
     {
       "path": "MANIFEST.sha256",
-      "sha256": "eb62c684f04978807a0a9fd7df1a62b0d99cc3e3d3d5c3edc402e700ad0f860b",
-      "size": 270916
+      "sha256": "76baa2c0f2319a09c6f2b48ca959a53ebac3656e069530705fed9a43913271c9",
+      "size": 276190
     },
     {
       "path": "Makefile",
@@ -8999,5 +8999,5 @@
     "sources/pa_ra_onepagers",
     "sources/keystone_health"
   ],
-  "reconciled_at": "2026-12-04T06:41:47Z"
+  "reconciled_at": "2026-12-04T08:00:11Z"
 }
