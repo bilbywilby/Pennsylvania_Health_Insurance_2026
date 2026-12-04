@@ -1,0 +1,5 @@
+#!/data/data/com.termux/files/usr/bin/sh
+cd "$(git rev-parse --show-toplevel)"
+python scripts/regen_manifest.py --check || {
+  echo "BLOCKED: MANIFEST.sha256 is stale or corrupt. Run: python scripts/regen_manifest.py"; exit 1; }
+sha256sum -c MANIFEST.sha256 --quiet || { echo "BLOCKED: working tree fails manifest verification"; exit 1; }
