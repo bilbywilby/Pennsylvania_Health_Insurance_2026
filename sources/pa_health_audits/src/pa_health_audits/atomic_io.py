@@ -1,5 +1,6 @@
 """Atomic file writes with restricted 0o600 permissions for audit artifacts."""
 
+from __future__ import annotations
 
 import json
 import os

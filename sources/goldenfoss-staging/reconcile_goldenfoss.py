@@ -16,7 +16,6 @@ EXCLUSIONS = [
     "github_deploy/", ".git-credentials", "__pycache__/", "node_modules/"
 ]
 
-
 def run_cmd(cmd, cwd=None):
     res = subprocess.run(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     if res.returncode != 0:
@@ -24,7 +23,6 @@ def run_cmd(cmd, cwd=None):
         print(res.stderr.strip())
         sys.exit(res.returncode)
     return res.stdout.strip()
-
 
 def main():
     repo_dir = Path.cwd()
@@ -74,7 +72,6 @@ def main():
     print(f"[*] Pushing to origin/main ({TARGET_REPO})...")
     run_cmd(["git", "push", "-u", "origin", "main"])
     print("[+] Repository successfully reconciled and pushed.")
-
 
 if __name__ == "__main__":
     main()

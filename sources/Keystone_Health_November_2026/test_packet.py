@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Unit tests for the November 2026 packet (stdlib unittest)."""
 import importlib.util
+import json
 import sys
 import unittest
 from decimal import Decimal as D
@@ -22,7 +23,6 @@ validate = load("validate_packet")
 
 
 class TestCalculations(unittest.TestCase):
-
     def setUp(self):
         self.inp = calc.load_inputs()
 
@@ -78,7 +78,6 @@ class TestCalculations(unittest.TestCase):
 
 
 class TestValidator(unittest.TestCase):
-
     def test_repo_extras_do_not_break_handover_check(self):
         import shutil
         import tempfile

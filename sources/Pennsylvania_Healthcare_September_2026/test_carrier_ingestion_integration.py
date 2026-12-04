@@ -22,7 +22,6 @@ spec.loader.exec_module(carrier_module)
 
 
 class BaseCarrierTest(unittest.TestCase):
-
     def setUp(self):
         self.temp_dir = tempfile.mkdtemp()
         self.data_dir = Path(self.temp_dir) / "data"
@@ -69,7 +68,6 @@ class BaseCarrierTest(unittest.TestCase):
 
 
 class TestCarrierRateIngestion(BaseCarrierTest):
-
     def test_weighted_carrier_rate_aggregation(self):
         self.write_carrier_rates(
             "carrier_name,approved_rate_change,rating_area,covered_lives\n"
@@ -154,7 +152,6 @@ class TestCarrierRateIngestion(BaseCarrierTest):
 
 
 class TestCountyTerminationIngestion(BaseCarrierTest):
-
     def test_county_termination_rate_calculation(self):
         self.write_carrier_rates("carrier_name,approved_rate_change,rating_area\nHighmark,12.5%,1\n")
         self.write_terminations("county,termination_count,total_enrollees\nErie,250,2500\n")
@@ -209,7 +206,6 @@ class TestCountyTerminationIngestion(BaseCarrierTest):
 
 
 class TestAnomalyFileBehavior(BaseCarrierTest):
-
     def test_no_anomaly_file_written_when_all_records_valid(self):
         self.write_carrier_rates("carrier_name,approved_rate_change,rating_area\nHighmark,1.0,1\n")
         self.write_terminations("county,termination_count\nErie,10\n")

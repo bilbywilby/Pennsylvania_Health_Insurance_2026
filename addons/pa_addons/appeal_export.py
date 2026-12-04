@@ -4,6 +4,7 @@ Builds a deterministic bundle from pathways, deadlines, and scenario routes
 so a consumer page serves one source of truth instead of duplicating data.
 The bundle contains no personal data and no mutable state.
 """
+from __future__ import annotations
 
 import argparse
 import json

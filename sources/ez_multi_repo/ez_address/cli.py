@@ -1,8 +1,8 @@
 # ez_address/cli.py
+from __future__ import annotations
 
 import argparse
 from .macutil import normalize, classify, random_laa
-
 
 def main() -> int:
     p = argparse.ArgumentParser(prog="ez_address")

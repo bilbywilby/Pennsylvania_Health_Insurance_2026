@@ -1,5 +1,5 @@
 """PA rating areas RA1-RA9 with PY2027 base multipliers."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Dict, List
 
 

@@ -1,6 +1,6 @@
 import json
+import sys
 from typing import Any
-
 
 def get_raw_data() -> dict[str, Any]:
     """Returns the structured dataset derived from the PA ACA 2027 analysis."""
@@ -32,13 +32,11 @@ def get_raw_data() -> dict[str, Any]:
         ]
     }
 
-
 def main():
     data = get_raw_data()
     with open("market_data.json", "w") as f:
         json.dump(data, f, indent=4)
     print("Successfully extracted metrics to market_data.json. Quack!")
-
 
 if __name__ == "__main__":
     main()

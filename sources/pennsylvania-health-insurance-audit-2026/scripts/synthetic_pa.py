@@ -15,6 +15,7 @@ from fractions import Fraction
 from typing import Any, Dict, List, Tuple
 
 AREA_COUNTS = {1: 8, 2: 3, 3: 13, 4: 10, 5: 7, 6: 10, 7: 4, 8: 5, 9: 7}
+N_AREAS = 9
 N_COUNTIES = 67
 assert sum(AREA_COUNTS.values()) == N_COUNTIES
 
@@ -33,7 +34,6 @@ CARRIERS: List[Dict[str, Any]] = [
      "lives": {a: 100.0 for a in [2, 4]}},
 ]
 
-
 def synthetic_filings() -> List[Dict[str, Any]]:
     """Flatten CARRIERS into one filing record per (carrier, area). Deterministic."""
     out: List[Dict[str, Any]] = []
@@ -50,7 +50,6 @@ def synthetic_filings() -> List[Dict[str, Any]]:
             })
     return out
 
-
 def ground_truth_exposure() -> Dict[int, Fraction]:
     """Closed-form covered-lives weighted rate change per area (exact Fractions)."""
     truth: Dict[int, Fraction] = {}
@@ -63,7 +62,6 @@ def ground_truth_exposure() -> Dict[int, Fraction]:
         truth[area] = num / den
     return truth
 
-
 def synthetic_crosswalk(seed: int = 42) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
     """Deterministic fake PA: 67 counties, FIPS 42901-42967 (never collides with real counties)."""
     rng = random.Random(seed)
@@ -73,8 +71,7 @@ def synthetic_crosswalk(seed: int = 42) -> Tuple[List[Dict[str, Any]], Dict[str,
     idx = 0
     for area, count in AREA_COUNTS.items():
         for _ in range(count):
-            fips = fips_pool[idx]
-            idx += 1
+            fips = fips_pool[idx]; idx += 1
             entries.append({"fips": fips, "name": f"SynCounty-{fips}", "rating_area": area})
             fips_to_area[fips] = area
     return entries, fips_to_area

@@ -11,16 +11,15 @@ TARGETS = {
 }
 TOLERANCE = 0.01
 
-
 def main():
     # Execute the derive script and capture output
     res = subprocess.run(["python3", "src/derive_area_metrics.py"], capture_output=True, text=True)
-
+    
     # Extract the JSON result line
     for line in res.stdout.splitlines():
         if line.startswith("RESULT_JSON:"):
             actual = json.loads(line.replace("RESULT_JSON: ", ""))
-
+            
             all_pass = True
             for k, target in TARGETS.items():
                 val = actual.get(k, 0)
@@ -28,7 +27,7 @@ def main():
                 status = "✅" if diff <= TOLERANCE else "❌"
                 if diff > TOLERANCE: all_pass = False
                 print(f"{status} {k}: Actual={val:.2f}, Target={target:.2f} (Diff={diff:.4f})")
-
+            
             if not all_pass:
                 print("\n[!] VALIDATION FAILURE: Metrics deviate from targets.")
                 sys.exit(1)
@@ -37,7 +36,6 @@ def main():
 
     print("[!] Failed to parse RESULT_JSON from derivation engine.")
     sys.exit(1)
-
 
 if __name__ == "__main__":
     main()

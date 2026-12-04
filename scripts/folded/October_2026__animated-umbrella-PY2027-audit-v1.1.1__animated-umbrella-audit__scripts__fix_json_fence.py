@@ -7,7 +7,7 @@ from pathlib import Path
 
 src = Path(sys.argv[1])
 text = src.read_text(encoding="utf-8", errors="replace")
-text = "\n".join(item for item in text.splitlines() if not item.strip().startswith("```"))
+text = "\n".join(l for l in text.splitlines() if not l.strip().startswith("```"))
 a, b = text.find("{"), text.rfind("}")
 if a < 0 or b < 0:
     sys.exit("no JSON object found")

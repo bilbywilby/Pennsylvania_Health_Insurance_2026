@@ -36,14 +36,12 @@ IGNORE_NAMES = {
     "Pennsylvania Medical Debt Defense Framework (Rev. 4.1 — 05 Nov 2026)",
 }
 
-
 def sha256_file(path: pathlib.Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
         for chunk in iter(lambda: f.read(65536), b""):
             h.update(chunk)
     return h.hexdigest()
-
 
 def fold_all() -> None:
     copied = []
@@ -80,7 +78,6 @@ def fold_all() -> None:
     digest_path = REPO_ROOT / "FOLD_MANIFEST.sha256"
     digest_path.write_text(f"{hashlib.sha256(manifest_bytes).hexdigest()}  FOLD_MANIFEST.json\n", encoding="utf-8")
     print(f"Folded {len(copied)} sources; manifest files: {len(entries)}")
-
 
 if __name__ == "__main__":
     fold_all()

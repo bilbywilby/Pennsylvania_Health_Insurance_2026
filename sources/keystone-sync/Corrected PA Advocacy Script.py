@@ -11,7 +11,6 @@ Format: Markdown-ready text with bold headers, bullet lists, and verified statut
 
 import datetime
 
-
 def generate_pa_health_advocacy_summary():
     """
     Returns a ready-to-paste Markdown string covering five legitimate appeal and rights routes

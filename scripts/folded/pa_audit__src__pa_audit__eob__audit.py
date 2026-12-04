@@ -51,7 +51,6 @@ class AuditResult:
 
 
 class ForensicClaimAuditor:
-
     def __init__(self, pfs_data: Dict[str, FeeScheduleItem], ncci_edits: List[NCCIEdit]):
         self.pfs = pfs_data
         self.ncci = {(e.column1_code, e.column2_code): e for e in ncci_edits}

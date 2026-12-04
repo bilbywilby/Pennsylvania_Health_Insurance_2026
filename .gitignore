@@ -19,4 +19,4 @@ env_audit_*.txt
 htmlcov/
 t.py
 *.pyc
-MANIFEST.sha256
+addons/keystone_forms_kit/

@@ -5,9 +5,12 @@ Note: These mock external calls; real integration requires a live webhook URL.
 """
 
 import pytest
+import json
 from unittest.mock import Mock, patch
 import datetime as dt
 import os
+import hmac
+import hashlib
 import requests
 import importlib.util
 from pathlib import Path as _Path
@@ -40,13 +43,11 @@ SAMPLE_DEBT = {
     "risk_tier": "RED",
 }
 
-
 @pytest.fixture
 def mock_session():
     session = Mock(spec=requests.Session)
     session.post.return_value = Mock(status_code=200, text='{"ok":true}')
     return session
-
 
 @pytest.mark.parametrize(
     "violation_type,expected_tier",
@@ -57,8 +58,6 @@ def mock_session():
         ("General notice", "GREEN"),
     ],
 )
-
-
 def test_classify_risk(violation_type: str, expected_tier: str):
     assert classify_risk({"account_id": "ACC-1003", "violation_type": violation_type}) == expected_tier
 
@@ -114,7 +113,6 @@ def test_load_debts_no_file():
     with patch.dict(os.environ, {"LEDGER_ENC_KEY": "real-key"}):
         debts = load_debts("nonexistent.json")
         assert debts == []
-
 
 def test_redaction_hash_distinctness():
     h1 = redact_account_id("ACC-1003")

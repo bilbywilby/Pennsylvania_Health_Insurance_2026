@@ -1,28 +1,12 @@
 #!/usr/bin/env python3
-def redact_account_id(val: str) -> str:
-    return f"REDACTED-{val[-4:]}" if len(val) >= 4 else "REDACTED"
-
-
-def _idempotency_key(account_id: str, violation_type: str, action_deadline: str) -> str:
-    return f"{account_id}:{violation_type}:{action_deadline}"
-
-
-def current_date():
-    from datetime import date
-    return date.today()
-
-
-sample_debts = [{"account_id": "ACC-0001", "document_id": "DOC-0001", "violation_type": "FAP", "action_deadline": "2026-12-31", "status": "OPEN"}]
-
-import requests
-
 """
 pytest unit tests for medical_debt_cms.py
 Note: This is a mock test; actual integration requires a live webhook URL.
 """
 
 import pytest
-from unittest.mock import Mock
+from unittest.mock import patch, Mock
+import json
 import datetime as dt
 from medical_debt_cms import (
     load_debts,
@@ -31,7 +15,6 @@ from medical_debt_cms import (
     _idempotency_key,
     current_date,
 )
-
 
 @pytest.fixture
 def sample_debts() -> list[dict]:
@@ -63,24 +46,19 @@ def sample_debts() -> list[dict]:
         },
     ]
 
-
 @pytest.fixture
 def mock_session() -> Mock:
     mock = Mock(spec=requests.Session)
     mock.post.return_value = Mock(status_code=200, text='{"ok":true}')
     return mock
 
-
 @pytest.mark.parametrize("debt_item,expected_tier", [
     (sample_debts[0], "RED"),
     (sample_debts[1], "RED"),
     (sample_debts[2], "YELLOW"),
 ])
-
-
 def test_classify_risk(debt_item: dict, expected_tier: str):
     assert classify_risk(debt_item) == expected_tier
-
 
 def test_build_payload(mock_session: Mock):
     item = sample_debts[0]
@@ -103,7 +81,6 @@ def test_build_payload(mock_session: Mock):
         status=item["status"],
     )
     assert payload == expected_payload
-
 
 def test_current_date():
     now = current_date()

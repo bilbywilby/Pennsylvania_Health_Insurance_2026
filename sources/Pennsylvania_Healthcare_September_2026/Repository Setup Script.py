@@ -6,6 +6,7 @@ and Git initialization using standard library utilities.
 """
 
 import os
+import sys
 import subprocess
 
 REPO_NAME = "pennsylvania-health-insurance-audit-2026"
@@ -34,7 +35,6 @@ DATA_RATING_AREAS_CSV = """rating_area_id,primary_hub,constituent_counties
 9,North Central / Ridge and Valley,"Centre, Clinton, Columbia, Lycoming, Montour, Northumberland, Snyder, Tioga, Union"
 """
 
-
 def run_command(cmd, cwd=None):
     """Executes shell command and prints status."""
     try:
@@ -45,10 +45,9 @@ def run_command(cmd, cwd=None):
         print(f"[ERR] {cmd}\n{e.stderr}")
         return None
 
-
 def build_repository():
     print(f"🚀 Initializing repository in {BASE_DIR}...")
-
+    
     # Create directory tree
     dirs = [
         BASE_DIR,
@@ -58,7 +57,7 @@ def build_repository():
     for d in dirs:
         os.makedirs(d, exist_ok=True)
         print(f"Created directory: {d}")
-
+        
     # Write CSV data files
     rates_path = os.path.join(BASE_DIR, "data", "approved_rates_2026.csv")
     with open(rates_path, "w", encoding="utf-8") as f:
@@ -82,7 +81,6 @@ def build_repository():
     run_command('git commit -m "Initial commit: Verified 2026 PA Health Insurance Audit Framework"', cwd=BASE_DIR)
 
     print(f"\n✅ Setup complete! Repository ready at:\n   {BASE_DIR}\n")
-
 
 if __name__ == "__main__":
     build_repository()

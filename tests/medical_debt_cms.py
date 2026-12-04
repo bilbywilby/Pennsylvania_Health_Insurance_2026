@@ -5,8 +5,9 @@ Note: This is a mock test; actual integration requires a live webhook URL.
 """
 
 import pytest
-from unittest.mock import Mock
+from unittest.mock import patch, Mock
 import requests
+import json
 import datetime as dt
 import importlib.util
 from pathlib import Path as _Path
@@ -26,10 +27,7 @@ _idempotency_key = getattr(_mod, '_idempotency_key') if '_idempotency_key' == '_
 current_date = getattr(_mod, '_idempotency_key') if 'current_date' == '_idempotency_key' and not hasattr(_mod, '_idempotency_key') else getattr(_mod, 'current_date')
 redact_account_id = getattr(_mod, 'redact_account_id')
 
-
-@pytest.fixture
-def sample_debts() -> list[dict]:
-    return [
+SAMPLE_DEBTS = [
         {
             "account_id": "ACC-1003",
             "document_id": "SOL-TERM-001",
@@ -57,27 +55,22 @@ def sample_debts() -> list[dict]:
         },
     ]
 
-
 @pytest.fixture
 def mock_session() -> Mock:
     mock = Mock(spec=requests.Session)
     mock.post.return_value = Mock(status_code=200, text='{"ok":true}')
     return mock
 
-
 @pytest.mark.parametrize("debt_item,expected_tier", [
-    (sample_debts[0], "RED"),
-    (sample_debts[1], "RED"),
-    (sample_debts[2], "YELLOW"),
+    (SAMPLE_DEBTS[0], "RED"),
+    (SAMPLE_DEBTS[1], "RED"),
+    (SAMPLE_DEBTS[2], "YELLOW"),
 ])
-
-
 def test_classify_risk(debt_item: dict, expected_tier: str):
     assert classify_risk(debt_item) == expected_tier
 
-
 def test_build_payload(mock_session: Mock):
-    item = sample_debts[0]
+    item = SAMPLE_DEBTS[0]
     key = _idempotency_key(item["account_id"], item["violation_type"], item["action_deadline"])
     expected_payload = {
         "account_id": redact_account_id(item["account_id"]),
@@ -97,7 +90,6 @@ def test_build_payload(mock_session: Mock):
         status=item["status"],
     )
     assert payload == expected_payload
-
 
 def test_current_date():
     now = current_date()

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import json
+import sys
 import hashlib
 from pathlib import Path
 from typing import List, Tuple
@@ -38,7 +39,6 @@ SYSTEM_ACTIONS = {
     "android.intent.action.TIMEZONE_CHANGED",
 }
 
-
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -46,15 +46,14 @@ def sha256_file(path: Path) -> str:
             h.update(chunk)
     return h.hexdigest()
 
-
 def parse_manifest(path: Path) -> etree.Element:
     try:
         return etree.parse(path).getroot()
     except Exception as e:
         raise click.ClickException(f"XML parse error: {e}")
 
-
 def triage(root: etree.Element) -> List[Tuple[str, str, str]]:
+    pkg = root.get("package", "?")
     sdk = root.find("uses-sdk")
     target = int(sdk.get(f"{A}targetSdkVersion", "0")) if sdk is not None else 0
     app = root.find("application")
@@ -123,7 +122,6 @@ def triage(root: etree.Element) -> List[Tuple[str, str, str]]:
 
     return sorted(out, key=lambda x: ORDER[x[0]])
 
-
 @click.command()
 @click.argument("manifest", type=click.Path(exists=True, path_type=Path))
 @click.option("--json", is_flag=True, help="Emit JSON instead of human-readable")
@@ -152,7 +150,6 @@ def cli(manifest: Path, json: bool, out: Path | None):
         click.echo(f"Report written to {out}")
     else:
         click.echo(text)
-
 
 if __name__ == "__main__":
     cli()

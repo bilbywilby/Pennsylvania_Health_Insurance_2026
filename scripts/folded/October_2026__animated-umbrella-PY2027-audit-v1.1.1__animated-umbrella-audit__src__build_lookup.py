@@ -42,8 +42,6 @@ thead th{background:var(--navy);color:#fff;font-size:.85rem}
 .small{font-size:.85rem;color:var(--muted)}
 footer{max-width:860px;margin:0 auto;padding:8px 16px 32px}
 a{color:#0b4f9c}
-
-
 @media print{select,label,.noprint{display:none}header{background:#fff;color:#000;border-bottom:2px solid #000}}
 </style>
 </head>

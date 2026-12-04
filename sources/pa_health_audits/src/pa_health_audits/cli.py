@@ -1,5 +1,6 @@
 """CLI entry point wiring PY2027 rate review validation, FMV auditing, and atomic 0o600 I/O."""
 
+from __future__ import annotations
 
 import argparse
 import json

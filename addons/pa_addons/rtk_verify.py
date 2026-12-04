@@ -6,6 +6,7 @@ seq.) or FOIA request drafts against the controlling agency. The queue is
 derived from the source data itself, so any future "verify" marker
 automatically enters the pipeline.
 """
+from __future__ import annotations
 
 import argparse
 import os

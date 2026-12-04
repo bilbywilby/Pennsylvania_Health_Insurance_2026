@@ -21,7 +21,7 @@ DATA = ROOT / "data" / "pa_ra_validated_dataset.json"
 TOL = 0.06
 ALLOW_BANNED = {"Corrections-and-Open-Items.md", "Citation-Registry.md", "CORRECTIONS.md"}
 BANNED = ["removed its bronze", "bronze tier discontinu", "$600m", "417,158", "203,000", "sept. 19", "september 19",
-          "sb 1071", "act 252", "28-725", "29-8719", "bulletin  #23-04", "geisinger hmo", "flex blue"]
+          "sb 1071", "act 252", "28-725", "29-8719", "bulletin #23-04", "geisinger hmo", "flex blue"]
 TAGS = ("UNVERIFIED", "NOT FOUND", "FAILED", "do not cite", "Do not cite")
 ALIASES = {  # alias -> dataset id (longest first when matching)
     "Ambetter Health Solutions": "AHS", "Ambetter": "AHP", "Capital Advantage": "CAAC", "Geisinger Health Plan": "GHP", "Geisinger Quality Options": "GQO",

@@ -24,14 +24,12 @@ from pathlib import Path
 # --------------------------------------------------------------------------
 # ROOT RESOLUTION (fix #2): walk up to a landmark instead of assuming layout
 # --------------------------------------------------------------------------
-
-
 def find_root() -> Path:
+    start = Path(__file__).resolve().parent
     for candidate in (Path(__file__).resolve().parent, *Path(__file__).resolve().parents):
         if (candidate / "data" / "statutes_2026.json").exists() or (candidate / ".git").exists():
             return candidate
     return Path(__file__).resolve().parent
-
 
 ROOT = find_root()
 FAILURES = []   # severity: "block"
@@ -102,8 +100,6 @@ def rel(path):
 
 
 # --------------------------------------------------------------------------
-
-
 def scan_ai_artifacts():
     for path in iter_files(SCAN_EXTS):
         if path.resolve() == SELF_PATH:
@@ -152,15 +148,15 @@ def scan_crosswalk_ssot():
                 FAILURES.append(
                     f"[DUPLICATE-SSOT] {rel(paths[i])} and {rel(paths[j])} both "
                     f"embed the PA county list ({len(overlap)} shared counties). "
-                    "One file should import from the SSOT; the other is a stale copy."
+                    f"One file should import from the SSOT; the other is a stale copy."
                 )
 
     if (ROOT / "data" / "public" / "pa_county_fips_crosswalk.json").exists():
         for p in paths:
             WARNINGS.append(
                 f"[SSOT-BYPASS] {rel(p)} embeds {len(hardcoders[p])} PA counties "
-                "while data/public/pa_county_fips_crosswalk.json exists. "
-                "Should be imported, not embedded."
+                f"while data/public/pa_county_fips_crosswalk.json exists. "
+                f"Should be imported, not embedded."
             )
 
 
@@ -191,7 +187,7 @@ def scan_excluded_citations_resurfacing():
                 FAILURES.append(
                     f"[EXCLUDED-CITATION-RESURFACED] {rel(path)}: contains "
                     f"'{citation}', already marked excluded/fabricated in "
-                    "data/statutes_2026.json."
+                    f"data/statutes_2026.json."
                 )
 
 

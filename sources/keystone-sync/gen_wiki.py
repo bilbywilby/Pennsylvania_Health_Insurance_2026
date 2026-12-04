@@ -24,7 +24,7 @@ def cmp2(e):
 P = {}
 
 # ---------------------------------------------------------------- Home
-P["Home"] = """# Pennsylvania Health Insurance Audit: Plan Year 2027
+P["Home"] = f"""# Pennsylvania Health Insurance Audit: Plan Year 2027
 
 Public reference on Pennsylvania's ACA individual and small-group markets for plan year 2027. Version 1.0, October 10, 2026.
 
@@ -53,7 +53,7 @@ November 1, 2026 to January 15, 2027. Enroll by **December 15, 2026** for covera
 """
 
 # ---------------------------------------------------------------- Methodology
-P["Methodology-and-Verification"] = """# Methodology and Verification
+P["Methodology-and-Verification"] = f"""# Methodology and Verification
 
 This is a **descriptive cross-sectional synthesis**: counts, percentage changes, ranges and weighted averages. It does not pool studies or estimate heterogeneity.
 
@@ -107,7 +107,7 @@ s = ["| Filer | 2027 requested | 2027 approved | 2026 share |", "| :--- | ---: |
 for e in sorted(sg, key=lambda e: -e["share26"]):
     s.append(f"| {e['short']} | {sp(e['req27'])} | **{sp(e['app27'])}** | {e['share26']:.2f}% |")
 sg_tbl = "\n".join(s)
-P["PY2027-Statewide-Rate-Actions"] = """# PY2027 Statewide Rate Actions
+P["PY2027-Statewide-Rate-Actions"] = f"""# PY2027 Statewide Rate Actions
 
 PID approved 2027 ACA rates on **September 18, 2026**. Individual market average **{sp(15.97)}** (requested {sp(17.14)}); small group **{sp(10.28)}** (requested {sp(11.49)}); **$94.7 million** in requested increases denied (PID, 2026e).
 
@@ -143,7 +143,7 @@ for a in sorted(A, key=int):
     tt = m["terminations_top20"]
     term = ", ".join(f"{c} {v}%" for c, v in sorted(tt.items(), key=lambda kv: (-kv[1], kv[0]))) or "none (all at or below the 19% list floor)"
     thin_line = ("two or fewer on-Pennie filers in: " + ", ".join(m["thin_counties"])) if m["thin_counties"] else "no county has two or fewer"
-    secs.append("""### Rating Area {a}
+    secs.append(f"""### Rating Area {a}
 Counties ({m['n_counties']}): {', '.join(m['counties'])}.
 - **Filers (approved 2027):** {names}.
 - **Price:** carrier-mix {sp(m['mix_approved'],1)}, rank {m['rank_mix_1_is_highest']} of 9 (1 = highest). Range {lo['short']} {sp(lo['app27'])} to {hi['short']} {sp(hi['app27'])}.
@@ -152,7 +152,7 @@ Counties ({m['n_counties']}): {', '.join(m['counties'])}.
 - **Small group:** {len(m['sg_filers'])} filers; carrier-mix {sp(m['sg_mix_approved'],1)}.
 - **One-pager:** `PA_RA{a}_2027_Market_Snapshot_Oct2026.pdf` (in the release zip).
 """)
-P["Rating-Area-Profiles"] = """# Rating Area Profiles
+P["Rating-Area-Profiles"] = f"""# Rating Area Profiles
 
 Nine ACA rating areas, 67 counties (CMS, 2024). Prices are PID-approved 2027 averages (PID, 2026a). Carrier-mix is a DERIVED proxy; see [Methodology and Verification](Methodology-and-Verification). State averages: individual {sp(15.97)}, small group {sp(10.28)}.
 
@@ -168,7 +168,7 @@ cmap = {c: a for a, cs in ds["areas"].items() for c in cs}
 tt = ["| County | Rating area | Terminated during OE 2026 |", "| :--- | :---: | ---: |"]
 for c, v in sorted(tl.items(), key=lambda kv: (-kv[1], kv[0])):
     tt.append(f"| {c} | {cmap[c]} | {v}% |")
-P["Pennie-Enrollment-and-Open-Enrollment"] = """# Pennie Enrollment and Open Enrollment
+P["Pennie-Enrollment-and-Open-Enrollment"] = f"""# Pennie Enrollment and Open Enrollment
 
 ## Enrollment points (VERIFIED)
 - 2025 open enrollment: about 497,000. 2026 open enrollment closed Jan. 31, 2026 at about 486,000 (Pennie via HAP, 2026; PHLP, 2026).
@@ -284,7 +284,7 @@ rows = [
 ctab = ["| Where | What it says | What the primary source says |", "| :--- | :--- | :--- |"]
 for w, a, b in rows:
     ctab.append(f"| {w} | {a} | {b} |")
-P["Corrections-and-Open-Items"] = """# Corrections and Open Items
+P["Corrections-and-Open-Items"] = f"""# Corrections and Open Items
 
 Checked October 10, 2026 against PID's rate page and press release (PID, 2026a, 2026e). Until these are fixed, do not publish the briefing HTML, the Executive Briefing or the Rate Analysis Matrix as "verified."
 

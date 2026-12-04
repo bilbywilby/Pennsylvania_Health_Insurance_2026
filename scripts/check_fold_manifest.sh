@@ -4,13 +4,14 @@ set -euo pipefail
 umask 077
 
 REPO_DIR="${FOLD_REPO:-$(cd "$(dirname "$0")/.." && pwd)}"
-STATE_DIR="${TMPDIR:-/tmp}/fold_manifest_gate_${UID:-$(id -u)}"
-LOCK_FILE="${STATE_DIR}/fold_manifest_gate.lock"
-mkdir -p "$STATE_DIR"
-chmod 0700 "$STATE_DIR"
+LOCK_FILE="${TMPDIR:-/tmp}/fold_manifest_gate_${UID:-$(id -u)}/fold_manifest_gate.lock"
+
+mkdir -p "$(dirname "$LOCK_FILE")"
+chmod 0700 "$(dirname "$LOCK_FILE")"
 
 run_gate() {
   cd "$REPO_DIR"
+
   if [ ! -f "FOLD_MANIFEST.json" ]; then
     echo "GATE FAIL: missing FOLD_MANIFEST.json" >&2
     return 1
@@ -24,31 +25,11 @@ run_gate() {
     return 1
   fi
 
-  local hidden_path=""
-  if [ -f "MANIFEST.sha256" ]; then
-    hidden_path="$(mktemp "${STATE_DIR}/MANIFEST.sha256.XXXXXX")"
-    mv "MANIFEST.sha256" "$hidden_path"
-  fi
-
-  local out=""
-  local rc=0
-  if ! out="$(python3 reconcile_fold_manifest.py --repo "$REPO_DIR")"; then
-    rc=$?
-  fi
-
-  if [ -n "$hidden_path" ] && [ -f "$hidden_path" ]; then
-    mv "$hidden_path" "MANIFEST.sha256"
-    chmod 0600 "MANIFEST.sha256"
-  fi
-
+  local out bad n label
+  out="$(python3 reconcile_fold_manifest.py --repo "${FOLD_REPO:-$PWD}")"
   printf '%s\n' "$out"
-  if [ "$rc" -ne 0 ]; then
-    echo "GATE FAIL: reconcile_fold_manifest.py exited with status $rc" >&2
-    return 1
-  fi
 
-  local bad=0
-  local n label
+  bad=0
   for label in \
     "Duplicate manifest keys" \
     "Excluded paths in manifest" \
@@ -82,4 +63,5 @@ if command -v flock >/dev/null 2>&1; then
   chmod 0600 "$LOCK_FILE"
   flock -w 30 9
 fi
+
 run_gate

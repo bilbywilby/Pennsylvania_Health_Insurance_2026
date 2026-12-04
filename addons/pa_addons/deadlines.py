@@ -5,6 +5,7 @@ authority so the computed date is always traceable to the rule that created it.
 Verify current deadlines before relying on them in a filing.
 """
 
+from __future__ import annotations
 
 import calendar
 from datetime import date

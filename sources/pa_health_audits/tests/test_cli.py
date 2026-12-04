@@ -1,5 +1,6 @@
 """Tests for the pa_health_audits CLI entry point."""
 
+from __future__ import annotations
 
 import json
 import stat

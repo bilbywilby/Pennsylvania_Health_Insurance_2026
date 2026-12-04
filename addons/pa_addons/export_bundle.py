@@ -5,6 +5,7 @@ fixed reading level, and print packets for people without smartphones -
 generated from the same underlying source so no content forks.
 """
 
+from __future__ import annotations
 
 import re
 

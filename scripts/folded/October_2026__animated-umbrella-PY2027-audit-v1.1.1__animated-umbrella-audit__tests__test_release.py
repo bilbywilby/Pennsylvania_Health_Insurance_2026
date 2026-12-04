@@ -16,7 +16,6 @@ def wavg(rows, v, w):
 
 
 class TestDataset(unittest.TestCase):
-
     def test_county_partition(self):
         cs = [c for v in DS["areas"].values() for c in v]
         self.assertEqual(len(cs), 67)
@@ -41,7 +40,6 @@ class TestDataset(unittest.TestCase):
 
 
 class TestPages(unittest.TestCase):
-
     def test_nine_one_page_pdfs(self):
         try:
             from pypdf import PdfReader
@@ -77,7 +75,6 @@ class TestPages(unittest.TestCase):
 
 
 class TestResilience(unittest.TestCase):
-
     def test_refresh_selftest(self):
         r = subprocess.run([sys.executable, str(ROOT / "src" / "refresh_check.py"), "--selftest"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
@@ -112,7 +109,8 @@ console.log(JSON.stringify(o));""")
 
     def test_pdfs_deterministic(self):
         try:
-            pass
+            import reportlab  # noqa: F401
+            import pypdf  # noqa: F401
         except ImportError:
             self.skipTest("PDF libraries not installed")
         import hashlib
@@ -125,7 +123,6 @@ console.log(JSON.stringify(o));""")
 
 
 class TestProvenance(unittest.TestCase):
-
     def test_record_and_verify(self):
         import tempfile
         import provenance as pv
@@ -141,7 +138,6 @@ class TestProvenance(unittest.TestCase):
 
 
 class TestLookupSite(unittest.TestCase):
-
     def test_no_external_references(self):
         html = (ROOT / "site" / "index.html").read_text()
         self.assertIsNone(re.search(r'(src|href)="https?:', html))
@@ -162,14 +158,12 @@ class TestLookupSite(unittest.TestCase):
 
 
 class TestRefresh(unittest.TestCase):
-
     def test_selftest(self):
         import refresh_check
         self.assertEqual(refresh_check.selftest(DS), 0)
 
 
 class TestRanges(unittest.TestCase):
-
     def test_percent_ranges(self):
         for e in DS["individual"] + DS["small_group"]:
             for k in ("req27", "app27"):

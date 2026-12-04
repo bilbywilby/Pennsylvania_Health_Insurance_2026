@@ -1,5 +1,6 @@
 """Tests for PY2027 rate review dataset validation and atomic 0o600 artifact writes."""
 
+from __future__ import annotations
 
 import json
 import stat
@@ -42,8 +43,6 @@ def test_load_actual_py2027_rate_review_json() -> None:
         (lambda d: d.update({"jurisdiction": "  "}), "jurisdiction"),
     ],
 )
-
-
 def test_validate_rate_review_data_rejects_invalid_payloads(mutate, match: str) -> None:
     sample = {
         "plan_year": 2027,

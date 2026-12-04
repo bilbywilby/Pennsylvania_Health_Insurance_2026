@@ -3,6 +3,7 @@
 
 import argparse
 import csv
+import json
 import sys
 
 # Approved 2027 Pennsylvania individual-market carrier rates, in percent.

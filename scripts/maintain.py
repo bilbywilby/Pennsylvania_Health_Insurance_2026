@@ -29,16 +29,12 @@ BANNER_ES = "> ⚠️ **Aviso:** Información educativa únicamente — no es as
 STEP_NAMES = ["repo-sync", "wiki-sync", "wiki-repair", "mirror",
               "handover", "manifest", "push", "dependabot"]
 
-
 def die(m): print(f"FATAL: {m}", file=sys.stderr); sys.exit(1)
-
-
 def sh(args, cwd=REPO, check=True):
     r = subprocess.run(args, cwd=cwd, text=True, capture_output=True)
     if r.check_needed if False else (r.returncode != 0 and check):
         die(f"{' '.join(args)}\n{r.stderr.strip()}")
     return r.stdout
-
 
 def atomic_write(path: Path, data: bytes) -> bool:
     """True if bytes or mode changed; False if identical 0600 already."""
@@ -48,28 +44,22 @@ def atomic_write(path: Path, data: bytes) -> bool:
     fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=f".{path.name}.tmp")
     try:
         with os.fdopen(fd, "wb") as f:
-            f.write(data)
-            f.flush()
-            os.fsync(f.fileno())
-        os.chmod(tmp, 0o600)
-        os.replace(tmp, path)
+            f.write(data); f.flush(); os.fsync(f.fileno())
+        os.chmod(tmp, 0o600); os.replace(tmp, path)
     finally:
         Path(tmp).unlink(missing_ok=True)
     return True
-
 
 def step_repo_sync():
     sh(["git", "fetch", "--quiet", "origin", "main"])
     sh(["git", "merge", "--ff-only", "origin/main"])
     print("repo-sync: OK")
 
-
 def step_wiki_sync():
     if not (WIKI / ".git").is_dir():
         die(f"wiki clone missing: {WIKI} — run the seed/clone step once")
     sh(["git", "pull", "--ff-only", "origin", "master"], cwd=WIKI)
     print("wiki-sync: OK")
-
 
 def step_wiki_repair():
     """Fix known link-convention drift in wiki pages (idempotent)."""
@@ -95,10 +85,8 @@ def step_wiki_repair():
                      or "Empiece" in p.name else BANNER_EN
             t = banner + t
         if t != orig:
-            atomic_write(p, t.encode())
-            fixes += 1
+            atomic_write(p, t.encode()); fixes += 1
     print(f"wiki-repair: {fixes} page(s) touched")
-
 
 def step_mirror():
     (REPO / "wiki").mkdir(exist_ok=True)
@@ -108,10 +96,8 @@ def step_mirror():
         if atomic_write(REPO / "wiki" / name, src.read_bytes()): synced += 1
     for dst in (REPO / "wiki").rglob("*.md"):
         if dst.name not in wiki_pages:   # orphan: deleted upstream
-            dst.unlink()
-            removed += 1
+            dst.unlink(); removed += 1
     print(f"mirror: {len(wiki_pages)} mirrored, {synced} updated, {removed} orphan(s) removed")
-
 
 def step_handover():
     base = sh(["git", "rev-parse", "--short", "HEAD"]).strip()
@@ -123,7 +109,7 @@ def step_handover():
             "Normalized invisible and non-standard Unicode characters across sources, top-level docs, and folded scripts (commits 82db0b8 and c9967d0).",
             "Repaired unescaped inner quotes and comments in dispute_template_escalation.schema.json and data/debts.json copies.",
             "Replaced placeholder stubs in HANDOVER.json copies with valid JSON (commit 2a53d1e) and verified FOLD_MANIFEST.sha256.",
-            "Dismissed Dependabot moderate alerts  #91-#93 (vendored agents snapshot) as not_used; refreshed root HANDOVER.json and wiki mirror."],
+            "Dismissed Dependabot moderate alerts #91-#93 (vendored agents snapshot) as not_used; refreshed root HANDOVER.json and wiki mirror."],
         "forensic_standards": {
             "variance_thresholds_pct": {"pass_max_exclusive": 15,
                 "potential_audit_min_inclusive": 15,
@@ -157,7 +143,6 @@ def step_handover():
         elif not p.is_file(): print(f"handover: WARN missing {rel}")
     print(f"handover: {touched} copy(ies) updated (base {base})")
 
-
 def step_manifest():
     sh(["git", "add", "-A"])   # stage content FIRST so new files are tracked
     tracked = [e for e in sh(["git", "ls-files", "-z"]).split("\0")
@@ -183,7 +168,6 @@ def step_manifest():
     if bad: die(f"{bad} manifest verification failure(s)")
     print(f"manifest: verified ({len(lines)} entries)")
 
-
 def step_push():
     r = subprocess.run(["git", "diff", "--staged", "--quiet"], cwd=REPO)
     if r.returncode == 0:
@@ -205,7 +189,6 @@ def step_push():
              "HEAD...origin/main"]).strip()
     print(f"sync-state: {ab}")
 
-
 def step_dependabot(dismiss=False):
     r = subprocess.run(["gh", "api", "--paginate",
         f"repos/{GHSA_REPO}/dependabot/alerts?state=open"],
@@ -225,12 +208,11 @@ def step_dependabot(dismiss=False):
                  .startswith("sources/_extracted_sept2026/"):
                 d = subprocess.run(["gh", "api", "-X", "PATCH",
                     f"repos/{GHSA_REPO}/dependabot/alerts/{a['number']}",
-                    "-", "state=dismissed", "-", "dismissed_reason=not_used",
-                    "-", "dismissed_comment=Vendored archive snapshot under sources/_extracted_sept2026; not an active dependency."],
+                    "-f", "state=dismissed", "-f", "dismissed_reason=not_used",
+                    "-f", "dismissed_comment=Vendored archive snapshot under sources/_extracted_sept2026; not an active dependency."],
                     capture_output=True, text=True)
-                print(f"  dismissed  #{a['number']}" if d.returncode == 0
-                      else f"  FAIL  #{a['number']}: {d.stderr.strip()}")
-
+                print(f"  dismissed #{a['number']}" if d.returncode == 0
+                      else f"  FAIL #{a['number']}: {d.stderr.strip()}")
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -243,8 +225,7 @@ def main():
     for tok in args.steps.split(","):
         tok = tok.strip()
         if tok.isdigit(): chosen.add(STEP_NAMES[int(tok) - 1])
-        else:
-            chosen.add(tok)
+        else: chosen.add(tok)
     unknown = chosen - set(STEP_NAMES)
     if unknown: die(f"unknown step(s): {unknown}")
     if not (REPO / ".git").is_dir(): die(f"not a repo: {REPO}")
@@ -259,7 +240,6 @@ def main():
             print(f"== {name} ==")
             runners[name]()
     print("MAINTAIN: DONE")
-
 
 if __name__ == "__main__":
     main()

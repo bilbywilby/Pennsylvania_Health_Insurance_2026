@@ -10,6 +10,7 @@ A VERIFIED entry must say what was read (--notes) and must hash an existing file
 The log is data/provenance/audit_log.json (git-ignored; copy it into a release if you
 want it published).
 """
+from __future__ import annotations
 
 import argparse
 import hashlib

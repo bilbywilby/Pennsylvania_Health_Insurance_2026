@@ -6,6 +6,7 @@ import stat
 import sys
 import subprocess
 from pathlib import Path
+from typing import List, Tuple
 
 # Core paths required for repository validity
 REQUIRED_PATHS = [
@@ -47,10 +48,10 @@ def check_file_permissions(root: Path) -> bool:
         full_path = root / relative_path
         if not full_path.exists():
             continue
-
+        
         mode = full_path.stat().st_mode
         file_perm = stat.S_IMODE(mode)
-
+        
         # Check if group or others have any permissions (mask 0o077)
         if file_perm & 0o077 != 0:
             log_status(
@@ -97,7 +98,7 @@ def run_pytest_suite() -> bool:
         print(result.stdout)
         if result.stderr:
             print(result.stderr, file=sys.stderr)
-
+        
         if result.returncode == 0:
             log_status("Pytest", "All unit tests passed successfully")
             return True
@@ -129,7 +130,7 @@ def main() -> None:
 
     if not (structure_ok and permissions_ok and env_ok and tests_ok):
         sys.exit(1)
-
+    
     sys.exit(0)
 
 

@@ -43,7 +43,6 @@ WINDOW = 250
 
 
 class FetchError(Exception):
-
     def __init__(self, msg, permanent=False):
         super().__init__(msg)
         self.permanent = permanent
