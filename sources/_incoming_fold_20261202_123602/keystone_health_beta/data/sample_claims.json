@@ -1,0 +1,37 @@
+[
+  {
+    "claim_id": "CLM-1001",
+    "rating_area": "RA3",
+    "cpt_code": "99214",
+    "secondary_cpt_codes": [
+      "70553"
+    ],
+    "modifiers": [
+      "59"
+    ],
+    "modifier_factor": 1.0,
+    "billed_amount": 142.0,
+    "patient_name": "Alex Morgan",
+    "account_id": "ACCT-88412",
+    "due_date": "2026-06-01",
+    "nonprofit_hospital": true,
+    "first_statement_date": "2026-08-01"
+  },
+  {
+    "claim_id": "CLM-1002",
+    "rating_area": "RA7",
+    "cpt_code": "70553",
+    "secondary_cpt_codes": [
+      "99214"
+    ],
+    "modifiers": [],
+    "modifier_factor": 1.0,
+    "billed_amount": 1150.0,
+    "is_emergency": true,
+    "balance_billed": true,
+    "patient_name": "Jordan Lee",
+    "account_id": "ACCT-99210",
+    "due_date": "2021-01-15",
+    "nonprofit_hospital": false
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "col1_code": "70553",
+    "col2_code": "99214",
+    "modifier_indicator": "1",
+    "effective_date": "2024-01-01",
+    "deletion_date": null
+  },
+  {
+    "col1_code": "27447",
+    "col2_code": "99214",
+    "modifier_indicator": "0",
+    "effective_date": "2024-01-01",
+    "deletion_date": null
+  }
+]

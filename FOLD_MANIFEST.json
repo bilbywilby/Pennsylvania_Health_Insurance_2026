@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "folded_targets": [
     "sources/Pennsylvania_Health_Insurance_November_2026",
     "sources/Pennsylvania_Health_Insurance_October_2026",
@@ -12,6 +13,9 @@
     "sources/keystone_health"
   ],
   "file_count": 1402,
+=======
+  "file_count": 1796,
+>>>>>>> 06ccc49 (chore: refresh manifests after CSV normalization)
   "files": [
     {
       "path": ".gitattributes",
@@ -40,8 +44,58 @@
     },
     {
       "path": ".gitignore",
+<<<<<<< HEAD
       "sha256": "78795a077f0a5274a5026336d4a8719f8f8273c8e807505224dec01501634a73",
       "size": 789
+=======
+      "sha256": "fc20fc00456ae26cc44a3f943e555bde9006a1a5c08fdc0ceb7211a6fa63a1d9",
+      "size": 805
+    },
+    {
+      "path": ".manifest_excludes",
+      "sha256": "4c3e7ee22af028aacdcddff30a3a3592033faf64e8201bada9a6db4aab9d8d80",
+      "size": 81
+    },
+    {
+      "path": ".manifests/MANIFEST.sha256.part-000",
+      "sha256": "57386f45fdd1ce40a65f942178c60d2042c7dd47623bd84a5d2d5898253af0bd",
+      "size": 275986
+    },
+    {
+      "path": ".manifests/sources_Pennsylvania_Healthcare_September_2026_Pennsylvania Health Insurance Market Volatility.pdf.part-00",
+      "sha256": "9b47f22a88fb5a320ce15d0bdae080bd2545ceac95b83a6dcbb0ff9d29b62609",
+      "size": 4194304
+    },
+    {
+      "path": ".manifests/sources_Pennsylvania_Healthcare_September_2026_Pennsylvania Health Insurance Market Volatility.pdf.part-01",
+      "sha256": "fe8043e1a7a2101f1eddae564194d7b096f22aa41e04cc7dc780aeeff403aa3f",
+      "size": 4194304
+    },
+    {
+      "path": ".manifests/sources_Pennsylvania_Healthcare_September_2026_Pennsylvania Health Insurance Market Volatility.pdf.part-02",
+      "sha256": "e11b7ef087814431526a2ef76168e80408291271cb24f8a156f84c387e2f6a2b",
+      "size": 3107693
+    },
+    {
+      "path": ".manifests/sources_keystone_health_Pennsylvania Health Market Forensic Audit.pptx.part-00",
+      "sha256": "c8140a1c73afc7f397f182bd6def2b1f011ffd9ee7dc6076436b6a4c9d261ae5",
+      "size": 4194304
+    },
+    {
+      "path": ".manifests/sources_keystone_health_Pennsylvania Health Market Forensic Audit.pptx.part-01",
+      "sha256": "477a4982cb61e3635b70472000ebdb854c80c5052fd7086c06125e87ac8b7418",
+      "size": 4194304
+    },
+    {
+      "path": ".manifests/sources_keystone_health_Pennsylvania Health Market Forensic Audit.pptx.part-02",
+      "sha256": "e7dc7e9d7a84d2acb0a7ff97b4ab907b6824eb0d7c1d9cbd6b7579c41a51c19b",
+      "size": 4194304
+    },
+    {
+      "path": ".manifests/sources_keystone_health_Pennsylvania Health Market Forensic Audit.pptx.part-03",
+      "sha256": "1c96e8dd48dcdc06d84f9d086b93d6afe85905bf3345eac751a4b634d7d07c4f",
+      "size": 1324074
+>>>>>>> 06ccc49 (chore: refresh manifests after CSV normalization)
     },
     {
       "path": "CONTRIBUTING.md",
@@ -89,6 +143,19 @@
       "size": 1067
     },
     {
+<<<<<<< HEAD
+=======
+      "path": "MANIFEST.sha256",
+      "sha256": "168732199b701e858556dcd5384bbc616770920ef6dfbc1e1c9e7b93d08b23d7",
+      "size": 276088
+    },
+    {
+      "path": "Makefile",
+      "sha256": "cd1c31501cc310a2378eb59b075ce74cad40958eeb2322a38e7d3116f38c0d2e",
+      "size": 297
+    },
+    {
+>>>>>>> 06ccc49 (chore: refresh manifests after CSV normalization)
       "path": "Pre-Launch Readiness Checklist for Legal & Ethical Compliance",
       "sha256": "97ac6744289a973ee4cc395df8d572a2e8a2b2fdf9162ce50b990c15bed58a96",
       "size": 1464
@@ -525,8 +592,8 @@
     },
     {
       "path": "no_surprises_dispute_tracker.csv",
-      "sha256": "6d46f0f63f0d4e58669830b4b88a07e99a60a5ed926a0d16ed6efcf4e81268b7",
-      "size": 2903
+      "sha256": "bdd135a5ac5d88551d52fe8f84e8ce1b4701a29813fd00db972f2299636016b7",
+      "size": 2761
     },
     {
       "path": "pytest.ini",
@@ -7024,5 +7091,21 @@
       "size": 7871
     }
   ],
+<<<<<<< HEAD
   "reconciled_at": "2026-11-30T11:18:46Z"
+=======
+  "folded_targets": [
+    "sources/Pennsylvania_Health_Insurance_November_2026",
+    "sources/Pennsylvania_Health_Insurance_October_2026",
+    "sources/Pennsylvania_Healthcare_September_2026",
+    "sources/_extracted_sept2026",
+    "sources/pa_audit",
+    "sources/pa_audit_bundle",
+    "sources/Keystone_Health",
+    "sources/keystone-health-advocate-pa-medical-rights-wiki-forensic-tool",
+    "sources/pa_ra_onepagers",
+    "sources/keystone_health"
+  ],
+  "reconciled_at": "2026-12-04T12:20:55Z"
+>>>>>>> 06ccc49 (chore: refresh manifests after CSV normalization)
 }

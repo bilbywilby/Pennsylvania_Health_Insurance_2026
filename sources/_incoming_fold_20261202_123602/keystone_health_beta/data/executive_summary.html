@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keystone Health Executive Audit Summary</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem; color: #111827; background: #f9fafb; }
+  h1 { margin-bottom: 0.25rem; }
+  .subtitle { color: #4b5563; margin-bottom: 1.5rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; }
+  .card-label { font-size: 0.8rem; color: #6b7280; text-transform: uppercase; }
+  .card-value { font-size: 1.4rem; font-weight: 700; margin-top: 0.25rem; }
+  table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #e5e7eb; }
+  th, td { border: 1px solid #e5e7eb; padding: 0.6rem 0.75rem; text-align: left; font-size: 0.9rem; }
+  th { background: #f3f4f6; font-weight: 600; }
+  .risk-red { color: #991b1b; background: #fee2e2; font-weight: 700; }
+  .risk-yellow { color: #92400e; background: #fef3c7; font-weight: 700; }
+  .risk-green { color: #065f46; background: #d1fae5; font-weight: 700; }
+</style>
+</head>
+<body>
+  <h1>Keystone Health Executive Audit Summary</h1>
+  <div class="subtitle">Keystone Health Forensic Navigator Beta — Offline Audit Summary</div>
+  <div class="cards">
+    <div class="card"><div class="card-label">Total Claims</div><div class="card-value">2</div></div>
+    <div class="card"><div class="card-label">RED Risk</div><div class="card-value">1</div></div>
+    <div class="card"><div class="card-label">YELLOW Risk</div><div class="card-value">0</div></div>
+    <div class="card"><div class="card-label">GREEN Risk</div><div class="card-value">1</div></div>
+    <div class="card"><div class="card-label">Total Billed</div><div class="card-value">$1,292.00</div></div>
+    <div class="card"><div class="card-label">Total FMV</div><div class="card-value">$482.30</div></div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Claim ID</th>
+        <th>Rating Area</th>
+        <th>CPT</th>
+        <th>Billed</th>
+        <th>FMV</th>
+        <th>Variance</th>
+        <th>Pricing Tier</th>
+        <th>Risk Level</th>
+        <th>Findings</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>CLM-1001</td><td>RA3</td><td>99214</td><td>$142.00</td><td>$128.70</td><td>+10.33%</td><td>PASS</td><td class="risk-green">GREEN</td><td>None</td></tr>
+<tr><td>CLM-1002</td><td>RA7</td><td>70553</td><td>$1,150.00</td><td>$353.60</td><td>+225.23%</td><td>CRITICAL_OVERCHARGE</td><td class="risk-red">RED</td><td>Variance 225.23% exceeds 40% FMV threshold; NCCI PTP pair (70553, 99214) requires an allowed modifier (59, XE, XP, XS, XU); Potential No Surprises Act (45 CFR Part 149) balance billing violation; Past 4-year PA SOL (42 Pa.C.S. § 5525(a)) cutoff 2025-01-15</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

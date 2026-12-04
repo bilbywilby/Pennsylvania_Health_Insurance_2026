@@ -1,0 +1,38 @@
+{
+  "as_of": "2026-12-01",
+  "statute_sol": "42 Pa.C.S. \u00a7 5525(a) (4 years)",
+  "charity_care_rule": "IRS Section 501(r) (240-day FAP window)",
+  "count": 2,
+  "records": [
+    {
+      "claim_id": "CLM-1001",
+      "rating_area": "RA3",
+      "cpt_code": "99214",
+      "due_date": "2026-06-01",
+      "sol_cutoff_date": "2030-06-01",
+      "sol_status": "ACTIVE",
+      "days_to_sol_cutoff": 1278,
+      "nonprofit_hospital": true,
+      "first_statement_date": "2026-08-01",
+      "fap_deadline_date": "2027-03-29",
+      "fap_window_status": "OPEN_240D",
+      "days_remaining_fap": 118,
+      "overall_deadline_urgency": "MEDIUM"
+    },
+    {
+      "claim_id": "CLM-1002",
+      "rating_area": "RA7",
+      "cpt_code": "70553",
+      "due_date": "2021-01-15",
+      "sol_cutoff_date": "2025-01-15",
+      "sol_status": "TIME_BARRED",
+      "days_to_sol_cutoff": -685,
+      "nonprofit_hospital": false,
+      "first_statement_date": null,
+      "fap_deadline_date": null,
+      "fap_window_status": "NOT_APPLICABLE",
+      "days_remaining_fap": null,
+      "overall_deadline_urgency": "HIGH"
+    }
+  ]
+}
