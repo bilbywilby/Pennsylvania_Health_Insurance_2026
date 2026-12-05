@@ -1,0 +1,22 @@
+{
+    "claim_id": "FCEUA-TB-004",
+    "pii": {
+        "name": "Alice Vance",
+        "ssn": "000-00-0004",
+        "dob": "1988-09-12"
+    },
+    "provider_id": "PROV-PA-CLINIC",
+    "provider_type": "FORPROFIT",
+    "collector_role": "ORIGINAL_CREDITOR",
+    "date_of_service": "2024-04-10",
+    "billed_amount": 2400.00,
+    "paid_amount": 1200.00,
+    "is_emergency": false,
+    "is_out_of_network": false,
+    "has_financial_assistance_applied": false,
+    "collection_fee_added": 450.00,
+    "contract_authorizes_fee": false,
+    "threatened_unlawful_action": true,
+    "disputed_in_writing": true,
+    "verification_provided": false
+}

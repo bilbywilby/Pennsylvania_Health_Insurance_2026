@@ -1,0 +1,17 @@
+{
+    "claim_id": "NSA-TRAP-002",
+    "pii": {
+        "name": "Jane Smith",
+        "ssn": "000-00-0002",
+        "dob": "1992-06-15"
+    },
+    "provider_id": "PROV-OON-ER",
+    "provider_type": "FORPROFIT",
+    "date_of_service": "2025-11-10",
+    "last_payment_date": null,
+    "billed_amount": 15000.00,
+    "paid_amount": 3000.00,
+    "is_emergency": true,
+    "is_out_of_network": true,
+    "has_financial_assistance_applied": false
+}

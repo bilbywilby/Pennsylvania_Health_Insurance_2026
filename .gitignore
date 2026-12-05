@@ -20,3 +20,4 @@ htmlcov/
 t.py
 *.pyc
 addons/keystone_forms_kit/
+*.egg-info/

@@ -1,0 +1,17 @@
+{
+    "claim_id": "NP-GAP-003",
+    "pii": {
+        "name": "Bob Brown",
+        "ssn": "000-00-0003",
+        "dob": "1975-12-25"
+    },
+    "provider_id": "PROV-NONPROFIT-HOSP",
+    "provider_type": "NONPROFIT",
+    "date_of_service": "2026-01-05",
+    "last_payment_date": null,
+    "billed_amount": 8000.00,
+    "paid_amount": 2000.00,
+    "is_emergency": false,
+    "is_out_of_network": false,
+    "has_financial_assistance_applied": false
+}

@@ -1,0 +1,17 @@
+{
+    "claim_id": "ZOMBIE-001",
+    "pii": {
+        "name": "John Doe",
+        "ssn": "000-00-0001",
+        "dob": "1980-01-01"
+    },
+    "provider_id": "PROV-LEGACY",
+    "provider_type": "FORPROFIT",
+    "date_of_service": "2017-05-20",
+    "last_payment_date": null,
+    "billed_amount": 1200.00,
+    "paid_amount": 0.00,
+    "is_emergency": false,
+    "is_out_of_network": false,
+    "has_financial_assistance_applied": false
+}
