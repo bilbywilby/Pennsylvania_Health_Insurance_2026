@@ -61,15 +61,19 @@ def _fallback_evaluate_sol(
     }
 
 
+_IMPLS = {"reference": _fallback_evaluate_sol}
 try:
-    from src.sol_engine import evaluate_sol as _impl
-except ImportError:
-    _impl = _fallback_evaluate_sol
+    from src.sol_engine import evaluate_sol as _engine
+except ModuleNotFoundError as exc:
+    if exc.name not in ("src", "src.sol_engine"):
+        raise
+else:
+    _IMPLS["engine"] = _engine
 
 
-@pytest.fixture
-def sol_evaluator() -> Callable[[DisputeCase, date], dict[str, object]]:
-    return _impl
+@pytest.fixture(params=list(_IMPLS))
+def sol_evaluator(request):
+    return _IMPLS[request.param]
 
 
 @pytest.mark.parametrize(
