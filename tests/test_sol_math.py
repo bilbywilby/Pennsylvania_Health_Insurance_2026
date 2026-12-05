@@ -1,158 +1,154 @@
-"""Pytest template for multi-jurisdictional medical debt SOL math."""
 from __future__ import annotations
 
 import calendar
 from dataclasses import dataclass
 from datetime import date, timedelta
-from typing import Callable, Optional
+from typing import Optional
 
 import pytest
 
+from src.sol_rule import (
+    FindingSeverity,
+    StatuteOfLimitationsRule,
+    add_months_clamped,
+    add_years_clamped,
+    clamp_month_end,
+)
+
 
 @dataclass(frozen=True)
-class DisputeCase:
-    case_id: str
-    jurisdiction: str
-    claim_type: str
-    service_date: date
-    first_bill_date: Optional[date] = None
-    final_statement_date: Optional[date] = None
-    discovery_date: Optional[date] = None
+class AuditRecord:
+    breach_date: date
+    audit_as_of_date: date
     last_payment_date: Optional[date] = None
     written_ack_date: Optional[date] = None
     tolling_pause_days: int = 0
-    sol_months_or_days: tuple = ("years", 4)
 
 
-def _clamp_month_end(year: int, month: int, day: int) -> int:
-    return min(day, calendar.monthrange(year, month)[1])
+def _expected_expiration(rec: AuditRecord, sol_years: int) -> tuple[date, date]:
+    activity_dates = [d for d in (rec.last_payment_date, rec.written_ack_date) if d is not None]
+    accrual_date = max([rec.breach_date, *activity_dates])
+    exp_date = add_years_clamped(accrual_date, sol_years) + timedelta(days=rec.tolling_pause_days)
+    return accrual_date, exp_date
 
 
-def _add_months(d: date, months: int) -> date:
-    total = d.month - 1 + months
-    y, m = d.year + total // 12, total % 12 + 1
-    return date(y, m, _clamp_month_end(y, m, d.day))
-
-
-def _add_years(d: date, years: int) -> date:
-    return _add_months(d, years * 12)
-
-
-def _fallback_evaluate_sol(
-    case: DisputeCase, as_of: date
-) -> dict[str, object]:
-    candidates = [case.service_date]
-    for d in (case.first_bill_date, case.final_statement_date,
-              case.last_payment_date, case.written_ack_date):
-        if d:
-            candidates.append(d)
-    accrual = max(candidates)
-    unit, val = case.sol_months_or_days
-    if unit == "years":
-        deadline = _add_years(accrual, val)
-    else:
-        deadline = _add_months(accrual, val)
-    if case.tolling_pause_days:
-        deadline = deadline + timedelta(days=case.tolling_pause_days)
-    return {
-        "accrual_start": accrual,
-        "deadline": deadline,
-        "expired_on_as_of": as_of > deadline,
-    }
-
-
-_IMPLS = {"reference": _fallback_evaluate_sol}
-try:
-    from src.sol_engine import evaluate_sol as _engine
-except ModuleNotFoundError as exc:
-    if exc.name not in ("src", "src.sol_engine"):
-        raise
-else:
-    _IMPLS["engine"] = _engine
-
-
-@pytest.fixture(params=list(_IMPLS))
-def sol_evaluator(request):
-    return _IMPLS[request.param]
-
-
-@pytest.mark.parametrize(
-    ("jurisdiction", "claim_type", "service_dt", "bill_dt",
-     "stmt_dt", "disc_dt", "expected_accrual"),
-    [
-        ("PA", "contract_debt", date(2022, 1, 10), date(2022, 2, 1),
-         date(2022, 3, 15), None, date(2022, 3, 15)),
-        ("PA", "medical_debt", date(2023, 6, 1), date(2023, 7, 1),
-         date(2023, 8, 15), None, date(2023, 8, 15)),
-        ("TX", "contract_debt", date(2021, 5, 1), date(2021, 6, 1),
-         None, None, date(2021, 6, 1)),
-    ],
-)
-def test_accrual_start_selection(
-    sol_evaluator, jurisdiction, claim_type, service_dt,
-    bill_dt, stmt_dt, disc_dt, expected_accrual,
-):
-    case = DisputeCase(
-        case_id="accrual-check",
-        jurisdiction=jurisdiction,
-        claim_type=claim_type,
-        service_date=service_dt,
-        first_bill_date=bill_dt,
-        final_statement_date=stmt_dt,
-        discovery_date=disc_dt,
+def test_accrual_start_selection() -> None:
+    rule = StatuteOfLimitationsRule(sol_years=4)
+    # Earlier breach (2020-01-10) and payment (2021-07-20) superseded by written ack (2022-01-05).
+    # Expiration: 2022-01-05 + 4y = 2026-01-05; as of 2026-01-05 -> not expired; as of 2026-01-06 -> expired.
+    rec_not_expired = AuditRecord(
+        breach_date=date(2020, 1, 10),
+        audit_as_of_date=date(2026, 1, 5),
+        last_payment_date=date(2021, 7, 20),
+        written_ack_date=date(2022, 1, 5),
+        tolling_pause_days=0,
     )
-    res = sol_evaluator(case, date(2026, 12, 4))
-    assert res["accrual_start"] == expected_accrual
+    accrual, exp = _expected_expiration(rec_not_expired, rule.sol_years)
+    assert accrual == date(2022, 1, 5)
+    assert exp == date(2026, 1, 5)
+    assert rule.evaluate(rec_not_expired) is None
 
-
-@pytest.mark.parametrize(
-    ("payment_dt", "ack_dt", "pause_days", "expected_deadline"),
-    [
-        (None, None, 0, date(2026, 3, 15)),
-        (date(2024, 6, 1), None, 0, date(2028, 6, 1)),
-        (None, date(2025, 1, 15), 0, date(2029, 1, 15)),
-        (None, None, 180, date(2026, 9, 11)),
-    ],
-)
-def test_tolling_and_restart_rules(
-    sol_evaluator, payment_dt, ack_dt, pause_days, expected_deadline,
-):
-    case = DisputeCase(
-        case_id="tolling-check",
-        jurisdiction="PA",
-        claim_type="contract_debt",
-        service_date=date(2022, 1, 10),
-        first_bill_date=date(2022, 2, 1),
-        final_statement_date=date(2022, 3, 15),
-        last_payment_date=payment_dt,
-        written_ack_date=ack_dt,
-        tolling_pause_days=pause_days,
-        sol_months_or_days=("years", 4),
+    rec_expired = AuditRecord(
+        breach_date=date(2020, 1, 10),
+        audit_as_of_date=date(2026, 1, 6),
+        last_payment_date=date(2021, 7, 20),
+        written_ack_date=date(2022, 1, 5),
+        tolling_pause_days=0,
     )
-    res = sol_evaluator(case, date(2026, 12, 4))
-    assert res["deadline"] == expected_deadline
+    finding = rule.evaluate(rec_expired)
+    assert finding is not None
+    assert finding.severity == FindingSeverity.WARNING
+    assert finding.metadata["accrual_date"] == "2022-01-05"
+    assert finding.metadata["expiration_date"] == "2026-01-05"
 
 
-@pytest.mark.parametrize(
-    ("accrual_dt", "as_of_dt", "expected_expired"),
-    [
-        (date(2024, 2, 29), date(2025, 2, 28), False),
-        (date(2024, 2, 29), date(2025, 3, 1), True),
-        (date(2025, 1, 31), date(2026, 1, 31), False),
-        (date(2025, 1, 31), date(2026, 2, 1), True),
-    ],
-)
-def test_boundary_dates_and_leap_year_clamping(
-    sol_evaluator, accrual_dt, as_of_dt, expected_expired,
-):
-    case = DisputeCase(
-        case_id="boundary-check",
-        jurisdiction="PA",
-        claim_type="contract_debt",
-        service_date=accrual_dt,
-        first_bill_date=accrual_dt,
-        final_statement_date=accrual_dt,
-        sol_months_or_days=("years", 1),
+def test_tolling_and_restart_rules() -> None:
+    rule = StatuteOfLimitationsRule(sol_years=4)
+    # Last payment 2022-03-15 -> +4y = 2026-03-15; +180 days = 2026-09-11.
+    on_deadline = AuditRecord(
+        breach_date=date(2021, 11, 1),
+        audit_as_of_date=date(2026, 9, 11),
+        last_payment_date=date(2022, 3, 15),
+        written_ack_date=None,
+        tolling_pause_days=180,
     )
-    res = sol_evaluator(case, as_of_dt)
-    assert res["expired_on_as_of"] is expected_expired
+    accrual, exp = _expected_expiration(on_deadline, rule.sol_years)
+    assert accrual == date(2022, 3, 15)
+    assert exp == date(2026, 9, 11)
+    assert rule.evaluate(on_deadline) is None
+
+    after_deadline = AuditRecord(
+        breach_date=date(2021, 11, 1),
+        audit_as_of_date=date(2026, 9, 12),
+        last_payment_date=date(2022, 3, 15),
+        written_ack_date=None,
+        tolling_pause_days=180,
+    )
+    finding = rule.evaluate(after_deadline)
+    assert finding is not None
+    assert finding.severity == FindingSeverity.WARNING
+    assert finding.metadata["expiration_date"] == "2026-09-11"
+
+
+def test_boundary_dates_and_leap_year_clamping() -> None:
+    assert not calendar.isleap(2025)
+    rule_1y = StatuteOfLimitationsRule(sol_years=1)
+
+    # Leap-day breach 2024-02-29 + 1y clamps to 2025-02-28.
+    leap_on_boundary = AuditRecord(
+        breach_date=date(2024, 2, 29),
+        audit_as_of_date=date(2025, 2, 28),
+        tolling_pause_days=0,
+    )
+    _, leap_exp = _expected_expiration(leap_on_boundary, rule_1y.sol_years)
+    assert leap_exp == date(2025, 2, 28)
+    assert rule_1y.evaluate(leap_on_boundary) is None
+
+    leap_after_boundary = AuditRecord(
+        breach_date=date(2024, 2, 29),
+        audit_as_of_date=date(2025, 3, 1),
+        tolling_pause_days=0,
+    )
+    finding = rule_1y.evaluate(leap_after_boundary)
+    assert finding is not None
+    assert finding.severity == FindingSeverity.VIOLATION
+    assert finding.metadata["expiration_date"] == "2025-02-28"
+
+    # Helper check for month-end clamping Jan 31 -> Feb 28 in non-leap 2025.
+    assert clamp_month_end(2025, 2, 31) == date(2025, 2, 28)
+    assert add_months_clamped(date(2025, 1, 31), 1) == date(2025, 2, 28)
+
+
+def test_rule_avoids_false_positive_on_recent_payment() -> None:
+    rule = StatuteOfLimitationsRule()
+    rule.configure({"sol_years": 4})
+    rec = AuditRecord(
+        breach_date=date(2019, 6, 1),
+        audit_as_of_date=date(2026, 12, 5),
+        last_payment_date=date(2024, 5, 1),
+    )
+    assert rule.evaluate(rec) is None
+
+    with pytest.raises(ValueError, match="unknown config keys"):
+        rule.configure({"sol_yeras": 4})
+
+
+def test_rule_emits_violation_and_manual_review_when_expired() -> None:
+    rule = StatuteOfLimitationsRule()
+    violation = rule.evaluate(
+        AuditRecord(breach_date=date(2020, 1, 1), audit_as_of_date=date(2026, 12, 5))
+    )
+    assert violation is not None
+    assert violation.severity == FindingSeverity.VIOLATION
+    assert violation.recommended_template_id == "TEMPLATE_B"
+
+    review = rule.evaluate(
+        AuditRecord(
+            breach_date=date(2018, 1, 1),
+            audit_as_of_date=date(2026, 12, 5),
+            written_ack_date=date(2019, 6, 1),
+        )
+    )
+    assert review is not None
+    assert review.severity == FindingSeverity.WARNING
+    assert review.metadata["manual_review_code"] == "SOL_MANUAL_REVIEW_PAYMENT_ACK"
