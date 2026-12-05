@@ -123,3 +123,51 @@ class StatuteOfLimitationsRule(BaseAuditRule):
                 "is_expired": True,
             },
         )
+
+
+class ConfigValidationError(ValueError):
+    """Raised when rule configuration violates schema or range invariants."""
+
+
+@dataclass
+class ExtendedSolRule(StatuteOfLimitationsRule):
+    """SOL rule extended with optional moratorium and variance-band parameters."""
+
+    moratorium_days: int = 120
+    pass_band_max: float = 15.0
+    audit_band_max: float = 40.0
+
+    def validate_invariants(self, config_key: str, source_label: str) -> None:
+        if isinstance(self.sol_years, bool) or not isinstance(self.sol_years, int):
+            raise ConfigValidationError(
+                f"[{source_label}] rule '{config_key}' ({self.rule_id}): sol_years must be an int, got {type(self.sol_years).__name__}"
+            )
+        if isinstance(self.moratorium_days, bool) or not isinstance(self.moratorium_days, int):
+            raise ConfigValidationError(
+                f"[{source_label}] rule '{config_key}' ({self.rule_id}): moratorium_days must be an int, got {type(self.moratorium_days).__name__}"
+            )
+        if isinstance(self.pass_band_max, bool) or not isinstance(self.pass_band_max, (int, float)):
+            raise ConfigValidationError(
+                f"[{source_label}] rule '{config_key}' ({self.rule_id}): pass_band_max must be a number, got {type(self.pass_band_max).__name__}"
+            )
+        if isinstance(self.audit_band_max, bool) or not isinstance(self.audit_band_max, (int, float)):
+            raise ConfigValidationError(
+                f"[{source_label}] rule '{config_key}' ({self.rule_id}): audit_band_max must be a number, got {type(self.audit_band_max).__name__}"
+            )
+        if self.sol_years < 1:
+            raise ConfigValidationError(
+                f"[{source_label}] rule '{config_key}' ({self.rule_id}): sol_years must be >= 1, got {self.sol_years}"
+            )
+        if self.moratorium_days < 0:
+            raise ConfigValidationError(
+                f"[{source_label}] rule '{config_key}' ({self.rule_id}): moratorium_days must be >= 0, got {self.moratorium_days}"
+            )
+        if self.pass_band_max < 0.0:
+            raise ConfigValidationError(
+                f"[{source_label}] rule '{config_key}' ({self.rule_id}): pass_band_max must be >= 0.0, got {self.pass_band_max}"
+            )
+        if self.audit_band_max < self.pass_band_max:
+            raise ConfigValidationError(
+                f"[{source_label}] rule '{config_key}' ({self.rule_id}): audit_band_max ({self.audit_band_max}) "
+                f"must be >= pass_band_max ({self.pass_band_max})"
+            )

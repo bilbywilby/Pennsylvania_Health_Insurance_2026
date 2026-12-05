@@ -1,4 +1,277 @@
 {
+  "handover_version": "2.1",
+  "generated_at": "2026-12-05",
+  "generated_by": "Session input normalization — grounded strictly in user-provided text; live git/test/transcript verification unavailable in this environment",
+  "unverified": true,
+  "project": {
+    "name": "keystone_health",
+    "purpose": "Pennsylvania medical debt & health insurance forensic audit platform: statutory rule evaluation, standardized dispute/notice generation, consumer wiki, manifest-verified deployment",
+    "disclaimer": "Forensic auditing and workflow automation aid. Does not constitute legal advice.",
+    "primary_path": "~/projects/keystone_health",
+    "related_repos": [
+      "~/tech-ref-portal",
+      "~/termux-automation",
+      "~/projects/handover-engine",
+      "~/projects/omega"
+    ],
+    "unverified": true
+  },
+  "environment": {
+    "platform": "Termux on Android (aarch64)",
+    "python": "3.14.10",
+    "virtualenv": ".venv-ci",
+    "pytest": "9.2.0 + pytest-asyncio 1.5.0 (STRICT mode)",
+    "pyyaml": "optional — loader falls back to JSON parsing when absent",
+    "test_command": "cd ~/projects/keystone_health && PYTHONPATH=. .venv-ci/bin/python -m pytest tests/ -v --tb=short",
+    "test_command_note": "PYTHONPATH=. is required; tests import via src.* package paths",
+    "unverified": true
+  },
+  "last_verified_state": {
+    "last_full_pass": "53 passed in 7.28s — stated as confirmed in-session BEFORE later file writes",
+    "verified_after_that": false,
+    "unverified": true,
+    "unverified_since": [
+      {
+        "target": "src/engine.py (ForensicAuditEngine, audit trail, V2_SEVERITY_MAP, resolve_hmac_secret, reject_yaml_secret_key)",
+        "unverified": true
+      },
+      {
+        "target": "src/rules_ns501r.py (NoSurprisesActRule, CharityCare501rRule)",
+        "unverified": true
+      },
+      {
+        "target": "src/plugin_loader.py REWRITE (now returns list[BaseAuditRule]; Registry import surface changed)",
+        "unverified": true
+      },
+      {
+        "target": "tests/test_parity_inv_pa_884920.py",
+        "unverified": true
+      },
+      {
+        "target": "tests/test_plugin_loader_invariants.py",
+        "unverified": true
+      },
+      {
+        "target": "tests/test_plugin_loader.py appended type-rejection params",
+        "unverified": true
+      },
+      {
+        "target": "template registry + TEMPLATE_C renderer tests",
+        "unverified": true
+      },
+      {
+        "target": "post-53-pass edits to src/sol_rule.py and tests/test_sol_math.py",
+        "unverified": true
+      }
+    ],
+    "git_state_at_last_observation": {
+      "branch": "main",
+      "position": "ahead 1 of origin/main (HEAD 8e3088f 'Remove stray dispatch_work_orders copy artifacts')",
+      "uncommitted_paths_then": [
+        "tests/test_sol_math.py (modified)",
+        "pytest.ini (modified — asyncio_default_fixture_loop_scope=function added)",
+        "src/sol_rule.py (untracked)",
+        "src/plugin_loader.py (untracked)",
+        "tests/test_plugin_loader.py (untracked)"
+      ],
+      "note": "Additional files (engine.py, rules_ns501r.py, parity/invariant tests) were reported written after this snapshot; run git status to confirm the full uncommitted set before committing.",
+      "unverified": true
+    }
+  },
+  "architecture": {
+    "components": [
+      {
+        "path": "src/sol_rule.py",
+        "role": "Canonical rule base: FindingSeverity (INFO/WARNING/VIOLATION), AuditFinding dataclass, BaseAuditRule with strict configure() (rejects unknown keys via dataclass fields), StatuteOfLimitationsRule (PA_SOL_CHECK), date helpers add_years_clamped/add_months_clamped/clamp_month_end",
+        "status": "reported green in 53-pass run; post-53-pass edits unverified",
+        "unverified": true
+      },
+      {
+        "path": "src/plugin_loader.py",
+        "role": "YAMLPluginLoader: parses YAML (PyYAML) or JSON, validates unknown top-level keys/rule keys/parameter types (incl. bool-vs-int), rejects duplicate rule_id with config-key context, rejects inline audit_engine.secret_key, polymorphic validate_invariants invocation",
+        "status": "rewritten late in session, UNVERIFIED",
+        "unverified": true,
+        "known_risk": "No longer defines/re-exports Registry; tests/test_plugin_loader.py imports Registry and ExtendedSolRule from it — likely collection ImportError until reconciled"
+      },
+      {
+        "path": "src/engine.py",
+        "role": "ForensicAuditEngine.audit_claim: rule dispatch with three-state trail (EVALUATED / SKIPPED_CONFIGURED_OFF / ERROR with error_type+error), raise_on_rule_error toggle, V2_SEVERITY_MAP (VIOLATION→CRITICAL etc.), resolve_hmac_secret (env-only PA_AUDIT_HMAC_SECRET, fail-closed)",
+        "status": "UNVERIFIED",
+        "unverified": true
+      },
+      {
+        "path": "src/rules_ns501r.py",
+        "role": "NoSurprisesActRule (NSA_BALANCE_BILL_CHECK: protected = emergency OR OON-ancillary; demanded > min_demand_amount, default 0.0 for v2 parity) and CharityCare501rRule (501R_CHARITY_CHECK: nonprofit AND eca_initiated AND not fap_screened)",
+        "status": "UNVERIFIED; min_demand_amount MUST stay 0.0 by default for parity — $1.00 floor is a documented YAML override only",
+        "unverified": true
+      },
+      {
+        "path": "src/audit_engine.py",
+        "role": "OLDER parallel hierarchy (AuditEngine, AuditRule protocol, PASOLRule, NSACostSharingRule, NonProfit501rRule, FCEUA rules, MPFSHeuristicRule) — overlaps the newer engine with different class names and severity vocabulary",
+        "status": "legacy — consolidation decision pending (see open_decisions)",
+        "unverified": true
+      },
+      {
+        "path": "templates/",
+        "role": "12 dispute/financial-assistance letters: IRS 501(r) FAP Demand, Act 146 External Review, CMS NSA complaint, Act 252/NSA rescission, FDCPA validation, SOL cease-desist, FMV variance",
+        "unverified": true
+      },
+      {
+        "path": "wiki/",
+        "role": "~80 bilingual EN/ES consumer guides (billing, appeals, FDCPA, NSA, PA 5525a, Act 146/252, FCEUA/UTPCPL, SB 1071)",
+        "unverified": true
+      },
+      {
+        "path": "scripts/ + folded/ + MANIFEST.sha256 + FOLD_MANIFEST.json",
+        "role": "Manifest/reconciliation tooling: reconcile_fold_manifest.py, rtk_verify.py, verify_manifest_parity.sh, hash_manifest.py, sidecar-tamper gate",
+        "unverified": true
+      }
+    ],
+    "severity_mapping": "New rules emit VIOLATION/WARNING/INFO; v2 procedural emitted CRITICAL/HIGH/MEDIUM/INFO. Translation centralized in V2_SEVERITY_MAP — never invent new enum members inside rule classes."
+  },
+  "security": {
+    "hmac_pii_pseudonymization": {
+      "policy": "PA_AUDIT_HMAC_SECRET from environment ONLY; fail-closed at boot if unset; inline secret_key in rules_config.yaml is rejected with ConfigValidationError pointing at the env var",
+      "legacy_gap": "original standalone 'PA Medical Debt Forensic Audit Engine.py' still contains hardcoded default b'pa-forensic-audit-default-key' — do not use for real data until migrated",
+      "unverified": true
+    },
+    "secret_scanning": {
+      "policy": "push gates use: ghp_* tokens, github_pat_*, AKIA[0-9A-Z]{16}, PEM private keys, basic-auth URLs. KNOWN GAP: pattern set does NOT catch scraped pk.* Mapbox public tokens (see animated-umbrella history lesson)",
+      "unverified": true
+    },
+    "file_permissions": {
+      "policy": "umask 077 convention; tests chmod 0600; node_modules must stay gitignored",
+      "unverified": true
+    }
+  },
+  "blockers": [
+    {
+      "id": "BLK-1",
+      "item": "No test run executed since the engine/loader/parity/invariant files were written; last verified result (53 passed) predates all of them",
+      "owner": "next_session",
+      "unverified": true
+    },
+    {
+      "id": "BLK-2",
+      "item": "Likely collection failure: tests/test_plugin_loader.py imports Registry + ExtendedSolRule from rewritten plugin_loader.py; Registry has no confirmed home after rewrite",
+      "owner": "next_session",
+      "unverified": true
+    },
+    {
+      "id": "BLK-3",
+      "item": "Three parallel engine hierarchies in src/ (standalone v2 script, src/audit_engine.py, src/engine.py) with inconsistent severity vocabularies — canonical engine undecided; further rule-porting is blocked on this decision",
+      "owner": "next_session",
+      "unverified": true
+    },
+    {
+      "id": "BLK-4",
+      "item": "Uncommitted work spanning two batches on top of 8e3088f — do not run sync tooling before committing",
+      "owner": "next_session",
+      "unverified": true
+    }
+  ],
+  "unresolved_items": [
+    {
+      "item": "Parity test uses hand-restated v2 reference + stub SOL rule — upgrade to real run_forensic_audit() + real StatuteOfLimitationsRule before trusting 'parity'",
+      "unverified": true
+    },
+    {
+      "item": "FMV-variance and FDCPA/FCEUA legs not yet ported into plugin architecture",
+      "unverified": true
+    },
+    {
+      "item": "load_from_file / from_yaml entry points unconfirmed in rewritten loader (truncated in transcript)",
+      "unverified": true
+    },
+    {
+      "item": "Dashboard JS fixture defaults (pass 12.0 / audit 35.0) diverge from engine defaults (15.0/40.0); single-source-of-truth export still unbuilt",
+      "unverified": true
+    },
+    {
+      "item": "Original standalone engine's evaluate_pa_statute_of_limitations uses mechanical ack-reset — known-different semantics vs canonical rule; parity across generations impossible until retired",
+      "unverified": true
+    },
+    {
+      "item": "Walrus-as-condition 'if claim.sol_check_applies := True:' in parity test — cosmetic but misleading",
+      "unverified": true
+    },
+    {
+      "item": "crontab still contains '* * * * * date >> .local/state/cron/test.log' — remove",
+      "unverified": true
+    },
+    {
+      "item": "env_audit_*.txt generators (finish.sh, run_env_audit.sh) still write into repo roots — redirect to ~/.local/state/env-audits/",
+      "unverified": true
+    },
+    {
+      "item": "master_engine.py (Termux automation, separate repo) has known issues: validator re-raises on parse errors contradicting graceful-degradation spec, redundant stop(), silent mount skips, hardcoded thresholds",
+      "unverified": true
+    }
+  ],
+  "next_session_runbook": [
+    "STEP 0: cd ~/projects/keystone_health && git status --short --branch — establish true uncommitted set before touching anything",
+    "STEP 1: PYTHONPATH=. .venv-ci/bin/python -m pytest tests/ -v --tb=short — expect test_plugin_loader.py collection ImportError (Registry); triage against BLK-2",
+    "STEP 2: Resolve Registry: relocate to src/registry.py (or src/sol_rule.py) and fix imports, OR consciously delete orphaned registry tests",
+    "STEP 3: Restore source-labelled ConfigValidationError wrapping around loader configure() call; fix walrus condition in parity test",
+    "STEP 4: Commit everything green as ONE feat commit (engine + rules + loader v2 + tests + pytest.ini); rerun full suite pre-commit",
+    "STEP 5: ~/bin/gh_sync.sh sync (exists outside repo; retries, locks, secret-gates, backs up before rebase) — paste output if blocked",
+    "STEP 6: Make canonical-engine decision (BLK-3) BEFORE porting FMV/FDCPA legs — otherwise work duplicates across architectures",
+    "STEP 7: Upgrade parity: real StatuteOfLimitationsRule + import real run_forensic_audit; add FMV/FDCPA legs to both sides",
+    "STEP 8: Confirm/implement load_from_file + from_yaml; populate template_registry from render_notice branches",
+    "STEP 9: Housekeeping: remove test.log crontab entry; redirect env_audit output out of repo trees",
+    "STEP 10: Update HANDOVER.md to match this JSON (HANDOVER.md is stale at 23KB, last touched Dec 4)"
+  ],
+  "open_decisions": [
+    {
+      "decision": "Canonical engine",
+      "options": "A) consolidate on src/audit_engine.py (has FCEUA+MPFS legs) with plugin adapters; B) consolidate on src/engine.py + plugin_loader and port missing legs as dataclass rules",
+      "recommendation": "B — loader/validation/trail infrastructure lives there and is test-covered",
+      "status": "OPEN",
+      "unverified": true
+    },
+    {
+      "decision": "501(r) trigger modernization",
+      "options": "keep v2-parity boolean vs date-aware moratorium_days/fap_application_window_days computation",
+      "constraint": "do NOT change trigger during parity phase; needs own tests",
+      "status": "DEFERRED",
+      "unverified": true
+    },
+    {
+      "decision": "min_demand_amount default",
+      "resolution": "0.0 (v2 parity) with $1.00 as documented YAML override",
+      "status": "RESOLVED in principle — verify code matches",
+      "unverified": true
+    }
+  ],
+  "environment_tooling_outside_repo": [
+    {
+      "item": "~/bin/gh_sync.sh — multi-repo sync: retry/backoff, mkdir lock, secret-scan before push, backup branch before rebase, dirty-tree hard skip",
+      "unverified": true
+    },
+    {
+      "item": "~/bin/repo_tui.py — stdlib ANSI multi-repo dashboard (written, NOT yet executed; if it misbehaves paste traceback)",
+      "unverified": true
+    },
+    {
+      "item": "~/bin/cleanup_tech_ref_portal.sh — patched to exit 0 on no-op",
+      "unverified": true
+    },
+    {
+      "item": "~/bin/cron-safe.sh — cron wrapper; consider adding the same lock guard",
+      "unverified": true
+    }
+  ],
+  "verification_matrix_summary": {
+    "test_sol_math.py": "5 tests, real-rule (circular fallback removed this session)",
+    "test_plugin_loader.py": "16 tests incl. 12 parametrized type-rejection cases",
+    "test_parity_inv_pa_884920.py": "parity + trail + error-path tests (written, unexecuted)",
+    "test_plugin_loader_invariants.py": "negative/inverted/threshold + secret-rejection (written, unexecuted)",
+    "pre-existing suites": "audit pipeline, debt validation schema/v2, dispatch work orders, medical_debt_cms (ACC-1001..1015), reconcile fold manifest",
+    "unverified": true
+  }
+}
+
+{
   "repository": {
     "name": "PA_Health_Folded_2026",
     "remote": "origin/main",
