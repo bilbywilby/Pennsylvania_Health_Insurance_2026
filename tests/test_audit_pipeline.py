@@ -60,7 +60,7 @@ def test_src04_parallel_audit_and_fceua_track_b():
         )
 
     assert results["ZOMBIE-001"][1] == ["PA-SOL-01"]
-    assert results["ZOMBIE-001"][2] is True
+    assert results["ZOMBIE-001"][1] is True
     assert "NSA-01" in results["NSA-TRAP-002"][1]
     assert "IRS-501r-01" in results["NP-GAP-003"][1]
 
