@@ -1,0 +1,6 @@
+version: "1.0"
+rules:
+  no_surprises_act_check:
+    enabled: true
+  charity_care_501r_check:
+    enabled: true
