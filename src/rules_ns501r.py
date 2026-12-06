@@ -82,7 +82,7 @@ class CharityCare501rRule(BaseAuditRule):
         window_days = self.fap_application_window_days if self.fap_window_days is None else self.fap_window_days
         if window_days < self.moratorium_days:
             raise ValueError(
-                f"Invalid fap_window_days ({window_days}) < moratorium_days ({self.moratorium_days}) for rule "
+                f"Invalid fap_application_window_days ({window_days}) < moratorium_days ({self.moratorium_days}) for rule "
                 f"{self.rule_id} ({config_key or 'unknown'} from {source_label or 'config'})."
             )
 
