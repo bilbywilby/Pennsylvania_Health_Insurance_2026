@@ -5,9 +5,7 @@ Note: This is a mock test; actual integration requires a live webhook URL.
 """
 
 import pytest
-from unittest.mock import patch, Mock
 import requests
-import json
 import datetime as dt
 import importlib.util
 from pathlib import Path as _Path
@@ -55,11 +53,13 @@ SAMPLE_DEBTS = [
         },
     ]
 
+
 @pytest.fixture
 def mock_session() -> Mock:
     mock = Mock(spec=requests.Session)
     mock.post.return_value = Mock(status_code=200, text='{"ok":true}')
     return mock
+
 
 @pytest.mark.parametrize("debt_item,expected_tier", [
     (SAMPLE_DEBTS[0], "RED"),
@@ -68,6 +68,7 @@ def mock_session() -> Mock:
 ])
 def test_classify_risk(debt_item: dict, expected_tier: str):
     assert classify_risk(debt_item) == expected_tier
+
 
 def test_build_payload(mock_session: Mock):
     item = SAMPLE_DEBTS[0]
@@ -90,6 +91,7 @@ def test_build_payload(mock_session: Mock):
         status=item["status"],
     )
     assert payload == expected_payload
+
 
 def test_current_date():
     now = current_date()

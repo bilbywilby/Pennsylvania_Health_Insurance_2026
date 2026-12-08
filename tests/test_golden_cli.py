@@ -74,7 +74,7 @@ def test_exit_codes_contract(tmp_path: Path):
     proc, out = _run_cli(tmp_path, bad_claims)
     assert proc.returncode == 3, proc.stderr
     run_dir = next(out.iterdir())
-    failed_rows = [json.loads(l) for l in (run_dir / "failed.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    failed_rows = [json.loads(line) for line in (run_dir / "failed.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
     assert len(failed_rows) == 1
 
 

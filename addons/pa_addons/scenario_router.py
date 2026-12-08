@@ -8,7 +8,6 @@ so users never need taxonomy navigation.
 """
 
 
-from . import pathways
 
 ROUTES: dict[str, dict[str, object]] = {
     "er_surprise_bill": {

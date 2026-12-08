@@ -51,12 +51,14 @@ IGNORE_NAMES = {
     "Pennsylvania Medical Debt Defense Framework (Rev. 4.1 — 05 Nov 2026)",
 }
 
+
 def sha256_file(path: pathlib.Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
         for chunk in iter(lambda: f.read(65536), b""):
             h.update(chunk)
     return h.hexdigest()
+
 
 def atomic_write_bytes(target: pathlib.Path, data: bytes) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -72,6 +74,7 @@ def atomic_write_bytes(target: pathlib.Path, data: bytes) -> None:
         if os.path.exists(tmp_name):
             os.unlink(tmp_name)
         raise
+
 
 def split_large_text_files() -> list[dict]:
     if CHUNKS_DIR.exists():
@@ -115,6 +118,7 @@ def split_large_text_files() -> list[dict]:
             "parts": parts,
         })
     return split_records
+
 
 def fold_and_manifest() -> None:
     SOURCES_DIR.mkdir(parents=True, exist_ok=True)
@@ -160,6 +164,7 @@ def fold_and_manifest() -> None:
     digest_str = f"{hashlib.sha256(manifest_bytes).hexdigest()}  FOLD_MANIFEST.json\n"
     atomic_write_bytes(REPO_ROOT / "FOLD_MANIFEST.sha256", digest_str.encode("utf-8"))
     print(f"Folded {len(copied)} targets; split {len(split_records)} large text files; manifest files: {len(entries)}")
+
 
 if __name__ == "__main__":
     fold_and_manifest()

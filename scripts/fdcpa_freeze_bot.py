@@ -43,7 +43,6 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    all_results: List[Dict[str, Any]] = []
     for filepath in args.files:
         path = Path(filepath)
         if not path.exists():

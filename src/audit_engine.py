@@ -4,10 +4,12 @@ from datetime import date
 from typing import List, Optional, Protocol
 from src.schema import ClaimRecord, ProviderType, ClaimStatus, ReviewStatus
 
+
 def _add_years_clamped(d: date, years: int) -> date:
     target_year = d.year + years
     max_day = calendar.monthrange(target_year, d.month)[1]
     return date(target_year, d.month, min(d.day, max_day))
+
 
 @dataclass(frozen=True)
 class AuditViolation:
@@ -15,6 +17,7 @@ class AuditViolation:
     severity: str
     message: str
     statute: str
+
 
 @dataclass(frozen=True)
 class AuditResult:
@@ -25,9 +28,11 @@ class AuditResult:
     review_status: ReviewStatus = ReviewStatus.UNREVIEWED
     reviewer_notes: str = ""
 
+
 class AuditRule(Protocol):
     def evaluate(self, record: ClaimRecord, as_of: date) -> Optional[AuditViolation]:
         ...
+
 
 class PASOLRule:
     """42 Pa.C.S. § 5525(a) 4-year SOL with calendar leap clamping and restart anchors."""
@@ -48,6 +53,7 @@ class PASOLRule:
             )
         return None
 
+
 class NSACostSharingRule:
     """No Surprises Act (42 U.S.C. § 300gg-111) emergency OON balance billing check."""
     def evaluate(self, record: ClaimRecord, as_of: date) -> Optional[AuditViolation]:
@@ -59,6 +65,7 @@ class NSACostSharingRule:
                 statute="42 U.S.C. § 300gg-111",
             )
         return None
+
 
 class NonProfit501rRule:
     """IRS 26 U.S.C. § 501(r)(6) FAP screening check prior to collection."""
@@ -72,6 +79,7 @@ class NonProfit501rRule:
             )
         return None
 
+
 class FCEUAUnauthorizedFeeRule:
     """FCEUA Track B: Uncontracted collection fee / surcharge added by creditor or collector."""
     def evaluate(self, record: ClaimRecord, as_of: date) -> Optional[AuditViolation]:
@@ -83,6 +91,7 @@ class FCEUAUnauthorizedFeeRule:
                 statute="73 P.S. § 2270.4(b)(6)(i) / UTPCPL 73 P.S. § 201-2(4)",
             )
         return None
+
 
 class FCEUADeceptiveThreatRule:
     """FCEUA Track B: Threatening action that cannot legally be taken (e.g., suing on time-barred debt)."""
@@ -96,6 +105,7 @@ class FCEUADeceptiveThreatRule:
             )
         return None
 
+
 class FCEUAUnverifiedDisputeRule:
     """FCEUA Track B: Continuing collection activity on written dispute without verification."""
     def evaluate(self, record: ClaimRecord, as_of: date) -> Optional[AuditViolation]:
@@ -108,6 +118,7 @@ class FCEUAUnverifiedDisputeRule:
             )
         return None
 
+
 class MPFSHeuristicRule:
     """Medicare Physician Fee Schedule variance screen (>300% billed-to-paid ratio)."""
     def evaluate(self, record: ClaimRecord, as_of: date) -> Optional[AuditViolation]:
@@ -119,6 +130,7 @@ class MPFSHeuristicRule:
                 statute="MPFS Variance Heuristic",
             )
         return None
+
 
 class AuditEngine:
     def __init__(self) -> None:

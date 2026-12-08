@@ -8,6 +8,7 @@ from src.audit_engine import AuditEngine
 
 FIXTURES_DIR = Path(__file__).resolve().parent.parent / "fixtures"
 
+
 def _audit_single_fixture(args: tuple[str, bytes]) -> tuple[str, str, list[str], bool, ReviewStatus]:
     fname, salt = args
     sanitizer = PIISanitizer(salt)
@@ -46,6 +47,7 @@ def _audit_single_fixture(args: tuple[str, bytes]) -> tuple[str, str, list[str],
         res.review_status,
     )
 
+
 def test_src04_parallel_audit_and_fceua_track_b():
     salt = os.urandom(32)
     fixture_files = sorted(f.name for f in FIXTURES_DIR.glob("*.json"))
@@ -69,6 +71,7 @@ def test_src04_parallel_audit_and_fceua_track_b():
     assert fceua_barred is False
     assert fceua_rev == ReviewStatus.UNREVIEWED
     assert set(fceua_rules) == {"FCEUA-FEE-01", "FCEUA-DECEPT-02", "FCEUA-VERIF-03"}
+
 
 if __name__ == "__main__":
     test_src04_parallel_audit_and_fceua_track_b()

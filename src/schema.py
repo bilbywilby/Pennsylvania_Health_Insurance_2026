@@ -7,15 +7,18 @@ from datetime import date
 from enum import Enum, auto
 from typing import Optional, Dict, Any
 
+
 class ProviderType(Enum):
     NONPROFIT = auto()
     FORPROFIT = auto()
     GOVERNMENT = auto()
     UNKNOWN = auto()
 
+
 class CollectorRole(Enum):
     ORIGINAL_CREDITOR = auto()
     THIRD_PARTY_COLLECTOR = auto()
+
 
 class ClaimStatus(Enum):
     PENDING = auto()
@@ -23,11 +26,13 @@ class ClaimStatus(Enum):
     VIOLATION_FOUND = auto()
     COMPLIANT = auto()
 
+
 class ReviewStatus(Enum):
     UNREVIEWED = auto()
     CONFIRMED_VIOLATION = auto()
     FALSE_POSITIVE = auto()
     ESCALATED_TO_COUNSEL = auto()
+
 
 @dataclass(frozen=True)
 class ClaimRecord:
@@ -155,6 +160,7 @@ class ClaimRecord:
         data["provider_type"] = self.provider_type.name
         data["collector_role"] = self.collector_role.name
         return json.dumps(data)
+
 
 class PIISanitizer:
     def __init__(self, salt: Optional[bytes] = None):
