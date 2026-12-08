@@ -42,3 +42,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+
+      - name: Install PyYAML for test fixtures
+        run: pip install pyyaml
