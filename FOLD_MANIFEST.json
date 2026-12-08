@@ -27,8 +27,8 @@
     },
     {
       "path": ".github/workflows/python-ci.yml",
-      "sha256": "eae74c65d4edc542474f07a1997261d7330beb387306f7d7065fd79c42026ef3",
-      "size": 1420
+      "sha256": "19e948c1d257a9f2b5f0bbd4a56cafdd894f677ba67ed4ac2f56570922b58228",
+      "size": 1500
     },
     {
       "path": ".gitignore",
@@ -572,8 +572,8 @@
     },
     {
       "path": "requirements-ci.txt",
-      "sha256": "3765179412b5d0d6f8e45cb6056bb012c045b25f7ce33abd8ce2c7c970ac26dc",
-      "size": 180
+      "sha256": "78dc83cf2a5a76be69d04b20a3c82fbf8e9b827510a2e9febf8bed7a90c6f258",
+      "size": 187
     },
     {
       "path": "run_env_audit.sh",
@@ -7662,5 +7662,5 @@
     }
   ],
   "file_count": 1532,
-  "reconciled_at": "2026-12-08T20:19:42Z"
+  "reconciled_at": "2026-12-08T20:23:41Z"
 }
