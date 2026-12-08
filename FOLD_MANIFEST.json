@@ -261,11 +261,6 @@
       "size": 1688
     },
     {
-      "path": "backups/.gitkeep",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "size": 0
-    },
-    {
       "path": "conftest.py",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "size": 0
@@ -7666,6 +7661,6 @@
       "size": 7871
     }
   ],
-  "file_count": 1533,
-  "reconciled_at": "2026-12-08T19:59:20Z"
+  "file_count": 1532,
+  "reconciled_at": "2026-12-08T20:19:42Z"
 }
