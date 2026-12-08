@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import hmac
 import os
 import subprocess
 import sys
@@ -12,6 +13,7 @@ EXCLUDED_DIRS = {
     "__pycache__",
     ".pytest_cache",
     ".venv",
+    ".venv-ci",
     "venv",
 }
 EXCLUDED_FILES = {
@@ -40,43 +42,91 @@ def _should_skip(rel_parts: tuple[str, ...], name: str) -> bool:
     return False
 
 
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def build_manifest(root: Path) -> str:
+    root_resolved = root.resolve()
     entries: list[str] = []
-    for dirpath, dirnames, filenames in os.walk(root):
+    for dirpath, dirnames, filenames in os.walk(root_resolved, followlinks=False):
         dp = Path(dirpath)
-        rel_dir = dp.relative_to(root)
-        dirnames[:] = sorted(
-            d
-            for d in dirnames
-            if not _should_skip(rel_dir.parts + (d,), d)
-        )
+        rel_dir = dp.relative_to(root_resolved)
+        kept_dirs: list[str] = []
+        for d in sorted(dirnames):
+            if _should_skip(rel_dir.parts + (d,), d):
+                continue
+            cand_dir = dp / d
+            if cand_dir.is_symlink() and not cand_dir.resolve().is_relative_to(root_resolved):
+                continue
+            kept_dirs.append(d)
+        dirnames[:] = kept_dirs
+
         for fname in sorted(filenames):
             rel_parts = rel_dir.parts if rel_dir != Path(".") else ()
             if _should_skip(rel_parts, fname):
                 continue
             fpath = dp / fname
-            digest = hashlib.sha256(fpath.read_bytes()).hexdigest()
-            rel_str = f"./{fpath.relative_to(root).as_posix()}"
+            if fpath.is_symlink():
+                try:
+                    resolved_target = fpath.resolve(strict=True)
+                except OSError:
+                    continue
+                if not resolved_target.is_relative_to(root_resolved) or not resolved_target.is_file():
+                    continue
+                hash_target = resolved_target
+            else:
+                if not fpath.is_file():
+                    continue
+                hash_target = fpath
+
+            try:
+                digest = _sha256_file(hash_target)
+            except OSError:
+                continue
+            rel_str = f"./{fpath.relative_to(root_resolved).as_posix()}"
             entries.append(f"{digest}  {rel_str}")
+
     entries.sort(key=lambda line: line.split("  ", 1)[1])
     return "\n".join(entries) + ("\n" if entries else "")
 
 
-def verify_manifest(root: Path, manifest_path: Path) -> bool:
+def verify_manifest(root: Path, manifest_path: Path, verbose: bool = False) -> bool:
     if not manifest_path.is_file():
+        if verbose:
+            print(f"Manifest missing: {manifest_path}", file=sys.stderr)
         return False
+    root_resolved = root.resolve()
     raw_lines = manifest_path.read_text(encoding="utf-8").splitlines()
     lines = [ln for ln in raw_lines if ln.strip()]
-    for ln in lines:
+    for idx, ln in enumerate(lines, start=1):
         parts = ln.split("  ", 1)
         if len(parts) != 2:
+            if verbose:
+                print(f"Malformed manifest line {idx}: {ln!r}", file=sys.stderr)
             return False
         expected_hash, rel_name = parts
-        target = (root / rel_name).resolve()
-        if not target.is_file():
+        target = (root_resolved / rel_name).resolve()
+        if not target.is_relative_to(root_resolved) or not target.is_file():
+            if verbose:
+                print(f"Missing or out-of-root target on line {idx}: {rel_name}", file=sys.stderr)
             return False
-        actual_hash = hashlib.sha256(target.read_bytes()).hexdigest()
-        if actual_hash != expected_hash:
+        try:
+            actual_hash = _sha256_file(target)
+        except OSError as exc:
+            if verbose:
+                print(f"Unreadable target on line {idx} ({rel_name}): {exc}", file=sys.stderr)
+            return False
+        if not hmac.compare_digest(actual_hash.lower(), expected_hash.lower()):
+            if verbose:
+                print(
+                    f"Hash mismatch on line {idx} ({rel_name}): expected={expected_hash} actual={actual_hash}",
+                    file=sys.stderr,
+                )
             return False
     return True
 
@@ -125,7 +175,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "manifest-write":
         content = build_manifest(root)
         atomic_write_text(manifest_file, content, mode=0o600)
-        if not verify_manifest(root, manifest_file):
+        if not verify_manifest(root, manifest_file, verbose=True):
             print(
                 "Manifest verification failed immediately after write",
                 file=sys.stderr,
@@ -135,7 +185,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "manifest-check":
-        if verify_manifest(root, manifest_file):
+        if verify_manifest(root, manifest_file, verbose=True):
             print("MANIFEST.sha256: OK")
             return 0
         print("MANIFEST.sha256: MISMATCH or MISSING", file=sys.stderr)
