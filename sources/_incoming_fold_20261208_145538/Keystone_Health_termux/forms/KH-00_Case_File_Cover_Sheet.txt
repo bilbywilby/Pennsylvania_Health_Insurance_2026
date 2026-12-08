@@ -1,0 +1,107 @@
+==============================================================================
+KH-00  CASE FILE COVER SHEET
+==============================================================================
+Use when: Start of any billing, claim or coverage problem. Keep this sheet on
+    top of the case folder.
+Keep: Private. Do not email this sheet; it holds your member ID.
+
+1. CASE
+-------
+Case ID (example: KH-2026-001): ______________________________
+Date opened: _________________________________________________
+
+Patient name: ________________________________________________
+Person handling this (if not the patient): ___________________
+
+
+2. PLAN
+-------
+Insurance company: ___________________________________________
+Plan name: ___________________________________________________
+
+Member ID: ___________________________________________________
+Group number: ________________________________________________
+Customer service phone: ______________________________________
+
+Plan type (check one):
+
+[ ] Individual or Pennie plan (state-regulated)
+[ ] Employer plan, fully insured (state-regulated)
+[ ] Employer plan, self-funded (ERISA: federal claim rules; ask HR or the
+    insurer if unsure)
+[ ] Medicare or Medicaid (different appeal rights; this kit does not cover
+    them)
+
+NOTE: Plan type decides the appeal route. Pennsylvania's state external review
+      (Act 146 of 2022) covers state-regulated plans. Self-funded employer
+      plans use federal ERISA claim rules and a federal external review
+      process.
+
+
+3. WHAT IS WRONG
+----------------
+[ ] Claim denied or underpaid
+[ ] Prior authorization denied
+[ ] Bill is higher than the EOB, or a surprise bill
+[ ] Collection notice received
+[ ] Drug not covered
+[ ] Provider or network status was wrong
+[ ] Other: ________________________________________
+
+Provider or facility: ________________________________________
+Date(s) of service: __________________________________________
+
+Amount in dispute $: _________________________________________
+Claim / account / reference numbers: _________________________
+
+
+4. KEY DATES
+------------
+Event                             | Date on        | Deadline       | Done
+                                  | document       |                |
+----------------------------------+----------------+----------------+-------
+                                  |                |                |
+                                  |                |                |
+----------------------------------+----------------+----------------+-------
+                                  |                |                |
+                                  |                |                |
+----------------------------------+----------------+----------------+-------
+                                  |                |                |
+                                  |                |                |
+----------------------------------+----------------+----------------+-------
+                                  |                |                |
+                                  |                |                |
+----------------------------------+----------------+----------------+-------
+                                  |                |                |
+                                  |                |                |
+----------------------------------+----------------+----------------+-------
+                                  |                |                |
+                                  |                |                |
+----------------------------------+----------------+----------------+-------
+                                  |                |                |
+                                  |                |                |
+----------------------------------+----------------+----------------+-------
+                                  |                |                |
+                                  |                |                |
+----------------------------------+----------------+----------------+-------
+
+NOTE: Copy deadlines from your letters first. Reference shortcuts are in
+      csv/kh_deadline_rules.csv.
+
+
+5. DOCUMENTS IN THE FOLDER
+--------------------------
+[ ] Denial letter(s) and plan decision letters
+[ ] EOB(s)
+[ ] Itemized bill(s) and statements
+[ ] Plan documents (Evidence of Coverage / Summary Plan Description)
+[ ] Call records (KH-01) and correspondence log (KH-11)
+[ ] Letters sent, with certified-mail receipts or portal confirmations
+[ ] Doctor letters and medical records that support the claim
+[ ] Collection notices (keep the envelope or the postmark date)
+
+NOTE: Send copies, never originals.
+
+------------------------------------------------------------------------------
+Keystone Health forms v1.0.0 | formset 2026-12-03 | Information, not legal
+advice. Check each citation against the primary source.

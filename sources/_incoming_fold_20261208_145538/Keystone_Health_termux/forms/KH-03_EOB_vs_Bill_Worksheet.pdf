@@ -1,0 +1,180 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Title (KH-03 EOB vs. Bill Reconciliation Worksheet) /Producer (build_keystone_forms.py 1.0.0) >>
+endobj
+7 0 obj
+<< /Length 7067 >>
+stream
+0.35 g BT /F2 8.0 Tf 54.00 758.00 Td (KEYSTONE HEALTH  |  Printable Forms) Tj ET 0 g
+0.35 g BT /F2 8.0 Tf 534.89 758.00 Td (KH-03) Tj ET 0 g
+0.60 w 54.00 752.00 m 558.00 752.00 l S
+0.40 g BT /F2 9.0 Tf 54.00 716.00 Td (KH-03) Tj ET 0 g
+BT /F2 17.0 Tf 54.00 691.00 Td (EOB vs. Bill Reconciliation Worksheet) Tj ET
+1.40 w 54.00 685.00 m 558.00 685.00 l S
+0.25 g BT /F2 9.0 Tf 54.00 663.00 Td (Use when) Tj ET 0 g
+BT /F1 9.0 Tf 128.00 663.00 Td (Compare each provider bill with the insurer's EOB for the same service, line by line.) Tj ET
+0.25 g BT /F2 9.0 Tf 54.00 648.00 Td (Keep) Tj ET 0 g
+BT /F1 9.0 Tf 128.00 648.00 Td (One worksheet per claim. Attach the EOB and the bill.) Tj ET
+0.35 g BT /F1 7.5 Tf 54.00 629.00 Td (Case ID) Tj ET 0 g
+0.60 w 54.00 612.00 m 140.67 612.00 l S
+0.35 g BT /F1 7.5 Tf 152.67 629.00 Td (EOB claim number) Tj ET 0 g
+0.60 w 152.67 612.00 m 274.00 612.00 l S
+0.35 g BT /F1 7.5 Tf 286.00 629.00 Td (Provider) Tj ET 0 g
+0.60 w 286.00 612.00 m 459.33 612.00 l S
+0.35 g BT /F1 7.5 Tf 471.33 629.00 Td (Date of service) Tj ET 0 g
+0.60 w 471.33 612.00 m 558.00 612.00 l S
+BT /F2 11.0 Tf 54.00 586.00 Td (Line comparison) Tj ET
+0.50 w 54.00 582.00 m 558.00 582.00 l S
+0.88 g 54.00 549.00 32.31 25.00 re f 0 g
+0.50 w 54.00 549.00 32.31 25.00 re S
+BT /F2 7.5 Tf 58.00 562.00 Td (Line) Tj ET
+0.88 g 86.31 549.00 64.62 25.00 re f 0 g
+0.50 w 86.31 549.00 64.62 25.00 re S
+BT /F2 7.5 Tf 90.31 562.00 Td (CPT / HCPCS) Tj ET
+0.88 g 150.92 549.00 64.62 25.00 re f 0 g
+0.50 w 150.92 549.00 64.62 25.00 re S
+BT /F2 7.5 Tf 154.92 562.00 Td (Billed $) Tj ET
+0.88 g 215.54 549.00 64.62 25.00 re f 0 g
+0.50 w 215.54 549.00 64.62 25.00 re S
+BT /F2 7.5 Tf 219.54 562.00 Td (EOB allowed $) Tj ET
+0.88 g 280.15 549.00 64.62 25.00 re f 0 g
+0.50 w 280.15 549.00 64.62 25.00 re S
+BT /F2 7.5 Tf 284.15 562.00 Td (Plan paid $) Tj ET
+0.88 g 344.77 549.00 71.08 25.00 re f 0 g
+0.50 w 344.77 549.00 71.08 25.00 re S
+BT /F2 7.5 Tf 348.77 562.00 Td (EOB patient) Tj ET
+BT /F2 7.5 Tf 348.77 553.00 Td (resp. $) Tj ET
+0.88 g 415.85 549.00 71.08 25.00 re f 0 g
+0.50 w 415.85 549.00 71.08 25.00 re S
+BT /F2 7.5 Tf 419.85 562.00 Td (Provider bill to) Tj ET
+BT /F2 7.5 Tf 419.85 553.00 Td (me $) Tj ET
+0.88 g 486.92 549.00 71.08 25.00 re f 0 g
+0.50 w 486.92 549.00 71.08 25.00 re S
+BT /F2 7.5 Tf 490.92 562.00 Td (Bill minus EOB $) Tj ET
+0.50 w 54.00 529.00 32.31 20.00 re S
+0.50 w 86.31 529.00 64.62 20.00 re S
+0.50 w 150.92 529.00 64.62 20.00 re S
+0.50 w 215.54 529.00 64.62 20.00 re S
+0.50 w 280.15 529.00 64.62 20.00 re S
+0.50 w 344.77 529.00 71.08 20.00 re S
+0.50 w 415.85 529.00 71.08 20.00 re S
+0.50 w 486.92 529.00 71.08 20.00 re S
+0.50 w 54.00 509.00 32.31 20.00 re S
+0.50 w 86.31 509.00 64.62 20.00 re S
+0.50 w 150.92 509.00 64.62 20.00 re S
+0.50 w 215.54 509.00 64.62 20.00 re S
+0.50 w 280.15 509.00 64.62 20.00 re S
+0.50 w 344.77 509.00 71.08 20.00 re S
+0.50 w 415.85 509.00 71.08 20.00 re S
+0.50 w 486.92 509.00 71.08 20.00 re S
+0.50 w 54.00 489.00 32.31 20.00 re S
+0.50 w 86.31 489.00 64.62 20.00 re S
+0.50 w 150.92 489.00 64.62 20.00 re S
+0.50 w 215.54 489.00 64.62 20.00 re S
+0.50 w 280.15 489.00 64.62 20.00 re S
+0.50 w 344.77 489.00 71.08 20.00 re S
+0.50 w 415.85 489.00 71.08 20.00 re S
+0.50 w 486.92 489.00 71.08 20.00 re S
+0.50 w 54.00 469.00 32.31 20.00 re S
+0.50 w 86.31 469.00 64.62 20.00 re S
+0.50 w 150.92 469.00 64.62 20.00 re S
+0.50 w 215.54 469.00 64.62 20.00 re S
+0.50 w 280.15 469.00 64.62 20.00 re S
+0.50 w 344.77 469.00 71.08 20.00 re S
+0.50 w 415.85 469.00 71.08 20.00 re S
+0.50 w 486.92 469.00 71.08 20.00 re S
+0.50 w 54.00 449.00 32.31 20.00 re S
+0.50 w 86.31 449.00 64.62 20.00 re S
+0.50 w 150.92 449.00 64.62 20.00 re S
+0.50 w 215.54 449.00 64.62 20.00 re S
+0.50 w 280.15 449.00 64.62 20.00 re S
+0.50 w 344.77 449.00 71.08 20.00 re S
+0.50 w 415.85 449.00 71.08 20.00 re S
+0.50 w 486.92 449.00 71.08 20.00 re S
+0.50 w 54.00 429.00 32.31 20.00 re S
+0.50 w 86.31 429.00 64.62 20.00 re S
+0.50 w 150.92 429.00 64.62 20.00 re S
+0.50 w 215.54 429.00 64.62 20.00 re S
+0.50 w 280.15 429.00 64.62 20.00 re S
+0.50 w 344.77 429.00 71.08 20.00 re S
+0.50 w 415.85 429.00 71.08 20.00 re S
+0.50 w 486.92 429.00 71.08 20.00 re S
+0.35 g BT /F1 7.5 Tf 54.00 411.00 Td (Total EOB patient responsibility $) Tj ET 0 g
+0.60 w 54.00 394.00 m 214.00 394.00 l S
+0.35 g BT /F1 7.5 Tf 226.00 411.00 Td (Total provider bill to me $) Tj ET 0 g
+0.60 w 226.00 394.00 m 386.00 394.00 l S
+0.35 g BT /F1 7.5 Tf 398.00 411.00 Td (Total difference $) Tj ET 0 g
+0.60 w 398.00 394.00 m 558.00 394.00 l S
+BT /F2 11.0 Tf 54.00 368.00 Td (Flags \(check all that apply\)) Tj ET
+0.50 w 54.00 364.00 m 558.00 364.00 l S
+0.70 w 54.00 344.60 8.00 8.00 re S
+BT /F1 9.5 Tf 68.00 345.60 Td (The provider's bill to me is higher than the EOB patient responsibility \(possible balance billing\)) Tj ET
+0.70 w 54.00 329.20 8.00 8.00 re S
+BT /F1 9.5 Tf 68.00 330.20 Td (The same CPT/HCPCS code appears twice on one date \(possible duplicate; ask the provider to explain\)) Tj ET
+0.70 w 54.00 313.80 8.00 8.00 re S
+BT /F1 9.5 Tf 68.00 314.80 Td (A service is billed separately that looks like part of another billed service \(ask the provider to explain; do not) Tj ET
+BT /F1 9.5 Tf 68.00 302.40 Td (assume\)) Tj ET
+0.70 w 54.00 286.00 8.00 8.00 re S
+BT /F1 9.5 Tf 68.00 287.00 Td (An out-of-network provider appears on a visit to an in-network facility \(go to KH-07 and KH-08\)) Tj ET
+0.70 w 54.00 270.60 8.00 8.00 re S
+BT /F1 9.5 Tf 68.00 271.60 Td (Emergency care was processed as out-of-network \(go to KH-07 and KH-08\)) Tj ET
+0.70 w 54.00 255.20 8.00 8.00 re S
+BT /F1 9.5 Tf 68.00 256.20 Td (Deductible or out-of-pocket totals on this EOB do not match earlier EOBs) Tj ET
+0.70 w 54.00 239.80 8.00 8.00 re S
+BT /F1 9.5 Tf 68.00 240.80 Td (The claim was denied \(go to KH-04\)) Tj ET
+0.70 w 54.00 224.40 8.00 8.00 re S
+BT /F1 9.5 Tf 68.00 225.40 Td (Service dates, provider or services do not match the care I received) Tj ET
+0.70 w 54.00 209.00 8.00 8.00 re S
+BT /F1 9.5 Tf 68.00 210.00 Td (A collection notice arrived \(go to KH-09; watch the 30-day clock\)) Tj ET
+0.94 g 54.00 171.00 504.00 32.00 re f 0 g
+0.50 w 54.00 171.00 504.00 32.00 re S
+BT /F1 8.5 Tf 62.00 188.00 Td (This worksheet compares your own documents with each other. It does not use Medicare fee-schedule benchmarks; those) Tj ET
+BT /F1 8.5 Tf 62.00 177.00 Td (need a locality- and year-specific lookup and are UNVERIFIED in this kit.) Tj ET
+BT /F2 11.0 Tf 54.00 145.00 Td (Next step) Tj ET
+0.50 w 54.00 141.00 m 558.00 141.00 l S
+0.35 g BT /F1 7.5 Tf 54.00 125.00 Td (Action I will take) Tj ET 0 g
+0.60 w 54.00 108.00 m 342.00 108.00 l S
+0.35 g BT /F1 7.5 Tf 354.00 125.00 Td (Form used) Tj ET 0 g
+0.60 w 354.00 108.00 m 450.00 108.00 l S
+0.35 g BT /F1 7.5 Tf 462.00 125.00 Td (Date sent) Tj ET 0 g
+0.60 w 462.00 108.00 m 558.00 108.00 l S
+0.40 w 54.00 48.00 m 558.00 48.00 l S
+0.35 g BT /F1 7.0 Tf 54.00 37.00 Td (Keystone Health forms v1.0.0 | formset 2026-12-03 | Information, not legal advice. Check each citation against the primary source.) Tj ET 0 g
+0.35 g BT /F2 7.0 Tf 509.38 37.00 Td (KH-03  p.1 of 1) Tj ET 0 g
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000425 00000 n 
+0000000541 00000 n 
+0000007660 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 6 0 R >>
+startxref
+7806
+%%EOF

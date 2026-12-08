@@ -1,0 +1,7 @@
+rule_id,rule,period,starts_from,authority_ids,tier,verified_on,notes
+DL-01,PA external review request,four months,from the date of the Final Adverse Benefit Determination letter,A02,VERIFIED,2026-12-03,Use the date on the letter.
+DL-02,"Internal appeal, group health plan (ERISA)",at least 180 days,from receipt of the adverse benefit determination,A08,VERIFIED,2026-12-03,The plan's own letter controls if it gives longer.
+DL-03,Federal external review (self-funded / federal process),at least four months,after receipt of the adverse or final internal determination,A09,VERIFIED,2026-12-03,Secondary source; confirm in the denial letter.
+DL-04,Debt dispute and validation request,30 days,after the consumer receives (or is assumed to receive) the validation information; the notice prints the end date,A10;A11,VERIFIED,2026-12-03,Send in writing inside the period.
+DL-05,Provider response to a HIPAA records request,30 days,from receipt of the request (one 30-day extension possible),A13,VERIFIED,2026-12-03,Request in writing; KH-02.
+DL-06,"Internal appeal, individual or fully insured plan",use the date printed in the denial letter,receipt of denial,,UNVERIFIED,,Not confirmed in this pass; do not rely on this row.

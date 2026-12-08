@@ -1,0 +1,582 @@
+{
+  "duplicates_skipped": 76,
+  "files": [
+    {
+      "bytes": 4801,
+      "dest": "Keystone_Health_termux/env_audit_20261105_153520.txt",
+      "label": "Keystone_Health_termux",
+      "sha256": "a9d9509822a9f1937783721a39291857813f2a1280fb43f55f81f2cfb17538f6"
+    },
+    {
+      "bytes": 5195,
+      "dest": "Keystone_Health_termux/env_audit_20261105_154527.txt",
+      "label": "Keystone_Health_termux",
+      "sha256": "c44ebe4aed731c2986737e547ac253ff0652dd48e92bfac4b21a281d814e0373"
+    },
+    {
+      "bytes": 9387,
+      "dest": "Keystone_Health_termux/forms/KH-00_Case_File_Cover_Sheet.pdf",
+      "label": "Keystone_Health_termux",
+      "sha256": "70ba327af4b512f73e21b9b39d9b8254c873f07040dec7bd8d2cabdc6b624430"
+    },
+    {
+      "bytes": 4871,
+      "dest": "Keystone_Health_termux/forms/KH-00_Case_File_Cover_Sheet.txt",
+      "label": "Keystone_Health_termux",
+      "sha256": "edb3abf1760580a6695277bf1fae859d164c91a0da5b3881b5699b9713106f02"
+    },
+    {
+      "bytes": 9649,
+      "dest": "Keystone_Health_termux/forms/KH-01_VoB_Call_Record.pdf",
+      "label": "Keystone_Health_termux",
+      "sha256": "82399ef98b95739a5f09ab035c2671e2e5fea448512eee327ddab0c3548ef3a2"
+    },
+    {
+      "bytes": 5092,
+      "dest": "Keystone_Health_termux/forms/KH-01_VoB_Call_Record.txt",
+      "label": "Keystone_Health_termux",
+      "sha256": "e5939420a203630ab7b29cdbe8f7ba87ef1241f640a12c213eb830c1d0f50465"
+    },
+    {
+      "bytes": 5459,
+      "dest": "Keystone_Health_termux/forms/KH-02_Itemized_Bill_Request.pdf",
+      "label": "Keystone_Health_termux",
+      "sha256": "c83820e7f8cfa54d6bbdf8fde470203916e838d49b21791449b7034aeecb6f77"
+    },
+    {
+      "bytes": 2560,
+      "dest": "Keystone_Health_termux/forms/KH-02_Itemized_Bill_Request.txt",
+      "label": "Keystone_Health_termux",
+      "sha256": "e6cc3e0e2370636c5b9d20b4859aab2bf78d3a5ef9a7084d577095788d14261b"
+    },
+    {
+      "bytes": 8062,
+      "dest": "Keystone_Health_termux/forms/KH-03_EOB_vs_Bill_Worksheet.pdf",
+      "label": "Keystone_Health_termux",
+      "sha256": "a90f8178caea652d6ead15806859547da9870714dbb7630c7b59568e5fb1ec10"
+    },
+    {
+      "bytes": 3936,
+      "dest": "Keystone_Health_termux/forms/KH-03_EOB_vs_Bill_Worksheet.txt",
+      "label": "Keystone_Health_termux",
+      "sha256": "1bf5b120cbf1a4fe4229d8ca562194e5feb56d08804dbf7a4e9857edc3f80bb5"
+    },
+    {
+      "bytes": 7997,
+      "dest": "Keystone_Health_termux/forms/KH-04_Internal_Appeal_Letter.pdf",
+      "label": "Keystone_Health_termux",
+      "sha256": "d42e8697acdea3a853e42f86a30ede352eb88e5d170b8ae272b59c53065eb16a"
+    },
+    {
+      "bytes": 3307,
+      "dest": "Keystone_Health_termux/forms/KH-04_Internal_Appeal_Letter.txt",
+      "label": "Keystone_Health_termux",
+      "sha256": "1529eae4b39a2ea967b3384a5fa15840b31fd1554c4217bdadd88d28220958a6"
+    },
+    {
+      "bytes": 5754,
+      "dest": "Keystone_Health_termux/forms/KH-05_PA_External_Review_Checklist.pdf",
+      "label": "Keystone_Health_termux",
+      "sha256": "df7132a9aca70d07773b863f36b5b85b47a5f926ac63daed117bd8dd6205c239"
+    },
+    {
+      "bytes": 2531,
+      "dest": "Keystone_Health_termux/forms/KH-05_PA_External_Review_Checklist.txt",
+      "label": "Keystone_Health_termux",
+      "sha256": "cc1d8800605271aa57d1e4826ba5a60e979a8f695b4b178b0e6d2a106c10a5cb"
+    },
+    {
+      "bytes": 5338,
+      "dest": "Keystone_Health_termux/forms/KH-06_Formulary_Exception_Request.pdf",
+      "label": "Keystone_Health_termux",
+      "sha256": "43fd063ffd5e54430c71cd10cd2edcbad634d1672ec61b6008f7093655d0dda5"
+    },
+    {
+      "bytes": 2463,
+      "dest": "Keystone_Health_termux/forms/KH-06_Formulary_Exception_Request.txt",
+      "label": "Keystone_Health_termux",
+      "sha256": "b02d206bc98a40cccaef6fa4cb218ec6a395f9e52d4456025fa7de515a7e23d6"
+    },
+    {
+      "bytes": 7494,
+      "dest": "Keystone_Health_termux/forms/KH-07_NSA_Balance_Bill_Dispute.pdf",
+      "label": "Keystone_Health_termux",
+      "sha256": "ff00712cbe9b9c184f790dbb3d600af763a2a4daa2757eb30c6bc069cbc8977c"
+    },
+    {
+      "bytes": 3315,
+      "dest": "Keystone_Health_termux/forms/KH-07_NSA_Balance_Bill_Dispute.txt",
+      "label": "Keystone_Health_termux",
+      "sha256": "49ca554df98cf80f5b659aec8b51fbb874119f7dfd387a61b1369c220688ff85"
+    },
+    {
+      "bytes": 5394,
+      "dest": "Keystone_Health_termux/forms/KH-08_NSA_Insurer_Reprocessing.pdf",
+      "label": "Keystone_Health_termux",
+      "sha256": "d11efe90719dde4345e9baaf1d532fe2f7824a83400b9a43fa0368e1299936b0"
+    },
+    {
+      "bytes": 2409,
+      "dest": "Keystone_Health_termux/forms/KH-08_NSA_Insurer_Reprocessing.txt",
+      "label": "Keystone_Health_termux",
+      "sha256": "84bc81080e9c219081af5d181d31907c8a9660525339a3bcf888f6146b8824db"
+    },
+    {
+      "bytes": 7412,
+      "dest": "Keystone_Health_termux/forms/KH-09_Debt_Validation_Request.pdf",
+      "label": "Keystone_Health_termux",
+      "sha256": "b83ecb5cfd67ca8d69b076e5a9f3e8a2924f91bb6e551c751ca438f050decd3f"
+    },
+    {
+      "bytes": 3176,
+      "dest": "Keystone_Health_termux/forms/KH-09_Debt_Validation_Request.txt",
+      "label": "Keystone_Health_termux",
+      "sha256": "8facfcd589b09e9125a449e16043f78f891535edf68307b04396d7e10d04d096"
+    },
+    {
+      "bytes": 8305,
+      "dest": "Keystone_Health_termux/forms/KH-10_PID_Complaint_Worksheet.pdf",
+      "label": "Keystone_Health_termux",
+      "sha256": "f694e4cf52126a0b4ccdc6bf2a40a25ac317f82b9d2742fa6a3c3caa47d41858"
+    },
+    {
+      "bytes": 4342,
+      "dest": "Keystone_Health_termux/forms/KH-10_PID_Complaint_Worksheet.txt",
+      "label": "Keystone_Health_termux",
+      "sha256": "334cec414d262b4cd754196bcf998a00534492f94cda9e99a7b76243ac32603f"
+    },
+    {
+      "bytes": 10832,
+      "dest": "Keystone_Health_termux/forms/KH-11_Correspondence_Deadline_Log.pdf",
+      "label": "Keystone_Health_termux",
+      "sha256": "8f19c513073e50afc93783d7a3c24e26735ff18b5338f11db208b76a870f27e9"
+    },
+    {
+      "bytes": 6831,
+      "dest": "Keystone_Health_termux/forms/KH-11_Correspondence_Deadline_Log.txt",
+      "label": "Keystone_Health_termux",
+      "sha256": "e142a552fcf49690c185c7a34babc5d16c4c2ea017ea00feb596965d1c1122de"
+    },
+    {
+      "bytes": 12904,
+      "dest": "Keystone_Health_termux/forms/KH-IDX_START_HERE.pdf",
+      "label": "Keystone_Health_termux",
+      "sha256": "41d2253917e1b1b4ed53c6a6f4a2b8b188fa544b20c7bc78999ba3f2194ab063"
+    },
+    {
+      "bytes": 7597,
+      "dest": "Keystone_Health_termux/forms/KH-IDX_START_HERE.txt",
+      "label": "Keystone_Health_termux",
+      "sha256": "f784e36b1ea42f32cd5efe70c7af2b30e6ac7c89ae6a846fb03ecc033f7edbf7"
+    },
+    {
+      "bytes": 95260,
+      "dest": "Keystone_Health_termux/forms/KH_Forms_Packet.pdf",
+      "label": "Keystone_Health_termux",
+      "sha256": "d1c90053988372e452875c218221c3809e015208f8156482269d518e80b9a20e"
+    },
+    {
+      "bytes": 309,
+      "dest": "Keystone_Health_termux/forms/kh_bill_line_audit.csv",
+      "label": "Keystone_Health_termux",
+      "sha256": "7a2498d9633e97813db4e8ac5419485ba8231ff5e2553a02e11283128f900b76"
+    },
+    {
+      "bytes": 395,
+      "dest": "Keystone_Health_termux/forms/kh_claim_tracker.csv",
+      "label": "Keystone_Health_termux",
+      "sha256": "9714b79873c9e88790514708fca59818fadcd9572932c3e478f7816df6cb95bc"
+    },
+    {
+      "bytes": 169,
+      "dest": "Keystone_Health_termux/forms/kh_correspondence_log.csv",
+      "label": "Keystone_Health_termux",
+      "sha256": "ee92979b49eaf9bbc6d9ce0579a638356ab732b36e6faed1a091b125284620d9"
+    },
+    {
+      "bytes": 119,
+      "dest": "Keystone_Health_termux/forms/kh_deadline_calendar.csv",
+      "label": "Keystone_Health_termux",
+      "sha256": "b9f9500a982244f86722ba89ee15c01e71d6b67e8afd24f2a12b4d1aef4c7ba9"
+    },
+    {
+      "bytes": 1221,
+      "dest": "Keystone_Health_termux/forms/kh_deadline_rules.csv",
+      "label": "Keystone_Health_termux",
+      "sha256": "c09bfad4a0df25b41dd6e07c658093b9b6d813d4121a1e6004888676d55a9592"
+    },
+    {
+      "bytes": 3931,
+      "dest": "Keystone_Health_termux/forms/kh_form_authorities.csv",
+      "label": "Keystone_Health_termux",
+      "sha256": "4d978ef083c645f6fddc809fb3b7e9ec3e6ebc5a9472c65a854bb126983399b2"
+    },
+    {
+      "bytes": 2233,
+      "dest": "Keystone_Health_termux/forms/kh_forms_index.csv",
+      "label": "Keystone_Health_termux",
+      "sha256": "bc33dc496331016d5a659ada51921a4bfc1059cfb7ed183689ac864749dd9c1e"
+    },
+    {
+      "bytes": 375,
+      "dest": "Keystone_Health_termux/forms/kh_vob_call_log.csv",
+      "label": "Keystone_Health_termux",
+      "sha256": "fa1330fbb6df6776e02d5dc43cd402310d99ec8c5d37707f2b2ed620b9acdb07"
+    },
+    {
+      "bytes": 1884,
+      "dest": "Keystone_Health_termux/javascript/package-lock.json",
+      "label": "Keystone_Health_termux",
+      "sha256": "9470516721c3726dc8d6ec5ca7a519478d83b1c9a54a076d480fc53e3bf4a88d"
+    },
+    {
+      "bytes": 140,
+      "dest": "Keystone_Health_termux/javascript/package.json",
+      "label": "Keystone_Health_termux",
+      "sha256": "5381d85d88d546781ed2b1801354f6f7ed56d706b66e8b8e932e688d82cbea45"
+    },
+    {
+      "bytes": 1451,
+      "dest": "Keystone_Health_termux/javascript/yarn.lock",
+      "label": "Keystone_Health_termux",
+      "sha256": "b9bb617e3b8b786e71b6a6d5adc952ca3dbabfcdb6e1831c381fe4ce5910d7dd"
+    },
+    {
+      "bytes": 13,
+      "dest": "keystone_forms_kit/.gitignore",
+      "label": "keystone_forms_kit",
+      "sha256": "32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b"
+    },
+    {
+      "bytes": 3510,
+      "dest": "keystone_forms_kit/keystone_forms/MANIFEST.sha256",
+      "label": "keystone_forms_kit",
+      "sha256": "4d87f43441dcbbacadd21eb2fd0e00159a42e8cc147fb8b27574c851e1cd6170"
+    },
+    {
+      "bytes": 1474,
+      "dest": "keystone_health_beta/tests/test_cli_version_and_doctor.py",
+      "label": "keystone_health_beta",
+      "sha256": "ca20fd17b21a937d67aba3813442254aa04f5c753d10b14e1de235d71458ac45"
+    },
+    {
+      "bytes": 2973,
+      "dest": "keystone_health_beta/tests/test_variance_boundaries.py",
+      "label": "keystone_health_beta",
+      "sha256": "40411715f0cb0b6dbb6f257cb6149e80b786b322e8d2097a9870cf4cbd94617a"
+    },
+    {
+      "bytes": 747,
+      "dest": "keystone_health_beta/.github/workflows/ci.yml",
+      "label": "keystone_health_beta",
+      "sha256": "da565486b4b3db7f0ae8c9d5afa12057eedbc4d732ccde8c4a4091dcf815b39f"
+    },
+    {
+      "bytes": 5705,
+      "dest": "keystone_health_beta/.github/workflows/release.yml",
+      "label": "keystone_health_beta",
+      "sha256": "dfa509cf717c8922afef484b22dad9960cea57b1711bda6a91620d88f4d1097b"
+    },
+    {
+      "bytes": 103,
+      "dest": "keystone_health_beta/.gitignore",
+      "label": "keystone_health_beta",
+      "sha256": "78a952ed92511f0461cf4067ec3bd9e899caba831bdac88eee19e03ba3c5ce7e"
+    },
+    {
+      "bytes": 2448,
+      "dest": "keystone_health_beta/HANDOVER.json",
+      "label": "keystone_health_beta",
+      "sha256": "b9f01a2663616363bc82c083cf1519e3974ad2554a220f16c97e4414592c0690"
+    },
+    {
+      "bytes": 4073,
+      "dest": "keystone_health_beta/MANIFEST.sha256",
+      "label": "keystone_health_beta",
+      "sha256": "777ccde07ee7cb0fe1511d62b47e04ab74dd577c135830c816b644125e2c5e8e"
+    },
+    {
+      "bytes": 223,
+      "dest": "keystone_health_beta/conftest.py",
+      "label": "keystone_health_beta",
+      "sha256": "a2808ea58b9e741ef607e085aecf436587bfa0aa2d8a94adbf190b2ac11a5842"
+    },
+    {
+      "bytes": 524,
+      "dest": "keystone_health_beta/handover_all.sh",
+      "label": "keystone_health_beta",
+      "sha256": "3051c5defa00ead51b81d823802d70d8e469c1a6cc96297227913c9554bfa657"
+    },
+    {
+      "bytes": 627,
+      "dest": "keystone_health_beta/keystone-playground/fixtures/sample_claims.jsonl",
+      "label": "keystone_health_beta",
+      "sha256": "bad38478ace77f9ba7da078cacb65092134b0ce5f0f30133a8d364a6da8e7776"
+    },
+    {
+      "bytes": 304,
+      "dest": "keystone_health_beta/keystone-playground/fixtures/sample_rates.json",
+      "label": "keystone_health_beta",
+      "sha256": "cb7d2ba4b85168c19bf906cb0eedff1ea87f234b9cb93ecb17c0ba638c78058b"
+    },
+    {
+      "bytes": 578,
+      "dest": "keystone_health_beta/keystone-playground/install_from_tarball.sh",
+      "label": "keystone_health_beta",
+      "sha256": "d6dd39d8ff885e947e3400c635f785c709bcbbdaf5221327896b05e672f6d1b8"
+    },
+    {
+      "bytes": 4404,
+      "dest": "keystone_health_beta/keystone-playground/run_playground.py",
+      "label": "keystone_health_beta",
+      "sha256": "3f045982c47d3e56e185bd1241bdaf61e3e5713b9605f8f728897e940f8f1926"
+    },
+    {
+      "bytes": 2708,
+      "dest": "keystone_health_beta/keystone-playground/tests/test_jsonl_output.py",
+      "label": "keystone_health_beta",
+      "sha256": "02ca1b162aa09cc8ae61af47a606e0a94715950827f6ea56bcd65ffc52274008"
+    },
+    {
+      "bytes": 635,
+      "dest": "keystone_health_beta/patch_gate_logs.py",
+      "label": "keystone_health_beta",
+      "sha256": "974cb6dc59b72360fde4fc3ad1d1e77995737874fd5c1175f5d25ed292761079"
+    },
+    {
+      "bytes": 552,
+      "dest": "keystone_health_beta/pyproject.toml",
+      "label": "keystone_health_beta",
+      "sha256": "9ea53d1eed2dd0658e1a517fcf159a1daa196a8b2506b07efc69e8fcc182fb01"
+    },
+    {
+      "bytes": 2215,
+      "dest": "keystone_health_beta/scripts/kh_triage.sh",
+      "label": "keystone_health_beta",
+      "sha256": "5853d07e82aa6d20170f5a4b0872f180da5bcf00f0e7efe731999bd0e1a02fda"
+    },
+    {
+      "bytes": 80,
+      "dest": "keystone_health_beta/src/keystone_beta/__init__.py",
+      "label": "keystone_health_beta",
+      "sha256": "61fd62840a77f58a6bcfb3e49a1241c3aaff3036958953cecb22eb03325914d9"
+    },
+    {
+      "bytes": 354,
+      "dest": "keystone_health_beta/src/keystone_beta/__main__.py",
+      "label": "keystone_health_beta",
+      "sha256": "ae1dd86353d6b55b811705f50f41b9a18c2f01a5d754340a8c5f59d173a076f4"
+    },
+    {
+      "bytes": 8195,
+      "dest": "keystone_health_beta/src/keystone_beta/audit_journal.py",
+      "label": "keystone_health_beta",
+      "sha256": "b142f7781b8f74255e387bee3cded8bdc8668e83d1b9445742eb2708439a3b8c"
+    },
+    {
+      "bytes": 13726,
+      "dest": "keystone_health_beta/src/keystone_beta/auditor.py",
+      "label": "keystone_health_beta",
+      "sha256": "e1eaffecad37a6ae941feac9480749164e9e59e64bde9856e1cd59e92b14db58"
+    },
+    {
+      "bytes": 3555,
+      "dest": "keystone_health_beta/src/keystone_beta/buffered_journal.py",
+      "label": "keystone_health_beta",
+      "sha256": "b20d075e8bfeaf5a0f2a12be974b997f5bd33ef2c23bbc804ac7da54ff6baeb6"
+    },
+    {
+      "bytes": 12447,
+      "dest": "keystone_health_beta/src/keystone_beta/cli.py",
+      "label": "keystone_health_beta",
+      "sha256": "7827ad22c40a0fdb687a6c8b115194b66b6e7291f8322dd5e51aac667774cb0d"
+    },
+    {
+      "bytes": 5529,
+      "dest": "keystone_health_beta/src/keystone_beta/deadlines.py",
+      "label": "keystone_health_beta",
+      "sha256": "26b50bc3a86b1548fba767df4c7a86d8843a86fd294524ceb618d730bbcbd907"
+    },
+    {
+      "bytes": 8819,
+      "dest": "keystone_health_beta/src/keystone_beta/ingest.py",
+      "label": "keystone_health_beta",
+      "sha256": "fd0d3a3bf7f19c9ed4ddc9c917ab02ecb24e5dd10a76f16d991fc29528f08609"
+    },
+    {
+      "bytes": 2138,
+      "dest": "keystone_health_beta/src/keystone_beta/ledger.py",
+      "label": "keystone_health_beta",
+      "sha256": "f4bd94982fd1927454795d0224913bc70ac4c51a2388f7b0c62779b2e8651934"
+    },
+    {
+      "bytes": 7045,
+      "dest": "keystone_health_beta/src/keystone_beta/ncci.py",
+      "label": "keystone_health_beta",
+      "sha256": "627c47bc98d3ed1264d13ee11360453b52ef673092efaa2e6b030b8fe79e3a13"
+    },
+    {
+      "bytes": 5744,
+      "dest": "keystone_health_beta/src/keystone_beta/report.py",
+      "label": "keystone_health_beta",
+      "sha256": "fe04b6954d7b77d7fc10abb5a1ef6af0fd1d1d0d5a45ee889bf7cac5477fe1be"
+    },
+    {
+      "bytes": 2373,
+      "dest": "keystone_health_beta/src/keystone_beta/scrubber.py",
+      "label": "keystone_health_beta",
+      "sha256": "7342efac0a05fcad843427cb14f1a24bd9bce7bfce9c5f71c5a7bec6b5d552cd"
+    },
+    {
+      "bytes": 11373,
+      "dest": "keystone_health_beta/src/keystone_beta/tui.py",
+      "label": "keystone_health_beta",
+      "sha256": "edda593626de574e177066bcddce948b9a9cae373e2309ea1139a522825f7655"
+    },
+    {
+      "bytes": 3809,
+      "dest": "keystone_health_beta/src/telemetry_guard.py",
+      "label": "keystone_health_beta",
+      "sha256": "5df54205b604e341e0f8e89e424dcd3b3c85f8ecf0a0aaf12c85689bfdd1c089"
+    },
+    {
+      "bytes": 3865,
+      "dest": "keystone_health_beta/tests/test_audit_journal_contract.py",
+      "label": "keystone_health_beta",
+      "sha256": "34b584d1a8ae6e4f76e66ad13b69bf749125d47d9fc620bd98763bf61b40e937"
+    },
+    {
+      "bytes": 6742,
+      "dest": "keystone_health_beta/tests/test_auditor_edge_cases.py",
+      "label": "keystone_health_beta",
+      "sha256": "9f3f8b4aed278a279a382a0481e7ebdf480c8c319e13c822f2f2e2a6b952884e"
+    },
+    {
+      "bytes": 2126,
+      "dest": "keystone_health_beta/tests/test_auditor_eval.py",
+      "label": "keystone_health_beta",
+      "sha256": "2e6e311f4f0afce9005f9b81b5772a6f1861f453134d9c89ec753a3edee1d655"
+    },
+    {
+      "bytes": 12891,
+      "dest": "keystone_health_beta/tests/test_beta_edge_cases.py",
+      "label": "keystone_health_beta",
+      "sha256": "cacecbe1c6ac888a86a1a66d5eaf20d276a2adb1fd879f015c8c7f944e2eb0c2"
+    },
+    {
+      "bytes": 1756,
+      "dest": "keystone_health_beta/tests/test_cli_audit_table_format.py",
+      "label": "keystone_health_beta",
+      "sha256": "94b1352d4cfb53e28a1ba61123267a3ac19b56c939b8c5e5e290ea800c780e2b"
+    },
+    {
+      "bytes": 1300,
+      "dest": "keystone_health_beta/tests/test_cli_missing_rate.py",
+      "label": "keystone_health_beta",
+      "sha256": "16676c4bc61eb84eb0adf83c21aaaa7c045152178c4689d8e146a51051420771"
+    },
+    {
+      "bytes": 8715,
+      "dest": "keystone_health_beta/tests/test_keystone_beta.py",
+      "label": "keystone_health_beta",
+      "sha256": "74487be30996d64b5e11786a071dabec2d3a146a8adee9bd6e2d442895a13f7d"
+    },
+    {
+      "bytes": 6560,
+      "dest": "keystone_health_beta/tests/test_kh_triage_script.py",
+      "label": "keystone_health_beta",
+      "sha256": "c84f667aaa7fa062b9f9839d8c283c49b4e1fce5b9bb73acff6ae4a9b4219494"
+    },
+    {
+      "bytes": 1295,
+      "dest": "keystone_health_beta/tests/test_rates_loader.py",
+      "label": "keystone_health_beta",
+      "sha256": "657d8ab2afcb068d8c26bc7ff039b2d0cbc14b9ef0e672cacc24a7bb310f1964"
+    },
+    {
+      "bytes": 1569,
+      "dest": "keystone_health_beta/tests/test_scrubber_journal_contract.py",
+      "label": "keystone_health_beta",
+      "sha256": "5068b62b568734644662b59e901bd6518c5b2aa0251ec4e6218e8c8d71605cab"
+    },
+    {
+      "bytes": 2688,
+      "dest": "keystone_health_beta/tests/test_telemetry_guard.py",
+      "label": "keystone_health_beta",
+      "sha256": "e3fc9389296ecc716ca515062dd3a7b5378f3c458904d9e688dfdc222ee33ddf"
+    },
+    {
+      "bytes": 2528,
+      "dest": "keystone_health_beta/tools/bump_version.py",
+      "label": "keystone_health_beta",
+      "sha256": "1ebbb72a74482fb4cb3ec08b1b9097ac92afbcd78400b1f6d19d65836c923cab"
+    },
+    {
+      "bytes": 8116,
+      "dest": "keystone_health_beta/tools/generate_changelog.py",
+      "label": "keystone_health_beta",
+      "sha256": "eacdbc6b6d4692eca976190c1a3cc16af4a030142e084f83efb4fab0303fa2b6"
+    },
+    {
+      "bytes": 1697,
+      "dest": "keystone_health_beta/tools/patch_rates_loader.py",
+      "label": "keystone_health_beta",
+      "sha256": "98a7d4fbf2ffdf7db175b5dfe24a8bc81623586b785469434d71bfd8c0c39c8b"
+    },
+    {
+      "bytes": 3793,
+      "dest": "keystone_health_beta/verify_and_package.sh",
+      "label": "keystone_health_beta",
+      "sha256": "396ed01f1ff4ab86234998f9cc1283b770259f5d1b2fbcb1a41dfb7abaedf250"
+    },
+    {
+      "bytes": 2598,
+      "dest": "Keystone_Health_termux/forms/README.txt",
+      "label": "Keystone_Health_termux",
+      "sha256": "e98123b1258fcb1cd8d362ce8c4cfcb1b8e4fd79eb650aafbfaebce57745f102"
+    },
+    {
+      "bytes": 69036,
+      "dest": "Keystone_Health_termux/forms/build_keystone_forms.py",
+      "label": "Keystone_Health_termux",
+      "sha256": "fc44675964c0c5b17d1977e46961d43ad3df9d82c8251b71c71a4abe8eb2810a"
+    },
+    {
+      "bytes": 16370,
+      "dest": "Keystone_Health_termux/forms/kh_forms_check.py",
+      "label": "Keystone_Health_termux",
+      "sha256": "12e606b640b7ce9d95799c1bed33b562cf730e48ea3b93be33e80bc735d97b04"
+    },
+    {
+      "bytes": 69400,
+      "dest": "keystone_forms_kit/build_keystone_forms.py",
+      "label": "keystone_forms_kit",
+      "sha256": "0a723727a4de441854ae447e46ea0497c2176b5e396b4d8edd7daffc94be88df"
+    },
+    {
+      "bytes": 5959,
+      "dest": "keystone_health_beta/scripts/kh_release_gate.sh",
+      "label": "keystone_health_beta",
+      "sha256": "6bfc16830dd3ebdbf1fb0850c5920a4fbcc6b7fb7f867b501881c62bb76634a3"
+    }
+  ],
+  "held": [],
+  "sources": {
+    "Keystone_Health_termux": {
+      "dirty": true,
+      "head": "135f057",
+      "origin": "git@github.com:bilbywilby/keystone-health.git"
+    },
+    "keystone_forms_kit": {
+      "dirty": true,
+      "head": "c0c73cb",
+      "origin": "git@github.com:bilbywilby/keystone_forms_kit.git"
+    },
+    "keystone_health_beta": {
+      "dirty": true,
+      "head": "ef24f8e",
+      "origin": "git@github.com:bilbywilby/keystone_health_beta.git"
+    }
+  },
+  "stamp": "20261208_145538"
+}

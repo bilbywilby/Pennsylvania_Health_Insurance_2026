@@ -1,0 +1,1 @@
+case_id,line_no,date_of_service,cpt_hcpcs,modifier,revenue_code,units,description,place_of_service,provider_npi,billed_charge,eob_allowed,eob_plan_paid,eob_patient_resp,provider_patient_bill,bill_minus_eob,duplicate_line,possible_unbundling,oon_at_in_network_facility,emergency_service,flag_for_dispute,notes

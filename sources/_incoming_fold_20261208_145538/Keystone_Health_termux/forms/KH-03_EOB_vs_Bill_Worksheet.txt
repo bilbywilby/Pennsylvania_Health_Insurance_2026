@@ -1,0 +1,73 @@
+==============================================================================
+KH-03  EOB VS. BILL RECONCILIATION WORKSHEET
+==============================================================================
+Use when: Compare each provider bill with the insurer's EOB for the same
+    service, line by line.
+Keep: One worksheet per claim. Attach the EOB and the bill.
+
+Case ID: _____________________________________________________
+EOB claim number: ____________________________________________
+Provider: ____________________________________________________
+Date of service: _____________________________________________
+
+
+LINE COMPARISON
+---------------
+Line  | CPT /   | Billed  | EOB     | Plan    | EOB      | Provider | Bill
+      | HCPCS   | $       | allowed | paid $  | patient  | bill to  | minus
+      |         |         | $       |         | resp. $  | me $     | EOB $
+------+---------+---------+---------+---------+----------+----------+---------
+      |         |         |         |         |          |          |
+      |         |         |         |         |          |          |
+------+---------+---------+---------+---------+----------+----------+---------
+      |         |         |         |         |          |          |
+      |         |         |         |         |          |          |
+------+---------+---------+---------+---------+----------+----------+---------
+      |         |         |         |         |          |          |
+      |         |         |         |         |          |          |
+------+---------+---------+---------+---------+----------+----------+---------
+      |         |         |         |         |          |          |
+      |         |         |         |         |          |          |
+------+---------+---------+---------+---------+----------+----------+---------
+      |         |         |         |         |          |          |
+      |         |         |         |         |          |          |
+------+---------+---------+---------+---------+----------+----------+---------
+      |         |         |         |         |          |          |
+      |         |         |         |         |          |          |
+------+---------+---------+---------+---------+----------+----------+---------
+
+Total EOB patient responsibility $: __________________________
+Total provider bill to me $: _________________________________
+Total difference $: __________________________________________
+
+
+FLAGS (CHECK ALL THAT APPLY)
+----------------------------
+[ ] The provider's bill to me is higher than the EOB patient responsibility
+    (possible balance billing)
+[ ] The same CPT/HCPCS code appears twice on one date (possible duplicate; ask
+    the provider to explain)
+[ ] A service is billed separately that looks like part of another billed
+    service (ask the provider to explain; do not assume)
+[ ] An out-of-network provider appears on a visit to an in-network facility
+    (go to KH-07 and KH-08)
+[ ] Emergency care was processed as out-of-network (go to KH-07 and KH-08)
+[ ] Deductible or out-of-pocket totals on this EOB do not match earlier EOBs
+[ ] The claim was denied (go to KH-04)
+[ ] Service dates, provider or services do not match the care I received
+[ ] A collection notice arrived (go to KH-09; watch the 30-day clock)
+
+NOTE: This worksheet compares your own documents with each other. It does not
+      use Medicare fee-schedule benchmarks; those need a locality- and year-
+      specific lookup and are UNVERIFIED in this kit.
+
+
+NEXT STEP
+---------
+Action I will take: __________________________________________
+Form used: ___________________________________________________
+Date sent: ___________________________________________________
+
+------------------------------------------------------------------------------
+Keystone Health forms v1.0.0 | formset 2026-12-03 | Information, not legal
+advice. Check each citation against the primary source.

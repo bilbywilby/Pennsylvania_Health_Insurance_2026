@@ -1,0 +1,50 @@
+{
+  "handover_version": "1.1",
+  "generated_for": "Bilbywilby",
+  "generated_by": "Termux release gate handover sync",
+  "date": "2026-12-06",
+  "project": "keystone_health_beta",
+  "branch": {
+    "expected": "public-beta-20261206",
+    "observed_last_commit_branch": "feat/release-ci-and-playground",
+    "note": "Verified commits 883c79b, eed3de0, and 53244a8 (HEAD 53244a8) are on feat/release-ci-and-playground. Confirm whether to fast-forward/merge into public-beta-20261206 for public release."
+  },
+  "last_commit": {
+    "hash": "53244a8",
+    "message": "chore(release): regenerate MANIFEST.sha256",
+    "superseded_stale_ref": "fa2fdbb"
+  },
+  "status": {
+    "verify_and_package_sh": "PASS (clean-tree run verified; exit 0)",
+    "pytest_suite": "PASS (core and playground tests pass; 1 expected skip on sample_rates.json)",
+    "playground_harness": "RESOLVED (auditor unwraps {_provenance, rates} and playground tests pass)",
+    "manifest": "MANIFEST.sha256 regenerated (42 entries) and verified via sha256sum -c",
+    "release_tarball": "dist/keystone_health_beta-0.9.0b1.tar.gz"
+  },
+  "architecture": {
+    "auditor": "Unwraps {_provenance, rates} rate payloads via _rate_table while keeping flat rate maps supported",
+    "cli": "Class-based CLI with backward-compatible compatibility shims (e.g., write_jsonl_ledger in ledger.py)"
+  },
+  "resolved_items": [
+    "PG-1 resolved: auditor unwraps {_provenance, rates} files and test_jsonl_output.py isolates ledger and tests wrapped rates",
+    "GATE-1 resolved: ./verify_and_package.sh passes pytest, CLI smoke checks, permission hardening, manifest check, and tarball packaging",
+    "MAN-1 resolved: MANIFEST.sha256 (42 entries) generated, verified with sha256sum -c, and committed in 53244a8"
+  ],
+  "open_items": [
+    {
+      "id": "BR-1",
+      "priority": "medium",
+      "item": "Confirm target release branch (feat/release-ci-and-playground vs public-beta-20261206) and tag v0.9.0b1 if cutting a release"
+    }
+  ],
+  "next_steps": [
+    "Confirm target branch alignment (public-beta-20261206 vs feat/release-ci-and-playground)",
+    "Re-run ./verify_and_package.sh if any final branch merge or tag commit is added",
+    "Verify git status --short --branch shows a clean working tree in sync with origin"
+  ],
+  "verification_commands": {
+    "tests": "pytest -q",
+    "release_gate": "./verify_and_package.sh",
+    "manifest_check": "sha256sum -c MANIFEST.sha256"
+  }
+}

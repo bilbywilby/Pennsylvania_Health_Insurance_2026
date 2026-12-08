@@ -1,0 +1,76 @@
+==============================================================================
+KH-09  DEBT DISPUTE AND VALIDATION REQUEST (TO COLLECTOR)
+==============================================================================
+Use when: A collection agency contacted you about a medical bill.
+Deadline: Send this in writing inside the validation period. It ends 30 days
+    after you receive (or are assumed to receive) the validation notice. The
+    notice should print the end date (12 CFR 1006.34). Do not ignore it.
+Authority: Fair Debt Collection Practices Act, 15 U.S.C. 1692g; Regulation F,
+    12 CFR 1006.34 and 1006.38; Pennsylvania Fair Credit Extension Uniformity
+    Act, 73 P.S. 2270.1 et seq.
+Send: Certified mail, return receipt. Keep the receipt and a copy. Log it in
+    KH-11.
+
+DATES (FILL IN FIRST)
+---------------------
+Date I received the first notice: ____________________________
+Validation period end date on notice: ________________________
+Date I mailed this: __________________________________________
+
+NOTE: Page 2 is the letter. Mail page 2 only; keep page 1 in your folder.
+
+
+[Your name]
+[Street address]
+[City, PA ZIP]
+[Phone]  |  [Email]
+[Date]
+
+[Collection agency]
+[Address for disputes, from the validation notice]
+
+RE: Dispute of debt and request for validation
+
+Reference / account number: [NUMBER]
+Original creditor named: [NAME]
+Amount claimed: $[AMOUNT]
+
+To the Collections Department:
+
+I dispute this debt in writing [ ] in full [ ] in part (amount disputed:
+$[AMOUNT]) and ask for verification under 15 U.S.C. 1692g and 12 CFR 1006.34
+and 1006.38. Reason (check all that apply):
+
+[ ] I do not recognize this debt
+[ ] My insurance should have paid, or the amount is wrong
+[ ] The amount is more than my in-network cost sharing (No Surprises Act
+    protections may apply)
+[ ] I have not received an itemized bill from the provider
+[ ] Other: [EXPLANATION]
+
+Please send me: the name and address of the original creditor; an itemization
+of the debt (balance, interest, fees, payments and credits); and a copy of the
+provider's itemized bill showing dates of service and CPT/HCPCS codes. Please
+stop collection on the disputed amount until you have provided verification,
+and please do not report the debt to a credit bureau until then.
+
+Please communicate with me in writing only, at the address above.
+
+This letter is not an acknowledgment that the debt is valid and is not a
+promise to pay.
+
+Sincerely,
+
+Signature: ________________________________________  Date: ____________
+Printed name: ______________________________
+Phone / email: ______________________________
+
+NOTE: In Pennsylvania, a debt collector's violation of the federal law is also
+      a violation of the state Fair Credit Extension Uniformity Act (73 P.S.
+      2270.4(a)), and the state act also covers creditors. Problems can be
+      reported to the Pennsylvania Office of Attorney General
+      (attorneygeneral.gov) and the CFPB (consumerfinance.gov/complaint).
+
+------------------------------------------------------------------------------
+Keystone Health forms v1.0.0 | formset 2026-12-03 | Information, not legal
+advice. Check each citation against the primary source.

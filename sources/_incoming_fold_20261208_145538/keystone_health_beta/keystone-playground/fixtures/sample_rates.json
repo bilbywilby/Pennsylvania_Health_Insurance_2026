@@ -1,0 +1,8 @@
+{
+  "_provenance": {
+    "source": "Populate from official CMS Physician Fee Schedule (PFS) / PID PY2027 filings",
+    "status": "awaiting_verified_rate_table",
+    "notes": "Values must be numeric base rates (float/int) so Auditor.compute_fmv receives a scalar rather than a dict."
+  },
+  "rates": {}
+}

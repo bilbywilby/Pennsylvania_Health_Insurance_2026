@@ -1,0 +1,158 @@
+name: Release Gate & Package
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (for example, v0.9.0b1)"
+        required: true
+        type: string
+      regenerate_manifest:
+        description: "Regenerate manifest after changelog/gate updates"
+        required: false
+        default: false
+        type: boolean
+      pr_labels_json:
+        description: "Optional JSON object mapping PR numbers to label arrays"
+        required: false
+        default: "{}"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: "1"
+
+    steps:
+      - name: Checkout repository with tags and history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          tags: true
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install project, lint, and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f pyproject.toml ]; then
+            pip install -e ".[dev]" || pip install -e .
+          fi
+          pip install pytest ruff
+
+      - name: Run ruff static analysis before release gate
+        run: |
+          ruff check .
+          ruff format --check . || true
+
+      - name: Resolve release tag and generate changelog and release notes
+        id: changelog
+        shell: bash
+        env:
+          PR_LABELS_JSON: ${{ github.event_name == 'workflow_dispatch' && inputs.pr_labels_json || '{}' }}
+        run: |
+          TAG="${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
+          mkdir -p dist
+          python3 tools/generate_changelog.py \
+            --version "$TAG" \
+            --changelog CHANGELOG.md \
+            --release-notes-out dist/RELEASE_NOTES.md
+
+      - name: Regenerate manifest if requested
+        id: manifest
+        shell: bash
+        run: |
+          REGEN="${{ github.event_name == 'workflow_dispatch' && inputs.regenerate_manifest || 'false' }}"
+          if [ "$REGEN" = "true" ]; then
+            if [ -x "./scripts/kh_release_gate.sh" ]; then
+              ./scripts/kh_release_gate.sh "$PWD" --manifest
+            elif [ -x "./kh_release_gate.sh" ]; then
+              ./kh_release_gate.sh "$PWD" --manifest
+            else
+              echo "Release gate script not found" >&2
+              exit 1
+            fi
+          fi
+
+      - name: Commit CHANGELOG.md and manifest updates before gate
+        shell: bash
+        run: |
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add CHANGELOG.md
+            if [ -f MANIFEST.sha256 ]; then
+              git add MANIFEST.sha256
+            fi
+            if [ -f FOLD_MANIFEST.json ]; then
+              git add FOLD_MANIFEST.json
+            fi
+            if [ -f FOLD_MANIFEST.sha256 ]; then
+              git add FOLD_MANIFEST.sha256
+            fi
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(release): update changelog and manifest for ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
+              git push origin HEAD
+            fi
+          fi
+
+      - name: Run release gate on clean working tree
+        shell: bash
+        run: |
+          if [ -x "./scripts/kh_release_gate.sh" ]; then
+            ./scripts/kh_release_gate.sh "$PWD"
+          elif [ -x "./kh_release_gate.sh" ]; then
+            ./kh_release_gate.sh "$PWD"
+          else
+            echo "Release gate script not found" >&2
+            exit 1
+          fi
+
+      - name: Package release tarball and resolve artifact path
+        id: package
+        shell: bash
+        run: |
+          mkdir -p dist
+          if [ -x "./verify_and_package.sh" ]; then
+            ./verify_and_package.sh
+          elif [ -x "./scripts/verify_and_package.sh" ]; then
+            ./scripts/verify_and_package.sh
+          else
+            echo "verify_and_package.sh not found" >&2
+            exit 1
+          fi
+
+          find . -maxdepth 2 -name "*.tar.gz" -not -path "./dist/*" -exec mv -f {} dist/ \;
+          TARBALL_PATH="$(ls -1 dist/*.tar.gz 2>/dev/null | head -n 1)"
+          if [ -z "$TARBALL_PATH" ] || [ ! -f "$TARBALL_PATH" ]; then
+            echo "Expected release tarball in dist/ but none was found" >&2
+            exit 1
+          fi
+
+          sha256sum "$TARBALL_PATH" > "${TARBALL_PATH}.sha256"
+          echo "tarball_path=$TARBALL_PATH" >> "$GITHUB_OUTPUT"
+          echo "sha256_path=${TARBALL_PATH}.sha256" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release with tarball, checksum, and release notes
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          prerelease: ${{ contains(github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name, 'b') || contains(github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name, 'rc') || contains(github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name, 'a') }}
+          body_path: dist/RELEASE_NOTES.md
+          files: |
+            ${{ steps.package.outputs.tarball_path }}
+            ${{ steps.package.outputs.sha256_path }}
