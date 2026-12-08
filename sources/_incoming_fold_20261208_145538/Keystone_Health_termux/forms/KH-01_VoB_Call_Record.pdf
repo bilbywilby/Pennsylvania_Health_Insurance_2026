@@ -1,0 +1,201 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R 10 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Title (KH-01 Verification of Benefits \(VoB\) Call Record) /Producer (build_keystone_forms.py 1.0.0) >>
+endobj
+7 0 obj
+<< /Length 5125 >>
+stream
+0.35 g BT /F2 8.0 Tf 54.00 758.00 Td (KEYSTONE HEALTH  |  Printable Forms) Tj ET 0 g
+0.35 g BT /F2 8.0 Tf 534.89 758.00 Td (KH-01) Tj ET 0 g
+0.60 w 54.00 752.00 m 558.00 752.00 l S
+0.40 g BT /F2 9.0 Tf 54.00 716.00 Td (KH-01) Tj ET 0 g
+BT /F2 17.0 Tf 54.00 691.00 Td (Verification of Benefits \(VoB\) Call Record) Tj ET
+1.40 w 54.00 685.00 m 558.00 685.00 l S
+0.25 g BT /F2 9.0 Tf 54.00 663.00 Td (Use when) Tj ET 0 g
+BT /F1 9.0 Tf 128.00 663.00 Td (Before non-emergency care, to confirm network status, coverage and your likely cost.) Tj ET
+0.25 g BT /F2 9.0 Tf 54.00 648.00 Td (Keep) Tj ET 0 g
+BT /F1 9.0 Tf 128.00 648.00 Td (A verbal answer is not a guarantee of payment. The reference number and a written follow-up are your) Tj ET
+BT /F1 9.0 Tf 128.00 636.00 Td (evidence.) Tj ET
+BT /F2 11.0 Tf 54.00 613.00 Td (1. Call details) Tj ET
+0.50 w 54.00 609.00 m 558.00 609.00 l S
+0.35 g BT /F1 7.5 Tf 54.00 593.00 Td (Date) Tj ET 0 g
+0.60 w 54.00 576.00 m 214.00 576.00 l S
+0.35 g BT /F1 7.5 Tf 226.00 593.00 Td (Time started) Tj ET 0 g
+0.60 w 226.00 576.00 m 386.00 576.00 l S
+0.35 g BT /F1 7.5 Tf 398.00 593.00 Td (Time ended) Tj ET 0 g
+0.60 w 398.00 576.00 m 558.00 576.00 l S
+0.35 g BT /F1 7.5 Tf 54.00 560.00 Td (Insurance company) Tj ET 0 g
+0.60 w 54.00 543.00 m 335.14 543.00 l S
+0.35 g BT /F1 7.5 Tf 347.14 560.00 Td (Number dialed) Tj ET 0 g
+0.60 w 347.14 543.00 m 558.00 543.00 l S
+0.35 g BT /F1 7.5 Tf 54.00 527.00 Td (Agent name or ID) Tj ET 0 g
+0.60 w 54.00 510.00 m 300.00 510.00 l S
+0.35 g BT /F1 7.5 Tf 312.00 527.00 Td (Call reference number) Tj ET 0 g
+0.60 w 312.00 510.00 m 558.00 510.00 l S
+0.70 w 54.00 490.60 8.00 8.00 re S
+BT /F1 9.5 Tf 68.00 491.60 Td (I asked whether the call is recorded and asked for a reference number) Tj ET
+0.70 w 54.00 475.20 8.00 8.00 re S
+BT /F1 9.5 Tf 68.00 476.20 Td (I asked for written confirmation of the answers below \(portal message, letter or email\)) Tj ET
+BT /F2 11.0 Tf 54.00 453.20 Td (2. The service) Tj ET
+0.50 w 54.00 449.20 m 558.00 449.20 l S
+0.35 g BT /F1 7.5 Tf 54.00 433.20 Td (Provider name) Tj ET 0 g
+0.60 w 54.00 416.20 m 382.00 416.20 l S
+0.35 g BT /F1 7.5 Tf 394.00 433.20 Td (Provider NPI) Tj ET 0 g
+0.60 w 394.00 416.20 m 558.00 416.20 l S
+0.35 g BT /F1 7.5 Tf 54.00 400.20 Td (Facility name) Tj ET 0 g
+0.60 w 54.00 383.20 m 382.00 383.20 l S
+0.35 g BT /F1 7.5 Tf 394.00 400.20 Td (Facility NPI) Tj ET 0 g
+0.60 w 394.00 383.20 m 558.00 383.20 l S
+0.35 g BT /F1 7.5 Tf 54.00 367.20 Td (CPT / HCPCS code\(s\)) Tj ET 0 g
+0.60 w 54.00 350.20 m 335.14 350.20 l S
+0.35 g BT /F1 7.5 Tf 347.14 367.20 Td (Diagnosis \(if known\)) Tj ET 0 g
+0.60 w 347.14 350.20 m 558.00 350.20 l S
+0.35 g BT /F1 7.5 Tf 54.00 334.20 Td (Planned date of service) Tj ET 0 g
+0.60 w 54.00 317.20 m 218.00 317.20 l S
+0.35 g BT /F1 7.5 Tf 230.00 334.20 Td (Setting \(office, outpatient, inpatient, ER\)) Tj ET 0 g
+0.60 w 230.00 317.20 m 558.00 317.20 l S
+BT /F2 11.0 Tf 54.00 291.20 Td (3. Questions to ask \(write each answer\)) Tj ET
+0.50 w 54.00 287.20 m 558.00 287.20 l S
+0.88 g 54.00 263.20 244.80 16.00 re f 0 g
+0.50 w 54.00 263.20 244.80 16.00 re S
+BT /F2 7.5 Tf 58.00 267.20 Td (Question) Tj ET
+0.88 g 298.80 263.20 144.00 16.00 re f 0 g
+0.50 w 298.80 263.20 144.00 16.00 re S
+BT /F2 7.5 Tf 302.80 267.20 Td (Answer) Tj ET
+0.88 g 442.80 263.20 115.20 16.00 re f 0 g
+0.50 w 442.80 263.20 115.20 16.00 re S
+BT /F2 7.5 Tf 446.80 267.20 Td (Notes) Tj ET
+0.50 w 54.00 233.20 244.80 30.00 re S
+BT /F1 8.5 Tf 58.00 249.00 Td (Is the provider in-network for my plan today? \(name, NPI\)) Tj ET
+0.50 w 298.80 233.20 144.00 30.00 re S
+0.50 w 442.80 233.20 115.20 30.00 re S
+0.50 w 54.00 203.20 244.80 30.00 re S
+BT /F1 8.5 Tf 58.00 219.00 Td (Is the facility in-network? \(name, NPI\)) Tj ET
+0.50 w 298.80 203.20 144.00 30.00 re S
+0.50 w 442.80 203.20 115.20 30.00 re S
+0.50 w 54.00 173.20 244.80 30.00 re S
+BT /F1 8.5 Tf 58.00 189.00 Td (Will anesthesia, pathology, radiology and assistants at this) Tj ET
+BT /F1 8.5 Tf 58.00 178.80 Td (facility be in-network? How do I confirm each?) Tj ET
+0.50 w 298.80 173.20 144.00 30.00 re S
+0.50 w 442.80 173.20 115.20 30.00 re S
+0.50 w 54.00 143.20 244.80 30.00 re S
+BT /F1 8.5 Tf 58.00 159.00 Td (Is each CPT/HCPCS code covered? Any limits \(visits,) Tj ET
+BT /F1 8.5 Tf 58.00 148.80 Td (frequency, site of care\)?) Tj ET
+0.50 w 298.80 143.20 144.00 30.00 re S
+0.50 w 442.80 143.20 115.20 30.00 re S
+0.50 w 54.00 113.20 244.80 30.00 re S
+BT /F1 8.5 Tf 58.00 129.00 Td (Is prior authorization or a referral required? Number and date) Tj ET
+BT /F1 8.5 Tf 58.00 118.80 Td (approved) Tj ET
+0.50 w 298.80 113.20 144.00 30.00 re S
+0.50 w 442.80 113.20 115.20 30.00 re S
+0.50 w 54.00 83.20 244.80 30.00 re S
+BT /F1 8.5 Tf 58.00 99.00 Td (Deductible remaining \(individual / family\)) Tj ET
+0.50 w 298.80 83.20 144.00 30.00 re S
+0.50 w 442.80 83.20 115.20 30.00 re S
+0.40 w 54.00 48.00 m 558.00 48.00 l S
+0.35 g BT /F1 7.0 Tf 54.00 37.00 Td (Keystone Health forms v1.0.0 | formset 2026-12-03 | Information, not legal advice. Check each citation against the primary source.) Tj ET 0 g
+0.35 g BT /F2 7.0 Tf 509.38 37.00 Td (KH-01  p.1 of 2) Tj ET 0 g
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 3274 >>
+stream
+0.35 g BT /F2 8.0 Tf 54.00 758.00 Td (KEYSTONE HEALTH  |  Printable Forms) Tj ET 0 g
+0.35 g BT /F2 8.0 Tf 534.89 758.00 Td (KH-01) Tj ET 0 g
+0.60 w 54.00 752.00 m 558.00 752.00 l S
+0.88 g 54.00 712.00 244.80 16.00 re f 0 g
+0.50 w 54.00 712.00 244.80 16.00 re S
+BT /F2 7.5 Tf 58.00 716.00 Td (Question) Tj ET
+0.88 g 298.80 712.00 144.00 16.00 re f 0 g
+0.50 w 298.80 712.00 144.00 16.00 re S
+BT /F2 7.5 Tf 302.80 716.00 Td (Answer) Tj ET
+0.88 g 442.80 712.00 115.20 16.00 re f 0 g
+0.50 w 442.80 712.00 115.20 16.00 re S
+BT /F2 7.5 Tf 446.80 716.00 Td (Notes) Tj ET
+0.50 w 54.00 682.00 244.80 30.00 re S
+BT /F1 8.5 Tf 58.00 697.80 Td (Out-of-pocket maximum remaining \(individual / family\)) Tj ET
+0.50 w 298.80 682.00 144.00 30.00 re S
+0.50 w 442.80 682.00 115.20 30.00 re S
+0.50 w 54.00 652.00 244.80 30.00 re S
+BT /F1 8.5 Tf 58.00 667.80 Td (Coinsurance % or copay for this service) Tj ET
+0.50 w 298.80 652.00 144.00 30.00 re S
+0.50 w 442.80 652.00 115.20 30.00 re S
+0.50 w 54.00 622.00 244.80 30.00 re S
+BT /F1 8.5 Tf 58.00 637.80 Td (Separate facility or outpatient fees? Who bills them?) Tj ET
+0.50 w 298.80 622.00 144.00 30.00 re S
+0.50 w 442.80 622.00 115.20 30.00 re S
+0.50 w 54.00 592.00 244.80 30.00 re S
+BT /F1 8.5 Tf 58.00 607.80 Td (Will you send written confirmation? Where and by when?) Tj ET
+0.50 w 298.80 592.00 144.00 30.00 re S
+0.50 w 442.80 592.00 115.20 30.00 re S
+BT /F2 11.0 Tf 54.00 564.00 Td (4. Planning estimate of your cost) Tj ET
+0.50 w 54.00 560.00 m 558.00 560.00 l S
+0.94 g 54.00 518.00 504.00 32.00 re f 0 g
+0.50 w 54.00 518.00 504.00 32.00 re S
+BT /F1 8.5 Tf 62.00 535.00 Td (Planning model only. Your EOB controls. Copays and plan-specific rules can change the result. Formula: let D = the lesser of A) Tj ET
+BT /F1 8.5 Tf 62.00 524.00 Td (and B. Cost = D + \(C x \(A - D\)\), capped at E.) Tj ET
+0.35 g BT /F1 7.5 Tf 54.00 502.00 Td (A. Allowed amount quoted $) Tj ET 0 g
+0.60 w 54.00 485.00 m 214.00 485.00 l S
+0.35 g BT /F1 7.5 Tf 226.00 502.00 Td (B. Deductible remaining $) Tj ET 0 g
+0.60 w 226.00 485.00 m 386.00 485.00 l S
+0.35 g BT /F1 7.5 Tf 398.00 502.00 Td (C. Coinsurance %) Tj ET 0 g
+0.60 w 398.00 485.00 m 558.00 485.00 l S
+0.35 g BT /F1 7.5 Tf 54.00 469.00 Td (D. Lesser of A and B $) Tj ET 0 g
+0.60 w 54.00 452.00 m 204.00 452.00 l S
+0.35 g BT /F1 7.5 Tf 216.00 469.00 Td (E. Out-of-pocket max remaining $) Tj ET 0 g
+0.60 w 216.00 452.00 m 366.00 452.00 l S
+0.35 g BT /F1 7.5 Tf 378.00 469.00 Td (Estimated cost \(capped at E\) $) Tj ET 0 g
+0.60 w 378.00 452.00 m 558.00 452.00 l S
+BT /F2 11.0 Tf 54.00 426.00 Td (5. Close-out) Tj ET
+0.50 w 54.00 422.00 m 558.00 422.00 l S
+0.70 w 54.00 402.60 8.00 8.00 re S
+BT /F1 9.5 Tf 68.00 403.60 Td (I wrote down the agent name or ID and the reference number) Tj ET
+0.70 w 54.00 387.20 8.00 8.00 re S
+BT /F1 9.5 Tf 68.00 388.20 Td (I followed up in writing with a summary of the answers) Tj ET
+0.70 w 54.00 371.80 8.00 8.00 re S
+BT /F1 9.5 Tf 68.00 372.80 Td (I entered this call in the KH-11 log) Tj ET
+0.40 w 54.00 48.00 m 558.00 48.00 l S
+0.35 g BT /F1 7.0 Tf 54.00 37.00 Td (Keystone Health forms v1.0.0 | formset 2026-12-03 | Information, not legal advice. Check each citation against the primary source.) Tj ET 0 g
+0.35 g BT /F2 7.0 Tf 509.38 37.00 Td (KH-01  p.2 of 2) Tj ET 0 g
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000000432 00000 n 
+0000000555 00000 n 
+0000005732 00000 n 
+0000005878 00000 n 
+0000009204 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R /Info 6 0 R >>
+startxref
+9351
+%%EOF

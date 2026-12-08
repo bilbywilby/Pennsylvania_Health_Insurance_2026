@@ -1,0 +1,61 @@
+==============================================================================
+KH-08  NO SURPRISES ACT REPROCESSING REQUEST (TO INSURER)
+==============================================================================
+Use when: Your insurer applied out-of-network cost sharing (or denied the
+    claim) for emergency care or for an out-of-network provider at an in-
+    network facility.
+Authority: No Surprises Act (Consolidated Appropriations Act, 2021, Division
+    BB, Title I). Cost sharing for these services must be no higher than in-
+    network and must count toward your in-network deductible and out-of-pocket
+    maximum (CMS).
+Send to: The claims or appeals address on your EOB. Send KH-07 to the provider
+    at the same time.
+
+[Your name]
+[Street address]
+[City, PA ZIP]
+[Phone]  |  [Email]
+[Date]
+
+[Insurance company]
+Attn: Claims / Appeals
+[Address]
+
+RE: Request to reprocess claim under the No Surprises Act
+
+Patient: [PATIENT NAME]    Member ID: [MEMBER ID]
+Claim number(s): [NUMBERS]
+Date(s) of service: [DATES]    Provider / facility: [NAMES]
+
+To the Claims Department:
+
+The claim above was processed with cost sharing of $[AMOUNT] [or: was denied].
+The services were [ ] emergency services [ ] non-emergency services by an out-
+of-network provider at an in-network facility. I believe the No Surprises Act
+applies.
+
+Please reprocess the claim applying in-network cost sharing, and count my
+payments toward my in-network deductible and out-of-pocket maximum. Please
+send me:
+
+[ ] A corrected EOB showing my cost-sharing amount
+[ ] How that amount was calculated, and whether the provider was treated as
+    in-network or out-of-network
+[ ] Confirmation that the provider has been paid or notified of the corrected
+    amount
+[ ] Confirmation that my deductible and out-of-pocket totals were updated
+[ ] The date by which you will respond
+
+[ ] Please also treat this letter as an internal appeal of any denial (see
+    KH-04 for what to attach).
+Sincerely,
+
+Signature: ________________________________________  Date: ____________
+Printed name: ______________________________
+Phone / email: ______________________________
+
+Enclosures: [EOB] [provider bill] [KH-07 letter, if sent]
+
+------------------------------------------------------------------------------
+Keystone Health forms v1.0.0 | formset 2026-12-03 | Information, not legal
+advice. Check each citation against the primary source.

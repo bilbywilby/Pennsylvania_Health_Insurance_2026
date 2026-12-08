@@ -1,0 +1,104 @@
+==============================================================================
+KH-10  PA INSURANCE DEPARTMENT COMPLAINT WORKSHEET
+==============================================================================
+Use when: You tried the plan or provider first and the problem is not fixed.
+Contact: PID Consumer Services 1-877-881-6388 (TTY/TDD 717-783-3898). Use
+    PID's current complaint form or online portal at
+    pa.gov/agencies/insurance; this worksheet organizes what you will need.
+NOTE: PID regulates state-regulated plans. For a self-funded employer plan,
+      contact the U.S. Department of Labor's Employee Benefits Security
+      Administration (dol.gov/ebsa). For balance billing, a federal complaint
+      route also exists (cms.gov/nosurprises).
+
+
+1. COMPLAINT TYPE
+-----------------
+[ ] Claim denial or delay
+[ ] Balance bill or surprise bill
+[ ] Network directory or network status was wrong
+[ ] Prior authorization problem
+[ ] Premium, rate or coverage change
+[ ] Other: [DESCRIBE]
+
+
+2. WHO AND WHAT
+---------------
+Your name: ___________________________________________________
+Phone: _______________________________________________________
+Email: _______________________________________________________
+
+Insurance company: ___________________________________________
+Plan name / type: ____________________________________________
+Member ID: ___________________________________________________
+
+Provider or facility: ________________________________________
+Date(s) of service: __________________________________________
+Amount in dispute $: _________________________________________
+
+Claim / reference numbers: ___________________________________
+What I want PID to help me get: ______________________________
+
+
+3. AUTHORITIES TO MENTION IF THEY FIT
+-------------------------------------
+[ ] Act 146 of 2022 (prior authorization and state external review)
+[ ] Article XXI of the Insurance Company Law of 1921 (40 P.S.
+    991.2101-991.2193): managed care accountability and disclosure
+[ ] No Surprises Act (balance billing; PID takes consumer complaints)
+
+
+4. WHAT HAPPENED
+----------------
+Dates, who you spoke to, what they said:
+
+______________________________________________________________________________
+
+______________________________________________________________________________
+
+______________________________________________________________________________
+
+______________________________________________________________________________
+
+______________________________________________________________________________
+
+______________________________________________________________________________
+
+
+5. STEPS ALREADY TAKEN
+----------------------
+Date        | What I did (call, appeal, letter)  | Result
+------------+------------------------------------+--------------------------
+            |                                    |
+            |                                    |
+------------+------------------------------------+--------------------------
+            |                                    |
+            |                                    |
+------------+------------------------------------+--------------------------
+            |                                    |
+            |                                    |
+------------+------------------------------------+--------------------------
+            |                                    |
+            |                                    |
+------------+------------------------------------+--------------------------
+            |                                    |
+            |                                    |
+------------+------------------------------------+--------------------------
+            |                                    |
+            |                                    |
+------------+------------------------------------+--------------------------
+
+
+6. ATTACH COPIES
+----------------
+[ ] Denial or decision letters
+[ ] EOBs and bills
+[ ] Call records (KH-01) and the KH-11 log
+[ ] Letters I sent and proof of delivery
+[ ] Doctor letters
+[ ] Other: [LIST]
+
+NOTE: Never send your only copy.
+
+------------------------------------------------------------------------------
+Keystone Health forms v1.0.0 | formset 2026-12-03 | Information, not legal
+advice. Check each citation against the primary source.
