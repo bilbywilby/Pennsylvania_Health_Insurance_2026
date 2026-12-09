@@ -44,9 +44,9 @@ def test_noncanonical_high_scalar_rejected():
 
 
 def test_noncanonical_y_rejected():
-    bad_pk = bytearray(RFC8032_T1_PUBLIC)
-    bad_pk[31] = 0xFF
-    assert not verify_pure(bytes(bad_pk), RFC8032_T1_SIGNATURE, b"")
+    # y == p is not < p: the only true non-canonical encoding
+    bad_pk = (2 ** 255 - 19).to_bytes(32, "little")
+    assert not verify_pure(bad_pk, RFC8032_T1_SIGNATURE, b"")
 
 
 @pytest.mark.parametrize(
