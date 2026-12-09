@@ -172,6 +172,23 @@ except ImportError:
     InvalidSignature = _CryptoInvalidSignature
 
 
+try:
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import (
+        Ed25519PrivateKey as _RealEd25519PrivateKey,
+        Ed25519PublicKey as _RealEd25519PublicKey,
+    )
+    from cryptography.exceptions import InvalidSignature as _RealInvalidSignature
+
+    Ed25519PrivateKey = _RealEd25519PrivateKey
+    Ed25519PublicKey = _RealEd25519PublicKey
+    InvalidSignature = _RealInvalidSignature
+except ImportError:  # pragma: no cover
+    if "_FallbackPrivateKey" in globals() and "_FallbackPublicKey" in globals():
+        Ed25519PrivateKey = _FallbackPrivateKey
+        Ed25519PublicKey = _FallbackPublicKey
+    if "_CryptoInvalidSignature" in globals():
+        InvalidSignature = _CryptoInvalidSignature
+
 def _sign_bundle(key_path: Path, bundle_path: Path) -> Path:
     raw = bundle_path.read_bytes()
     payload = json.loads(raw.decode("utf-8"))
@@ -179,14 +196,21 @@ def _sign_bundle(key_path: Path, bundle_path: Path) -> Path:
     if not isinstance(seq, int) or isinstance(seq, bool):
         raise ValueError("bundle requires integer 'sequence'")
     priv_bytes = base64.b64decode(key_path.read_text(encoding="utf-8").strip(), validate=True)
-    signer = Ed25519PrivateKey.from_private_bytes(priv_bytes)
+
+    priv_cls = globals().get("Ed25519PrivateKey")
+    if priv_cls is None:
+        priv_cls = globals().get("_FallbackPrivateKey")
+    if priv_cls is None or not hasattr(priv_cls, "from_private_bytes"):
+        raise RuntimeError("No Ed25519 private key signer available")
+
+    signer = priv_cls.from_private_bytes(priv_bytes)
     sig = signer.sign(raw)
-    signer.public_key().verify(sig, raw)
+    if hasattr(signer, "public_key") and callable(signer.public_key):
+        signer.public_key().verify(sig, raw)
+
     sig_path = bundle_path.with_suffix(".sig")
     sig_path.write_text(base64.b64encode(sig).decode("ascii") + "\n", encoding="utf-8")
     return sig_path
-
-
 def _verify_bundle(bundle_path: Path, sig_path: Path, pub_path: Path, min_sequence: int = 0) -> tuple[bool, str]:
     if verify_bundle_mod is not None and hasattr(verify_bundle_mod, "verify"):
         return verify_bundle_mod.verify(bundle_path, sig_path, pub_path, min_sequence=min_sequence)
