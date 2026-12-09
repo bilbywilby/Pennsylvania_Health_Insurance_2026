@@ -118,7 +118,7 @@ class BundleIntegrityChecker:
             return {
                 "ok": ok,
                 "status": "crypto_unavailable" if not ok else "hash_only_unverified",
-                "reason": "cryptography package not installed for Ed25519 verification",
+                "reason": "Ed25519 verification unavailable in crypto boundary",
                 "bundle_id": bundle_obj.get("bundle_id"),
                 "actual_hash": actual_hash,
                 "crypto_backend": "unavailable",

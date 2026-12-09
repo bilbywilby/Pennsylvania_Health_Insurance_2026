@@ -1337,7 +1337,7 @@ c515b3ffc6544a8ef803f672027a0daf8797395630440f49a1b190ddf8753d76  ./src/eob_reco
 6d427f3d8108b751a56e21ac671ebdc8f845332ac3db84bfa7da888514ed1c4d  ./src/rules_ns501r.py
 fed2facc11cfc104f4f07ee4e458e94562b6e7b109f68e7948a8bca49c5df78c  ./src/schema.py
 0001c7e7625e2f44dd1584c8d06cd14eb9248d85d2d42f852fed1286d0af15d3  ./src/sol_rule.py
-f5828e128f8d3f1e441afdf16b5cc5ec07f414f891cc5b90cdeeb390e0a6d7ae  ./src/state_processors.py
+d197187072711bbf88f378c995e94f5f50443ad87d38d8578dcefaef9f894724  ./src/state_processors.py
 6f230cc446e06cca77403ed027a60e8d9964b6951f612f34f8660fac41d84867  ./templates/501(r) FAP Demand Letter.md
 6ce8eec7f468ec0ced141023080f5afc6ce690173de2d3f6d8eb9932d42b660d  ./templates/Act 146 External Review Demand (Post-Insurer Appeal Denial).md
 f50456e4c392c3154209ca098bc441606f58004253b15e6006dc65502dc0f491  ./templates/CMS Complaint Narrative (Self-Funded ERISA Plans).md
