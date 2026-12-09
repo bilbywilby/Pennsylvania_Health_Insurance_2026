@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "claim_id": "CLM-NSA-0002",
+  "claim_type": "eob",
+  "patient": {
+    "name": "Synthetic Patient Beta",
+    "dob": "1975-11-03",
+    "ssn": "000-00-0002",
+    "mrn": "MRN-BETA-002",
+    "member_id": "MEM-BETA-002",
+    "street": "200 Sample Street",
+    "city": "Pittsburgh",
+    "state": "PA",
+    "postal_code": "15222",
+    "phone": "412-555-0102",
+    "email": "beta@example.invalid"
+  },
+  "source_claim_number": "PAYER-CLM-90002",
+  "service_date": "2025-07-04",
+  "statement_date": "2025-08-01",
+  "first_billing_date": "2025-08-01",
+  "payer_name": "Example Health Plan",
+  "plan_name": "EPO Select",
+  "plan_type": "commercial_fully_insured",
+  "provider_name": "Out-of-Network Emergency Physicians",
+  "provider_npi": "1234567893",
+  "facility_name": "Example In-Network Hospital",
+  "facility_npi": "1234567893",
+  "facility_network": "in_network",
+  "provider_network": "out_of_network",
+  "emergency": true,
+  "self_pay": false,
+  "billing": {
+    "total_charge": "18500.00",
+    "allowed_amount": "9000.00",
+    "insurance_paid": "7500.00",
+    "patient_responsibility": "3500.00",
+    "in_network_cost_sharing": "1500.00",
+    "balance_billed": "9500.00",
+    "qpa": "9000.00"
+  },
+  "lines": [
+    {
+      "cpt_code": "99285",
+      "description": "Emergency department visit, high complexity",
+      "modifiers": [],
+      "units": "1",
+      "charge": "18500.00",
+      "allowed": "9000.00",
+      "qpa": "9000.00",
+      "patient_responsibility": "3500.00",
+      "in_network_cost_sharing": "1500.00"
+    }
+  ],
+  "collection": {
+    "collector_type": "none",
+    "first_contact_at": null,
+    "last_activity_date": null,
+    "validation_notice_sent_at": null,
+    "validation_notice_compliant": null,
+    "cease_request_date": null,
+    "contacts_last_7_days": null,
+    "contact_timestamps": []
+  },
+  "sol": {
+    "contract_date": null,
+    "breach_date": "2025-08-01",
+    "accrual_date": "2025-08-01",
+    "tolling_events": [],
+    "revival_events": []
+  },
+  "financial_assistance": {
+    "nonprofit_hospital": false,
+    "fap_available": null,
+    "fap_screening_date": null,
+    "fap_application_date": null,
+    "fap_determination_date": null,
+    "eca_notice_date": null,
+    "eca_start_date": null,
+    "eca_type": null
+  },
+  "pricing": {
+    "benchmark_vintage": "2025-Q3",
+    "conversion_factor": null,
+    "locality_id": "PA-PITTSBURGH"
+  }
+}

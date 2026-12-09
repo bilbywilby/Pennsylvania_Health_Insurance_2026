@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "claim_id": "CLM-SOL-0001",
+  "claim_type": "collection_letter",
+  "patient": {
+    "name": "Synthetic Patient Alpha",
+    "dob": "1980-04-12",
+    "ssn": "000-00-0001",
+    "mrn": "MRN-ALPHA-001",
+    "member_id": "MEM-ALPHA-001",
+    "street": "100 Example Avenue",
+    "city": "Harrisburg",
+    "state": "PA",
+    "postal_code": "17101",
+    "phone": "717-555-0101",
+    "email": "alpha@example.invalid"
+  },
+  "source_claim_number": "PAYER-CLM-90001",
+  "service_date": "2020-01-15",
+  "statement_date": "2020-02-01",
+  "first_billing_date": "2020-02-01",
+  "payer_name": "Example Health Plan",
+  "plan_name": "PPO Plus",
+  "plan_type": "commercial_fully_insured",
+  "provider_name": "Example Medical Group",
+  "provider_npi": "1234567893",
+  "facility_name": "Example Community Hospital",
+  "facility_npi": "1234567893",
+  "facility_network": "in_network",
+  "provider_network": "in_network",
+  "emergency": false,
+  "self_pay": false,
+  "billing": {
+    "total_charge": "2450.00",
+    "allowed_amount": "1800.00",
+    "insurance_paid": "1400.00",
+    "patient_responsibility": "400.00",
+    "in_network_cost_sharing": "400.00",
+    "balance_billed": "650.00",
+    "qpa": null
+  },
+  "lines": [
+    {
+      "cpt_code": "99213",
+      "description": "Office visit, established patient",
+      "modifiers": [],
+      "units": "1",
+      "charge": "250.00",
+      "allowed": "180.00",
+      "qpa": null,
+      "patient_responsibility": "40.00",
+      "in_network_cost_sharing": "40.00"
+    },
+    {
+      "cpt_code": "93000",
+      "description": "Electrocardiogram, routine with interpretation",
+      "modifiers": [],
+      "units": "1",
+      "charge": "2200.00",
+      "allowed": "1620.00",
+      "qpa": null,
+      "patient_responsibility": "360.00",
+      "in_network_cost_sharing": "360.00"
+    }
+  ],
+  "collection": {
+    "collector_type": "third_party",
+    "first_contact_at": "2026-01-05T15:30:00Z",
+    "last_activity_date": "2026-02-01",
+    "validation_notice_sent_at": "2026-01-06T09:00:00Z",
+    "validation_notice_compliant": false,
+    "cease_request_date": null,
+    "contacts_last_7_days": 8,
+    "contact_timestamps": [
+      "2026-01-05T15:30:00Z",
+      "2026-01-06T15:30:00Z",
+      "2026-01-07T15:30:00Z"
+    ]
+  },
+  "sol": {
+    "contract_date": "2020-01-15",
+    "breach_date": "2020-02-01",
+    "accrual_date": "2020-02-01",
+    "tolling_events": [],
+    "revival_events": []
+  },
+  "financial_assistance": {
+    "nonprofit_hospital": false,
+    "fap_available": null,
+    "fap_screening_date": null,
+    "fap_application_date": null,
+    "fap_determination_date": null,
+    "eca_notice_date": null,
+    "eca_start_date": null,
+    "eca_type": null
+  },
+  "pricing": {
+    "benchmark_vintage": null,
+    "conversion_factor": null,
+    "locality_id": null
+  }
+}
