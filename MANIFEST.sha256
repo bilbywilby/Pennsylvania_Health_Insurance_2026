@@ -79,6 +79,7 @@ ef60ebe6d100eec5d23426818024b0e232481fbf2574c84b3c4670fac0874bd2  ./app/src/test
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./backups/.gitkeep
 8faf889c2018567124704f3253f122e5ba0a7d72985e1607d2f13abf86188fbe  ./build.gradle
 522a5a4d2caf2a7522c0a54c341563c5f3be92584d040e4300d7119558280d12  ./build/reports/problems/problems-report.html
+bdbfa947c94c0745eec9803599479f04835688b5c22f288a4994a913b90eb016  ./citation_hit_finder.sh
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./conftest.py
 1056261bd303ba927ff1cc792232caff0aeedb7d5050fb984c17719b97efef09  ./data/debts.json
 f5932bbcbfb3d5e839b86ad6f3a3449aea99eaa531c091ca989ce520c4071c1c  ./deploy_src03.sh
@@ -145,6 +146,7 @@ f4cc0aeed5bcf2acaaf0121e1055bc1e84c00911fe293d0d031ba399210dde7c  ./folded_scrip
 a5a5c199ba02189ae8c46a334223371a20599d9c298ef65e7540ede4a3f72d59  ./gradlew
 f17917f8dbe61182b149273ee78090fec1197442c3f38276af907bfa5190db16  ./gradlew.bat
 bdd135a5ac5d88551d52fe8f84e8ce1b4701a29813fd00db972f2299636016b7  ./no_surprises_dispute_tracker.csv
+098a0824d6afbbe14ba9dd7b725a1d8b6db031b0732c6696d8ebc117a8c64cbe  ./notes_citation_corrections_20261209.txt
 1ec514d738b2c9ffbed89fd128ecabb030b68cd4e212431a6549fc74c25f8a0c  ./notes_run_log_and_statutes_20261209.txt
 3e2e1ef3678452eeb6f1bb74db0b218796ef65164526ee83cfe40e775f688b29  ./pytest.ini
 a4f49a4a79e22e1419ea2e9c372dcb7a14e5933899963a82eb29c58bd28db0ae  ./quarantine_from_trp/src_trp/audit_engine.py
@@ -1342,7 +1344,7 @@ e743cb715a95058d0df52809bb925224196e7f3b008b13bead45f818969ab0e4  ./src/audit_en
 c515b3ffc6544a8ef803f672027a0daf8797395630440f49a1b190ddf8753d76  ./src/eob_reconciler.py
 564f02f10ece6bb87bd8e1be3a6e3d99a3e79de816395c667095c5ef53f22bf3  ./src/intake.py
 8195dec31a5a13273d67fab47e328e7dd8d68e76c16632fb93335b7e50f8f199  ./src/plugin_loader.py
-df430f843ccb0cc8677612ac63b9a4f88f700b5e8ad83b28931bff0d873accbf  ./src/response_generator.py
+4d110d3fa2f38ece44a1cf1f31125cab0a1d5701c929b5eac41fbb8487be2d2f  ./src/response_generator.py
 29cd6d47f8f5300cc4294c3902e0d153b710723d9fc70dbc7978fd05cd5bdda0  ./src/rules_ns501r.py
 fed2facc11cfc104f4f07ee4e458e94562b6e7b109f68e7948a8bca49c5df78c  ./src/schema.py
 0001c7e7625e2f44dd1584c8d06cd14eb9248d85d2d42f852fed1286d0af15d3  ./src/sol_rule.py
@@ -1359,7 +1361,7 @@ d80fc5f4e3cc520bb837c7664553add801a186e342e93fd94034a12eaa240f2e  ./templates/Di
 c5dd24a991dbdda4b6da2b3541cb093304e68ff6a144d8f0da80e51b3fac1718  ./templates/PID Complaint Narrative (Fully Insured Plans with Act 146 External-Review Hook).md
 211792496dc890146adfe2e8395e24a71e6401d4b86f5d3ae7f81963cecd3985  ./templates/Provider Escalation & Administrative Hold Demand (Post-Rejection).md
 f87f2dc1a67f7484aad475850032688737d15a93f67f43680cc77a7ae4eedb39  ./templates/REQUEST FOR FINANCIAL ASSISTANCE POLICY & APPLICATION (IRS § 501(r)).md
-f4380bf0137d7eb8467f122b6faabd3f947dc4bf93855c60d3250ccceacf26e8  ./templates/Standardized Act 252 & No Surprises Act Notice of Statutory Dispute and Demand for Complete Rescission.txt
+86b3aae29cec00c4e1ff0d6d433015a64298b2c584c38488b1ec93cb247e53d6  ./templates/Standardized Act 252 & No Surprises Act Notice of Statutory Dispute and Demand for Complete Rescission.txt
 d99d53bc060775047a826c138bf2514f208437f19c80c222729510202fcbb42d  ./templates/template_dispute_letter
 e33c847a1e321da22cce4d1ae510b7863161df065a36f39fb4221a0ac7d27f69  ./tests/conftest.py
 b80ded084412006ac83c29a24e3203ec64055ccd801c8c0ac3415b3372c8f20f  ./tests/fixtures/golden/claims.jsonl
