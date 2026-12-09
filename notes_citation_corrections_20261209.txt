@@ -1,0 +1,62 @@
+NOTES — pasted-content-2026-12-09T07-18-26.txt (second-pass audit that CORRECTS
+notes_pa_statute_verified_20261209.txt; claims below are as stated by the source,
+checked "against official and primary sources" — none re-verified independently here)
+
+CITES TO FIX BEFORE ANY USE (corrections to the prior roster)
+1. 45 C.F.R. 149.30 IS WRONG in the prior roster: it is the DEFINITIONS section, not
+   an emergency-services rule. Operative No Surprises Act regs are:
+   - 149.410 — provider balance-billing prohibition
+   - 149.420 — cost-sharing prohibitions
+   - 149.510 — independent dispute resolution (IDR) process
+   - 149.610 — uninsured/self-pay Good Faith Estimate rules
+   Any template, app screen, or audit guide still citing 149.30 as substantive must
+   be repointed to these four.
+2. 34 Pa. Code 127.21 -> 127.211 (the balance-billing prohibition). The EOB half of
+   the old row was right: 127.209 covers the EOB mandatory notice. Source's guess at
+   propagation: a law-firm article uses the "127.21" typo form. One-character drift —
+   exactly the class of error the exact-string patch guards exist to prevent.
+3. "10% interest penalty" understated/wrong as stated: correct rule is 10% PER ANNUM
+   counted from the day after the due date, with no interest owed under $2. This
+   changes any interest math in the reconciler: it is a rate applied over elapsed
+   days (per-annum proration), not a flat +10% add-on; the $2 floor is a threshold,
+   not a waiver of a larger amount. Confirm date-of-payment treatment before coding.
+4. 40 Pa.C.S. 3803 (Act 146 of 2016, 24 months) is REAL but its scope is narrower
+   than the roster implied: it limits INSURER CLAWBACKS AGAINST PROVIDERS, so it
+   helps a patient only INDIRECTLY. Do not present it as a direct patient right in
+   dispute letters.
+
+CONFIRMED AS WRITTEN (no changes needed)
+- Act 42 of 2019: 40 Pa.C.S. chs. 93 and 95 (Pennie / reinsurance).
+- 28 Pa. Code 103.22(b)(18)-(19): itemized-bill explanation + financial counseling.
+- 31 Pa. Code 154.18: 30-day interest payment, $2 floor.
+
+BLOCKLIST-TABLE PROBLEMS (the second-pass critique of the category-only check table)
+- Stronger finding the table missed: the claimed "Fiscal Code amendment" in the 250s
+  slot cannot be a 2023 PA act AT ALL — the 2023 Fiscal Code omnibus was Act 34, and
+  2023 acts ran only to about Act 50 (signed Dec. 14). The act number itself is
+  impossible, a stronger disproof than "didn't find it in the index".
+- Table also erred citing "Act 42 (P.L. 294)" in its 2023 list — that is the 2019 act.
+- The 23-04-series notice is REAL (Medicare Supplement guaranteed issue, Apr 22,
+  2023) and off-topic rather than fabricated. Gate consequence: the literal token
+  will FALSE-POSITIVE on legitimate Medicare Supplement content; the citation gate
+  needs a scoping rule (only flag as medical-billing authority), not just the token.
+- Not verified by the second pass either: SB/HB entry descriptions, hyphenated
+  section-number entries. Still category-only in these notes per the hygiene rule.
+
+EXPLICITLY NOT RE-CHECKED — DO NOT LABEL VERIFIED YET
+42 Pa.C.S. 5525; 73 P.S. 2270.4; 55 Pa. Code 1101.x; the 501(r) 240-day FAP window
+and 30-day pre-ECA notice figures; Insurance Company Law Art. XXI 2116/2117/2136.
+These stay "candidate, unverified" in the roster exactly like the empty rates table.
+
+LOCATOR (bundled in citation_hit_finder.sh): read-only grep across the four live
+repos for the two malformed numbers and the interest phrase ('149\.30',
+'127\.21([^0-9]|$)', '10 ?% (interest )?penalty'), excluding .git/.venv-ci/
+node_modules. Text only — the forms kit's PDFs have .txt twins, so the grep still
+covers them. Workflow: paste hits back, then write the patch from the ACTUAL lines
+(observed-text-first, mirroring the exact-string patch discipline the Ed25519
+boundary used after its two "expected text not found" skips).
+
+IMPACT ON SHIPPED ARTIFACTS: none of these numbers are shipped in the APK yet (only
+the empty-until-verified assets), so the corrections land in documentation/templates
+and any future statutes_lookup payload before it can misstate law to a user.
+No tracked-change markers present in this file.

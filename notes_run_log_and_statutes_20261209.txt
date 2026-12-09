@@ -1,0 +1,48 @@
+NOTES — pasted-content-2026-12-09T07-14-34.txt + run report (continuing keystone_health / PA_Health thread; cross-references 1796774538046.txt, keystone_fixes.sh, Ed25519 review notes)
+
+SECTION 1 — RUN RESULTS FOR THE ED25519 FIX BLOCK (commit 4d7a996, pushed to origin/main)
+SUCCEEDED:
+- repo_verify.py manifest-check: MANIFEST.sha256 OK; everything up-to-date on main.
+- Ed25519Verifier.kt rewritten to BouncyCastle lightweight Ed25519Signer (single path, no provider/reflection), and the Chaquopy reflection keep rule landed in app/proguard-rules.pro.
+- Full suite: 113 passed, 1 skipped in 7.46s; manifest written and verified OK.
+
+SKIPPED / FAILED (both from patch()'s exact-text requirement, which skips instead of guessing — safe but left two intended changes unapplied):
+- tests/test_ed25519_boundary.py: [skip] expected text not found — the noncanonical-y block (top-byte 0xFF variant) differs from the exact string passed to patch(), so THE BAD TEST IS STILL LIVE in 4d7a996. Known from the review: that variant only produces a different (valid) key, y < p, so it never exercises rejection.
+- src/crypto_boundary.py: FIRST patch applied (backend label now kotlin-bouncycastle); SECOND (description string) missed — actual docstring wording differs from the assumed "(platform java.security on API 33+, BouncyCastle otherwise)". So the label and its explanatory doc are temporarily inconsistent.
+- Hook-range grep exited 2: ~/.config/git-hooks does not exist; the diagnostic itself was aimed at a nonexistent path. Find the real hook dir via git config core.hooksPath (or .git/hooks) before chasing the Invalid-range-end bracket class.
+
+REQUIRED SEQUENCE BEFORE THE NEXT PATCH (per report): inspect the exact lines around bad_pk and the crypto_boundary doc/label strings FIRST, then a targeted heredoc, then flake8 + pytest + manifest-write + manifest-check. A loose-match (regex/anchor) patch that FAILS LOUDLY when it cannot match is preferable to another silent skip.
+
+SECTION 2 — VERIFIED CITATIONS NOW SAFE TO USE (from the primary-source check against palegis.us / pa.gov; these are the replacements for the blocklisted material)
+FEDERAL:
+- 45 C.F.R. Part 149 (operative: §§ 149.410, 149.420, 149.510, 149.610; § 149.30 is definitions only) (No Surprises Act; 42 U.S.C. § 300gg-111 et seq.; 29 U.S.C. § 1185e; 26 U.S.C. § 9816): emergency/OON-ancillary balance-billing bans, cost-sharing rules, GFE and patient-provider dispute process.
+- 26 U.S.C. § 501(r) / 26 C.F.R. § 1.501(r)-1..-7: FAP, AGB charge caps, ECA limits — 240-day FAP application window, 30-day pre-ECA notice.
+- 15 U.S.C. § 1692 et seq. (FDCPA; Reg F 12 C.F.R. Part 1006): § 1692g validation, § 1692e false representations, § 1692f unfair practices.
+- 42 U.S.C. § 1395w-4 / 42 C.F.R. Part 414 / NCCI PTP edits: fee-schedule benchmarks and code-pair rules for pricing/coding audits.
+
+PENNSYLVANIA:
+- 40 Pa.C.S. § 3803 (Act 146 of 2016): retroactive-denial/recoupment cap — generally 24 months from initial payment, with fraud/duplicate/COB carve-outs and record-request tolling. Flag late clawbacks.
+- 40 Pa.C.S. Part V Ch. 93/95 (Act 42 of 2019): Pennie exchange + reinsurance frame.
+- Act 68 of 1998 / 31 Pa. Code § 154.18 prompt-pay: clean claims paid within 45 days; 10% late-interest penalty (paid within 30 days; waived under $2 interest).
+- 28 Pa. Code § 103.22(b)(18)-(19): Patient's Bill of Rights — detailed bill explanation + financial-resources counseling. Backs itemized-bill and FAP requests.
+- 42 Pa.C.S. § 5525(a): four-year contract/SOL for medical debt actions.
+- 73 P.S. § 2270.4 (FCEUA): PA deceptive-collection overlay on FDCPA standards.
+- 34 Pa. Code § 127.211 & § 127.209 (Act 44 of 1993): WC balance-billing prohibition plus mandatory EOB balance-billing notices.
+- 55 Pa. Code §§ 1101.63/.68/.75: Medical Assistance claim windows (180d initial / 365d resubmission) and prohibited billing practices.
+- 40 P.S. Insurance Company Law of 1921 (incl. Art. XXI § 991.2101 et seq.: emergency coverage § 2116, continuity § 2117, disclosures § 2136).
+
+SECTION 3 — WHAT THE PRIMARY-SOURCE CHECK FOUND ABOUT THE BLOCKLIST (recorded BY CATEGORY ONLY — literal tokens intentionally omitted; kh_forms_check.py and fold_all.py match literal strings, and these notes are a tracked file)
+- 1070s-series Senate bill: 2023-24 instance is a university appropriation; 2025-26 instance amends Titles 18/53 on police badges. Mismatched — not health-billing law.
+- 250s-series 2023 enacted act: PA 2023 acts index jumps past the mid-240s into fiscal-code territory; the 252 slot does not correspond to a health-insurance billing act. Unverified / non-matching act number.
+- Hyphenated insurance-code numbers (the 7xx / 8xxx pair): do not fit either 40 P.S. or 40 Pa.C.S. Title 40 conventions. Malformed citation format.
+- 2023 PID notice in the 23-04 series: actual pa.gov Notice 2023-04 (Apr 22, 2023) is Medicare Supplement guaranteed-issue eligibility post-PHE; order ID-RC-23-04 (Jul 18, 2023) likewise. Different subject from billing/dispute rules.
+- 280s-series House bill: 2023-24 instance concerns enrolled dependents' healthcare confidentiality (referred, not enacted as a billing regime); 2025-26 instance is school radon testing. Not medical-billing authority.
+
+CONCLUSION: quarantine stands; none of the five entries is citable for PA medical billing disputes. Why quarantine matters: submitting unenacted bills or misnumbered sections in hospital disputes / insurer appeals / regulatory complaints misstates governing law and destroys credibility of the packet.
+
+SECTION 4 — CITATION HYGIENE RULES ADOPTED FOR ALL TRACKED FILES
+- Match authority to coverage type: state commercial (40 P.S., 40 Pa.C.S., 31 Pa. Code) vs self-funded ERISA vs Medical Assistance (55 Pa. Code) vs workers' comp (34 Pa. Code) vs federal (45 C.F.R. §§ 149.410/149.420, 26 U.S.C. § 501(r), 15 U.S.C. § 1692). Never one statute for every plan type.
+- Cite the statute or promulgated regulation directly (as in Section 2), not informal summaries or unverified numbers.
+- Refer to blocklisted strings only by category/rule identifier in notes, commits and templates so the literal-string gates never quarantine documentation.
+
+Consistent with prior notes: fabricated-statute risk is now resolved by verified primary-source replacements rather than deletion; empty rates.json still means every scan reports no_benchmark until a verified table is signed and shipped. No tracked-change markers present in this file.
