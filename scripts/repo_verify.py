@@ -8,6 +8,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+
+def _is_ignored_gradle_path(rel_path: str) -> bool:
+    norm = rel_path.replace("\\", "/").lstrip("./")
+    return norm == ".gradle" or norm.startswith(".gradle/")
+
 EXCLUDED_DIRS = {
     ".git",
     "__pycache__",
@@ -141,6 +146,8 @@ def _remove_path(target: Path) -> None:
         return
     if target.is_dir() and not target.is_symlink():
         for child in sorted(target.rglob("*"), reverse=True):
+            if _is_ignored_gradle_path(str(child)):
+                continue
             if child.is_file() or child.is_symlink():
                 child.unlink()
             elif child.is_dir():
