@@ -120,6 +120,12 @@ except ImportError:
         def __init__(self, pub_bytes: bytes) -> None:
             self._pub = pub_bytes
 
+        @classmethod
+        def from_public_bytes(cls, data: bytes) -> "_FallbackPublicKey":
+            if len(data) != 32:
+                raise ValueError("Ed25519 public key must be 32 bytes")
+            return cls(data)
+
         def verify(self, sig: bytes, data: bytes) -> None:
             from src.crypto_boundary import verify_pure
             if not verify_pure(self._pub, sig, data):
