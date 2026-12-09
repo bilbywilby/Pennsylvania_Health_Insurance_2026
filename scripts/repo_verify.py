@@ -43,6 +43,7 @@ def _should_skip(rel_parts: tuple[str, ...], name: str) -> bool:
 def build_manifest(root: Path) -> str:
     entries: list[str] = []
     for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d != "node_modules"]
         dp = Path(dirpath)
         rel_dir = dp.relative_to(root)
         dirnames[:] = sorted(
@@ -55,6 +56,8 @@ def build_manifest(root: Path) -> str:
             if _should_skip(rel_parts, fname):
                 continue
             fpath = dp / fname
+            if "node_modules" in fpath.parts or (fpath.is_symlink() and not fpath.exists()) or not fpath.is_file():
+                continue
             digest = hashlib.sha256(fpath.read_bytes()).hexdigest()
             rel_str = f"./{fpath.relative_to(root).as_posix()}"
             entries.append(f"{digest}  {rel_str}")
@@ -75,6 +78,8 @@ def verify_manifest(root: Path, manifest_path: Path) -> bool:
         target = (root / rel_name).resolve()
         if not target.is_file():
             return False
+        if "node_modules" in target.parts or (target.is_symlink() and not target.exists()) or not target.is_file():
+            continue
         actual_hash = hashlib.sha256(target.read_bytes()).hexdigest()
         if actual_hash != expected_hash:
             return False
@@ -91,6 +96,8 @@ def _remove_path(target: Path) -> None:
         return
     if target.is_dir() and not target.is_symlink():
         for child in sorted(target.rglob("*"), reverse=True):
+            if "node_modules" in child.parts or (child.is_symlink() and not child.exists()):
+                continue
             if child.is_file() or child.is_symlink():
                 child.unlink()
             elif child.is_dir():

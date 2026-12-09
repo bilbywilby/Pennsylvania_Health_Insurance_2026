@@ -55,7 +55,7 @@
 ┌─────────────────────────────────────────────────────────────┐
 │  DAY 1-7: Send Notice of Statutory Dispute (Certified Mail)  │
 │  To: Hospital + Provider + Collection Agency                │
-│  Citation: 45 C.F.R. § 149.30 et seq. (No Surprises Act)     │
+│  Citation: 45 C.F.R. §§ 149.410, 149.420 (No Surprises Act)  │
 └─────────────────────────────────────────────────────────────┘
                               │
                               ▼
@@ -245,7 +245,7 @@ Litigation is your **last resort**, not first line. But when collectors violate 
 
 | Law | Citation | Link |
 |-----|----------|------|
-| No Surprises Act | 45 C.F.R. § 149.30 et seq. | [CMS NSA Portal](https://www.cms.gov/nosurprises) |
+| No Surprises Act | 45 C.F.R. §§ 149.410, 149.420 | [CMS NSA Portal](https://www.cms.gov/nosurprises) |
 | Fair Debt Collection Practices Act | 15 U.S.C. § 1692 | [CFPB FDCPA Rules](https://www.consumerfinance.gov/rules-policy/regulations/1006/) |
 | Fair Credit Reporting Act | 15 U.S.C. § 1681 | [CFPB FCRA](https://www.consumerfinance.gov/complaint/) |
 | Section 501(r) Charity Care | 26 C.F.R. § 1.501(r)-1 | [IRS 501(r)](https://www.irs.gov/charities-non-profits/charitable-organizations/requirements-for-501c3-hospitals-under-the-affordable-care-act-section-501r) |
