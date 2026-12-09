@@ -242,9 +242,23 @@ class EOBReconciler:
         return next_state
 
 # --- KEYSTONE_EOB_CLI_FORMATTER ---
+
+
 import argparse as _argparse
 import json as _json
 import sys as _sys
+from decimal import Decimal, ROUND_HALF_UP
+
+
+def money(amount: str | int | float | Decimal) -> Decimal:
+    """Quantize a monetary amount to cents with ROUND_HALF_UP.
+
+    Accepts str, int, float, or Decimal and returns a Decimal quantized to 0.01.
+    Ties round half away from zero: money("1.005") -> Decimal("1.01"),
+    money("-1.005") -> Decimal("-1.01"). Raises decimal.InvalidOperation
+    for unparseable input.
+    """
+    return Decimal(str(amount)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
 def format_eob_report_json(report: dict[str, Any], indent: int | None = 2) -> str:
