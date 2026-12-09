@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated": "2026-12-09T04:14:49Z",
+  "generated": "2026-12-09T04:17:52Z",
   "generator": "KHGEN_DOCS runbook (generated from live git state)",
   "project": {
     "name": "Keystone Health",
@@ -29,43 +29,21 @@
   },
   "repo_state": {
     "branch": "main",
-    "head_short": "4e4e113",
-    "head_subject": "feat(reconcile): canonical money() rounding primitive (ROUND_HALF_UP) with direct tests",
+    "head_short": "6fcf759",
+    "head_subject": "feat(android): add Phase 0 scaffold, Gradle 8.9 wrapper, and Ed25519 boundary",
     "divergence_from_origin": {
       "ahead": 0,
       "behind": 0
     },
-    "source_date_epoch_candidate": "1796782811",
+    "source_date_epoch_candidate": "1796789743",
     "recent_commits": [
+      "6fcf759 feat(android): add Phase 0 scaffold, Gradle 8.9 wrapper, and Ed25519 boundary",
+      "37c965d docs: regenerate HANDOVER.json and README.md from live repo state (KHGEN_DOCS)",
       "4e4e113 feat(reconcile): canonical money() rounding primitive (ROUND_HALF_UP) with direct tests",
       "decc704 fix(trust): recompute bundle content_hash over blanked field and use ROUND_HALF_UP in test",
-      "9446fa3 chore(audit): reconcile EOB reconciler, state processors, and manifest",
-      "7c80414 Update audit pipeline, reconciler/state processors, and manifest",
-      "406baf9 fix(rules): include fap_application_window_days in invariant error"
+      "9446fa3 chore(audit): reconcile EOB reconciler, state processors, and manifest"
     ],
-    "working_tree_entries": [
-      "M  .gitignore",
-      "M  MANIFEST.sha256",
-      "A  app/build.gradle",
-      "A  app/proguard-rules.pro",
-      "A  app/src/main/AndroidManifest.xml",
-      "A  app/src/main/kotlin/org/keystonehealth/vault/BundleIntegrityChecker.kt",
-      "A  app/src/main/kotlin/org/keystonehealth/vault/Ed25519Verifier.kt",
-      "A  app/src/main/kotlin/org/keystonehealth/vault/PythonBridge.kt",
-      "A  app/src/main/python/api.py",
-      "A  app/src/test/kotlin/org/keystonehealth/vault/Ed25519BridgeTest.kt",
-      "A  build.gradle",
-      "A  gradle.properties",
-      "A  gradle/wrapper/gradle-wrapper.jar",
-      "A  gradle/wrapper/gradle-wrapper.properties",
-      "A  gradlew",
-      "A  gradlew.bat",
-      "A  settings.gradle",
-      "A  src/crypto_boundary.py",
-      "M  src/state_processors.py",
-      "A  tests/test_ed25519_boundary.py",
-      "M  tests/test_trust_core.py"
-    ],
+    "working_tree_entries": [],
     "landing_status": {
       "phase0_scaffold_and_wrapper_committed": true,
       "ed25519_boundary_committed": true,
