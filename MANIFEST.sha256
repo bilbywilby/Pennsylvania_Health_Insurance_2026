@@ -4,7 +4,16 @@
 f048a96316b7c8913615563117a6ad94146f68167f7087ff9824cb5eac75fffa  ./.github/workflows/ci.yml
 b78950b827af929724b5dcaec04c96b58805079f38fdf135e6882e2ab79d01ab  ./.github/workflows/manifest-gate.yml
 eae74c65d4edc542474f07a1997261d7330beb387306f7d7065fd79c42026ef3  ./.github/workflows/python-ci.yml
-51d4b9a054e888d7879e842d61baa0b12eb1b1b86ac4c80ed0b7d3d4f540a789  ./.gitignore
+346f37233cc20fd85e27ca17bfa974ccd7efbff58836c11f0bff9a703af68abf  ./.gitignore
+e5393ed1048cabf0950ea6b5c71bb2f27e6f0533c22ce9357bed6d6ef04c997c  ./.gradle/9.9.3/checksums/checksums.lock
+35e68e293b89821af8f2b09067824a0b8f99f5ce9e2494ce2b626049e5924085  ./.gradle/9.9.3/checksums/md5-checksums.bin
+5a25e20256e9889b03f178313d3d1e3c46e897e2d00bcb17cb924aacd105d0e1  ./.gradle/9.9.3/checksums/sha1-checksums.bin
+6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d  ./.gradle/9.9.3/fileChanges/last-build.bin
+2f9ad6ee001e24eda0bc116a54d714c193f4a198d669f3a177d9c09b02e2935a  ./.gradle/9.9.3/fileHashes/fileHashes.lock
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./.gradle/9.9.3/gc.properties
+6d4bed61fed30afd9e8dd8746847713891fe0c49496ebf581ecfe41d52769f7e  ./.gradle/buildOutputCleanup/buildOutputCleanup.lock
+7f78e66e5345cee3b819c21752177ff6a63bc6642fb83499d50fec3e124fab9f  ./.gradle/buildOutputCleanup/cache.properties
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./.gradle/vcs-1/gc.properties
 57386f45fdd1ce40a65f942178c60d2042c7dd47623bd84a5d2d5898253af0bd  ./.manifests/MANIFEST.sha256.part-000
 5b2a7b4b320bb7a206908a9520765e1e12c9928de9c0371994bc942dfd6b1be4  ./CONTRIBUTING.md
 1ef79564cbc717eab8afc5f10faaad56bc645a8b319528163d39606b9ca6319d  ./Changelog
@@ -13,13 +22,13 @@ eae74c65d4edc542474f07a1997261d7330beb387306f7d7065fd79c42026ef3  ./.github/work
 7974e9e5893db726333a971960cafd3cb56f3a108afcb6e29ee81143f99f6116  ./FOLD_MANIFEST.json
 96294baa2e831df77c0b81347ff00c202698b36b5133c974f31c2664a93161c6  ./FOLD_MANIFEST.sha256
 ca137dde5282d010603e9077c41cd395509efd8cada64556a8ca0525659a6be1  ./GOVERNANCE.md
-a8ba997a7715162f5c25683cf3024e2d2e9b6f3482a0eb6588c7e3d1d5d11245  ./HANDOVER.json
+9a14b293a104d7b27a4e21ef5cb4615f6be45f32ea8a8c654252bdf7395a69f9  ./HANDOVER.json
 60d1ae3ef895c38683f29f0407ee40ed4d4ef32dc9741e780f1cfd82328a9167  ./HANDOVER.md
 b8f1be51fc27e01268e07f80e2f558edac9bdf23c729c466974503941a412cf3  ./Keystone_Health_Portal.html
 82882f4aaa503624c9a83d3f62ed38fedd2fb2034fefe91aee8df08b2d07a247  ./LICENSE
 cd1c31501cc310a2378eb59b075ce74cad40958eeb2322a38e7d3116f38c0d2e  ./Makefile
 97ac6744289a973ee4cc395df8d572a2e8a2b2fdf9162ce50b990c15bed58a96  ./Pre-Launch Readiness Checklist for Legal & Ethical Compliance
-08238615a54414c57f555aa83d7c4ea20003faabc6e6bf5a14574ee0b309374a  ./README.md
+e84cffff3b63409e72f6c6308c8a58b926d6fd4776ccb51439d1c85f4d06df08  ./README.md
 06135a05c3235af41d4e242efddff1f485786cbd287cceb7d8cf5222a6034999  ./Regulatory Governance, Operational Enforcement, and Architectural Compliance in Healthcare Billing and Debt Recovery.txt
 30f9e129cc93e932f5f3878e8b18c564f2586cfa7d3563dda57f937aa584a3e3  ./SECURITY.md
 41d6adf7111f3f3afb2ca18daf0b520e13cce3b9a508b8a124b42feb4e1b3315  ./STATUTORY COMPLIANCE & DISPUTE AUDIT CHECKLIST
@@ -51,7 +60,17 @@ c09b8f7119ea38b7e15253620f198859e32b0c5026fdb630e411f6b01e975325  ./addons/tests
 45fa4cfa95743011da353359606c80ed439f534ac187d21cf8f270dbf830e5af  ./addons/tests/test_appeal_export.py
 3a32769f7892a1a735c87af6df762d6a2fd04d37a220834badbb2398a53a38e8  ./addons/tests/test_dispute_packet_flow.py
 67e2a4c8adebe8f43d2c93b1cd628803c0d1c6a6dc6dc43af931ab907edb8c7d  ./addons/tests/test_rtk_verify.py
+ab34a3dc94696bc7721bbcdf3501b681ac838bc0e645908c7f017ae4631344cf  ./app/build.gradle
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./app/proguard-rules.pro
+447bb343faf85b74880cdf1dad767f6afcdd8117f5b724f68c0b677ae2f1912c  ./app/src/main/AndroidManifest.xml
+cfc4659a83a1dbb8e206c8dfa2cd761634236ee942dc2c8649d4997473285fb1  ./app/src/main/kotlin/org/keystonehealth/vault/BundleIntegrityChecker.kt
+ea62bc9fb08192ff5b8da7cbb0aae0a31a6d0e5d0a7111c575a78626faf26880  ./app/src/main/kotlin/org/keystonehealth/vault/Ed25519Verifier.kt
+ec4a7691795d9b5dadbe56b11346033db4bd0ec2714af61396a8f82e62b5deab  ./app/src/main/kotlin/org/keystonehealth/vault/PythonBridge.kt
+97a38a03b1f25052dc9b0b9e05007b040c1f18d1a93d02e46d42222cbbc41656  ./app/src/main/python/api.py
+ef60ebe6d100eec5d23426818024b0e232481fbf2574c84b3c4670fac0874bd2  ./app/src/test/kotlin/org/keystonehealth/vault/Ed25519BridgeTest.kt
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./backups/.gitkeep
+8faf889c2018567124704f3253f122e5ba0a7d72985e1607d2f13abf86188fbe  ./build.gradle
+522a5a4d2caf2a7522c0a54c341563c5f3be92584d040e4300d7119558280d12  ./build/reports/problems/problems-report.html
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./conftest.py
 1056261bd303ba927ff1cc792232caff0aeedb7d5050fb984c17719b97efef09  ./data/debts.json
 f5932bbcbfb3d5e839b86ad6f3a3449aea99eaa531c091ca989ce520c4071c1c  ./deploy_src03.sh
@@ -112,6 +131,11 @@ fdc77971f9d3acae51dcf44cc5c9ef559a549e113bbfb9dfec6cd582d8430412  ./docs/referen
 ca106290b980ce327baa94df08276de7a749e7de332a2de17d5ef715bf17d2e5  ./fixtures/nsa_trap.json
 032afe72d5541fb5475a9101532631d25a0029ed83f7265292751a80fe86e982  ./fixtures/zombie_debt.json
 f4cc0aeed5bcf2acaaf0121e1055bc1e84c00911fe293d0d031ba399210dde7c  ./folded_scripts/2026-11-30/keystone_pa_folder.py
+73fbf2d528d70b943e5bb44dead49adbfdd9e673043d32c484f796abf01b1829  ./gradle.properties
+621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8  ./gradle/wrapper/gradle-wrapper.jar
+44e2b8be0610c90df239e3f807daa491bd149a2ff379373a76d14d38d0bb5ee2  ./gradle/wrapper/gradle-wrapper.properties
+a5a5c199ba02189ae8c46a334223371a20599d9c298ef65e7540ede4a3f72d59  ./gradlew
+f17917f8dbe61182b149273ee78090fec1197442c3f38276af907bfa5190db16  ./gradlew.bat
 bdd135a5ac5d88551d52fe8f84e8ce1b4701a29813fd00db972f2299636016b7  ./no_surprises_dispute_tracker.csv
 3e2e1ef3678452eeb6f1bb74db0b218796ef65164526ee83cfe40e775f688b29  ./pytest.ini
 a4f49a4a79e22e1419ea2e9c372dcb7a14e5933899963a82eb29c58bd28db0ae  ./quarantine_from_trp/src_trp/audit_engine.py
@@ -275,6 +299,7 @@ ff9a65b19a02ddde59de5fc99f51b90c83f3a2fae425d7d377d3a70431f30900  ./scripts/spli
 b2fb6486f46ee5d55941e0c19716354171613bf3ad0b6642de3f04678f54dd83  ./scripts/verify_ci_and_prune.sh
 b01c8652fc44e2c3a7d0ed233b14d8aaa3ef2abc0c79353e20848800e44e17b5  ./scripts/verify_deployment.sh
 8c1954b147e23b7ecb04c9b9fce340cb0f735c20f8eaa5b87503814e053e6d14  ./scripts/verify_manifest_parity.sh
+7318e89fae46c15e7c7ea668cd0466df0011aebae6eafd8fcc3dc7f3a14b5cc1  ./settings.gradle
 e3f2f8079e07ee72c5e790ee4e1855a457bbfa2c0586e9cf29a3a550ddf8c348  ./ship_nsa_dispute_kit.sh
 3143d30cbccdd6cf5e1b4d08cd4e30f6acb2212d21c8ca7bc92711eedc47c866  ./sources-by-document.md
 dad21344f92518c6a956bccbdd3210917a9d14f5e4795a34f594259dd7f384f6  ./sources/Keystone_Health/.gitignore
@@ -1303,6 +1328,7 @@ d21373c04b6e146ab8ea6e118786012f65bd0c57a0f4e3f3a8bf23e0037ccecd  ./sources/run_
 e777cb89aa963bcd8cbbd5da57607e6f9265cfdb181301af441b020663f7fda6  ./sources/ship_nsa_dispute_kit.sh
 e743cb715a95058d0df52809bb925224196e7f3b008b13bead45f818969ab0e4  ./src/audit_engine.py
 73cf0c7c8d9fb91a87d1ff432e5cab23dc298bce80c88f9fee13ab916378c5cb  ./src/cli.py
+01b43e0d1ad38820d5b37f7590ff50ebad68077a294b64bf530f899c18ae0063  ./src/crypto_boundary.py
 8385ecc18fb0b938bab18d5824d9bd8c7d1aaa38039e551593fe6270e42f3ea6  ./src/engine.py
 c515b3ffc6544a8ef803f672027a0daf8797395630440f49a1b190ddf8753d76  ./src/eob_reconciler.py
 564f02f10ece6bb87bd8e1be3a6e3d99a3e79de816395c667095c5ef53f22bf3  ./src/intake.py
@@ -1311,7 +1337,7 @@ c515b3ffc6544a8ef803f672027a0daf8797395630440f49a1b190ddf8753d76  ./src/eob_reco
 6d427f3d8108b751a56e21ac671ebdc8f845332ac3db84bfa7da888514ed1c4d  ./src/rules_ns501r.py
 fed2facc11cfc104f4f07ee4e458e94562b6e7b109f68e7948a8bca49c5df78c  ./src/schema.py
 0001c7e7625e2f44dd1584c8d06cd14eb9248d85d2d42f852fed1286d0af15d3  ./src/sol_rule.py
-b21f3d9095f81b57fcf0e00d992c13796b8f3c73fb6623c0be6923e51c0775af  ./src/state_processors.py
+f5828e128f8d3f1e441afdf16b5cc5ec07f414f891cc5b90cdeeb390e0a6d7ae  ./src/state_processors.py
 6f230cc446e06cca77403ed027a60e8d9964b6951f612f34f8660fac41d84867  ./templates/501(r) FAP Demand Letter.md
 6ce8eec7f468ec0ced141023080f5afc6ce690173de2d3f6d8eb9932d42b660d  ./templates/Act 146 External Review Demand (Post-Insurer Appeal Denial).md
 f50456e4c392c3154209ca098bc441606f58004253b15e6006dc65502dc0f491  ./templates/CMS Complaint Narrative (Self-Funded ERISA Plans).md
@@ -1337,6 +1363,7 @@ f4295713d0e345ed3124cda7bd1711e6da139bdb86dff1e4f898f3970a4ff51a  ./tests/medica
 5b4eb149b1d10f6c3977f474ea54d1f2e7b3b1b0178cb44d92b2c9c435f2cb33  ./tests/test_debt_validation_schema.py
 8cffbed4e8e90188a48cd61e5cfba6d95d9fdf98836343e751c12f6d6b231ad6  ./tests/test_debt_validation_v2.py
 c1bac5005f54ac1ffa7c6976dff2af701847230252aada3ad8d7cd15ff072b4f  ./tests/test_dispatch_work_orders.py
+16ec6db6cdb725e25b1eb838f9871650df6e54aa8a0d2866c852033713123ffb  ./tests/test_ed25519_boundary.py
 0d41b3077b353cc96d5438c081abc59180a74c70905e75f31561e40e5b7abd5f  ./tests/test_eob_reconciler.py
 66dbdb5fdd2193e2bf5a8a7c8e54a37bc9bb593445be00036ac2bea44ce7d701  ./tests/test_golden_cli.py
 34db84836a109e9fc3ea61d134c351e245e7aa786c8a4bc25209713229f7a6e2  ./tests/test_medical_debt_cms.py
@@ -1349,7 +1376,7 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./tests/test_r
 f7ba35f163543d79672799d8bf237bfbfd98e24709a5ba7fd6704f9506d3819f  ./tests/test_rules_ns501r.py
 e7955f9fca8a7a6c379d8d1b4049b8908ada72e55296353c07d86c7c101e08a9  ./tests/test_sol_math.py
 e8f073d96dce0b8c83e0ebff59dd844a52146d62f79b92ad72c4a19e55855cd8  ./tests/test_state_processors.py
-a8f776fa92db3277a7aafb00b4e67e4ea957dbde8b905d2038f3126c58a414e5  ./tests/test_trust_core.py
+1ed4cce03f8f827c94c5b0c34cc9fa201f0aca1904750a791a1463289290f623  ./tests/test_trust_core.py
 f2f290aad10f24d00a69c4f6429b72b61ba6a1dd41f5667e7cb8fb2a67763bf3  ./wiki/Appealing-a-Denied-Claim-or-Prior-Auth.md
 a0570d54641f2a5527281dd072847bca9c8f1f76f9a870390debe3a46af36d29  ./wiki/Asking-for-a-Billing-Hold-and-Itemized-Review.md
 1f902b25eb184e05c3bc38343cb09ad3e5c0023b679256c3f01a14e5d1cb5d51  ./wiki/Avoid-These-Mistakes.md

@@ -12,15 +12,9 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Protocol, runtime_checkable
 
-try:
-    from cryptography.exceptions import InvalidSignature
-    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+from src.crypto_boundary import verify_ed25519
 
-    _HAS_CRYPTOGRAPHY = True
-except ImportError:  # pragma: no cover
-    InvalidSignature = Exception  # type: ignore[assignment,misc]
-    Ed25519PublicKey = None  # type: ignore[assignment,misc]
-    _HAS_CRYPTOGRAPHY = False
+_HAS_CRYPTOGRAPHY = True
 
 
 @runtime_checkable
@@ -130,14 +124,11 @@ class BundleIntegrityChecker:
                 "crypto_backend": "unavailable",
             }
 
-        try:
-            pub_key = Ed25519PublicKey.from_public_bytes(pub_bytes)
-            pub_key.verify(sig_bytes, canonical_payload)
-        except (InvalidSignature, ValueError) as exc:
+        if not verify_ed25519(pub_bytes, sig_bytes, canonical_payload):
             return {
                 "ok": False,
                 "status": "signature_mismatch",
-                "reason": f"Ed25519 signature check failed: {exc}",
+                "reason": "Ed25519 signature verification failed",
                 "bundle_id": bundle_obj.get("bundle_id"),
                 "actual_hash": actual_hash,
                 "crypto_backend": "ed25519",

@@ -8,9 +8,77 @@ from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 import pytest
-from cryptography.exceptions import InvalidSignature
-from cryptography.hazmat.primitives import serialization as ser
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
+
+import base64 as _b64
+import hashlib as _hashlib
+
+from src.crypto_boundary import (
+    _B as _ED_B,
+    _L as _ED_L,
+    _P as _ED_P,
+    _point_add as _ed_point_add,
+    _scalar_mult as _ed_scalar_mult,
+)
+
+_KEY_COUNTER = 0
+
+
+def _encode_ed_point(pt: tuple[int, int, int, int]) -> bytes:
+    x = (pt[0] * pow(pt[2], -1, _ED_P)) % _ED_P
+    y = (pt[1] * pow(pt[2], -1, _ED_P)) % _ED_P
+    out = bytearray(y.to_bytes(32, "little"))
+    out[31] |= (x & 1) << 7
+    return bytes(out)
+
+
+def _ed25519_keypair_from_seed(seed: bytes) -> tuple[bytes, bytes]:
+    if len(seed) != 32:
+        raise ValueError("Ed25519 seed must be 32 bytes")
+    h = _hashlib.sha512(seed).digest()
+    a_bytes = bytearray(h[:32])
+    a_bytes[0] &= 248
+    a_bytes[31] &= 127
+    a_bytes[31] |= 64
+    a_scalar = int.from_bytes(bytes(a_bytes), "little")
+    pub_raw = _encode_ed_point(_ed_scalar_mult(a_scalar, _ED_B))
+    return bytes(seed), pub_raw
+
+
+def _ed25519_sign(keypair_seed: bytes, message: bytes) -> bytes:
+    h = _hashlib.sha512(keypair_seed).digest()
+    a_bytes = bytearray(h[:32])
+    a_bytes[0] &= 248
+    a_bytes[31] &= 127
+    a_bytes[31] |= 64
+    a_scalar = int.from_bytes(bytes(a_bytes), "little")
+    prefix = h[32:]
+    pub_raw = _encode_ed_point(_ed_scalar_mult(a_scalar, _ED_B))
+    r_int = int.from_bytes(_hashlib.sha512(prefix + message).digest(), "little") % _ED_L
+    r_bytes = _encode_ed_point(_ed_scalar_mult(r_int, _ED_B))
+    k_int = (
+        int.from_bytes(_hashlib.sha512(r_bytes + pub_raw + message).digest(), "little")
+        % _ED_L
+    )
+    s_int = (r_int + k_int * a_scalar) % _ED_L
+    return r_bytes + s_int.to_bytes(32, "little")
+
+
+def _gen_keypair(base: Path) -> tuple[Path, Path]:
+    global _KEY_COUNTER
+    _KEY_COUNTER += 1
+    seed = _hashlib.sha256(f"{base}:{_KEY_COUNTER}".encode("utf-8")).digest()
+    priv_raw, pub_raw = _ed25519_keypair_from_seed(seed)
+    key_path = base.with_suffix(".key")
+    pub_path = base.with_suffix(".pub")
+    key_path.write_text(_b64.b64encode(priv_raw).decode("ascii"), encoding="utf-8")
+    pub_path.write_text(_b64.b64encode(pub_raw).decode("ascii"), encoding="utf-8")
+    return key_path, pub_path
+
+
+def _sign_payload(key_path: Path, payload: bytes) -> str:
+    sig_raw = _ed25519_sign(_b64.b64decode(key_path.read_text(encoding="utf-8").strip(), validate=True), payload)
+    return _b64.b64encode(sig_raw).decode("ascii")
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = ROOT / "src"
@@ -34,15 +102,68 @@ eob_reconciler_mod = _load_optional_module("kh_eob_reconciler", SRC_DIR / "eob_r
 api_mod = _load_optional_module("kh_api", SRC_DIR / "api.py")
 
 
-def _gen_keypair(base: Path) -> tuple[Path, Path]:
-    priv_key = Ed25519PrivateKey.generate()
-    raw_priv = priv_key.private_bytes(ser.Encoding.Raw, ser.PrivateFormat.Raw, ser.NoEncryption())
-    raw_pub = priv_key.public_key().public_bytes(ser.Encoding.Raw, ser.PublicFormat.Raw)
-    key_path = Path(f"{base}.key")
-    pub_path = Path(f"{base}.pub")
-    key_path.write_text(base64.b64encode(raw_priv).decode("ascii") + "\n", encoding="utf-8")
-    pub_path.write_text(base64.b64encode(raw_pub).decode("ascii") + "\n", encoding="utf-8")
-    return key_path, pub_path
+
+try:
+    from cryptography.exceptions import InvalidSignature as _CryptoInvalidSignature
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import (
+        Ed25519PrivateKey as _CryptoEd25519PrivateKey,
+        Ed25519PublicKey as _CryptoEd25519PublicKey,
+    )
+    _HAS_CRYPTOGRAPHY = True
+except ImportError:
+    _HAS_CRYPTOGRAPHY = False
+
+    class _CryptoInvalidSignature(Exception):
+        pass
+
+    class _FallbackPublicKey:
+        def __init__(self, pub_bytes: bytes) -> None:
+            self._pub = pub_bytes
+
+        def verify(self, sig: bytes, data: bytes) -> None:
+            from src.crypto_boundary import verify_pure
+            if not verify_pure(self._pub, sig, data):
+                raise _CryptoInvalidSignature("signature verification failed")
+
+    class _FallbackPrivateKey:
+        def __init__(self, seed_bytes: bytes) -> None:
+            self._seed = seed_bytes
+            _, self._pub = _ed25519_keypair_from_seed(seed_bytes)
+
+        @classmethod
+        def from_private_bytes(cls, data: bytes) -> "_FallbackPrivateKey":
+            if len(data) != 32:
+                raise ValueError("Ed25519 private key must be 32 bytes")
+            return cls(data)
+
+        def public_key(self) -> _FallbackPublicKey:
+            return _FallbackPublicKey(self._pub)
+
+        def sign(self, data: bytes) -> bytes:
+            return _b64.b64decode(_sign_payload(
+                Path(f"/dev/shm/unused_{_hashlib.sha256(self._seed).hexdigest()[:12]}"),
+                data,
+            )) if False else _sign_raw_ed25519(self._seed, data)
+
+    def _sign_raw_ed25519(seed: bytes, msg: bytes) -> bytes:
+        _, pub_raw = _ed25519_keypair_from_seed(seed)
+        h = _hashlib.sha512(seed).digest()
+        a_bytes = bytearray(h[:32])
+        a_bytes[0] &= 248
+        a_bytes[31] &= 127
+        a_bytes[31] |= 64
+        a = int.from_bytes(bytes(a_bytes), "little")
+        prefix = h[32:]
+        r = int.from_bytes(_hashlib.sha512(prefix + msg).digest(), "little") % _ED_L
+        r_pt = _ed_scalar_mult(r, _ED_B)
+        r_enc = _encode_ed_point(r_pt)
+        k = int.from_bytes(_hashlib.sha512(r_enc + pub_raw + msg).digest(), "little") % _ED_L
+        s = (r + k * a) % _ED_L
+        return r_enc + s.to_bytes(32, "little")
+
+    Ed25519PrivateKey = _FallbackPrivateKey
+    Ed25519PublicKey = _FallbackPublicKey
+    InvalidSignature = _CryptoInvalidSignature
 
 
 def _sign_bundle(key_path: Path, bundle_path: Path) -> Path:

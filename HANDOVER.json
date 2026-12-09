@@ -1,83 +1,132 @@
 {
-  "schema_version": "2.1",
-  "project": "keystone_health",
-  "generated_at_utc": "2026-12-08T21:43:57Z",
-  "repository": {
-    "root_path": "/data/data/com.termux/files/home/projects/keystone_health",
-    "branch": "main",
-    "head_commit": "406baf9861e1d5dbd279317b0ce95194a8746bcd",
-    "short_commit": "406baf9",
-    "working_tree_clean": false,
-    "modified_or_untracked_count": 24
+  "schema_version": "1.1",
+  "generated": "2026-12-09T04:14:49Z",
+  "generator": "KHGEN_DOCS runbook (generated from live git state)",
+  "project": {
+    "name": "Keystone Health",
+    "slug": "keystone_health",
+    "purpose": "Offline-first FOSS medical-bill/EOB reconciliation and dispute-letter tool (Kotlin Android + Chaquopy Python engine), targeted at F-Droid distribution",
+    "repo_local_path": "/data/data/com.termux/files/home/projects/keystone_health",
+    "package": "org.keystonehealth.vault",
+    "single_application_id": true,
+    "note_on_id": "Deliberately NO applicationIdSuffix; suffixed beta IDs split app identity and break stable-release upgrade paths"
   },
   "environment": {
-    "os_platform": "Android / Termux (aarch64) with POSIX tooling",
-    "python_runtime": "Python 3.14+",
-    "testing_and_lint_tools": [
-      "pytest",
-      "flake8"
-    ],
-    "integrity_controls": [
-      "umask 077",
-      "0700 directory / 0600 file permissions",
-      "same-filesystem atomic writes via mktemp and os.replace",
-      "SHA-256 manifest verification (MANIFEST.sha256)"
-    ]
-  },
-  "current_state": {
-    "test_suite": "83 tests passing across tests/ prior to latest lint/test edits; re-verify after test_golden_cli.py patch",
-    "lint_focus": "F401, F841, E701, E702, E127, E128, E131, E221, F811, E741 across scripts/maintain.py, scripts/generate_notices.py, scripts/medical_debt_cms.py, scripts/validate_schema.py, and tests/",
-    "manifest_status": "Must be regenerated and verified via scripts/repo_verify.py after any tracked file edits"
-  },
-  "forensic_standards": {
-    "variance_thresholds_pct": {
-      "pass_max_exclusive": 15,
-      "potential_audit_min_inclusive": 15,
-      "potential_audit_max_inclusive": 40,
-      "critical_overcharge_min_exclusive": 40
-    },
-    "version_conflict_rule": "v_in > v_t",
-    "regulatory_frameworks": [
-      "No Surprises Act (45 CFR Part 149)",
-      "IRS Section 501(r)",
-      "PA Act 252-2023",
-      "PA SB 1071",
-      "PA FCEUA / UTPCPL",
-      "42 Pa.C.S. § 5525(a)"
-    ]
-  },
-  "roadmap": [
-    {
-      "phase": 1,
-      "id": "lint-and-regression-cleanup",
-      "title": "Eliminate remaining lint findings and regression in test_golden_cli.py",
-      "status": "in_progress",
-      "actions": [
-        "Verify test_exit_codes_contract in tests/test_golden_cli.py uses 'line' consistently without undefined 'l'.",
-        "Resolve remaining E127/E128/E131/E221/F811 findings in scripts/maintain.py, scripts/medical_debt_cms.py, and scripts/validate_schema.py.",
-        "Ensure zero undefined names (F821) or unused imports (F401) across active source and test files."
-      ]
-    },
-    {
-      "phase": 2,
-      "id": "manifest-and-test-verification",
-      "title": "Regenerate and verify SHA-256 manifest and full test suite",
-      "status": "pending",
-      "actions": [
-        "Run python3 scripts/repo_verify.py manifest-write after all file edits settle.",
-        "Run python3 scripts/repo_verify.py manifest-check to confirm zero hash mismatches.",
-        "Run pytest -q tests and verify 100% pass rate."
-      ]
-    },
-    {
-      "phase": 3,
-      "id": "mirror-and-handover-sync",
-      "title": "Synchronize mirror copies and audit repository hygiene",
-      "status": "pending",
-      "actions": [
-        "Propagate verified HANDOVER.json to any mirror copies if applicable.",
-        "Run secret scan and check git status before staging or committing changes."
-      ]
+    "host": "Termux on Android (aarch64)",
+    "python_host": "3.14.10",
+    "java": "OpenJDK 21 (Termux openjdk-21)",
+    "gradle_cli_pkg": "9.9.3 (use ./gradlew only for AGP 8.7.3)",
+    "pytest_runner": ".venv-ci/bin/pytest preferred if present, else python3 -m pytest",
+    "conventions": {
+      "runbooks": "gated bash heredoc scripts run via: bash - << 'TAG'",
+      "umask": "077; temp files 0600, dirs 0700; gradlew 0755",
+      "tmpdir": "TMPDIR=${TMPDIR:-$PREFIX/tmp}; work dirs kh_*.XXXXXX",
+      "log_preservation": "trap cleanup copies work_dir to ${TMPDIR}/kh_<task>_last/ before deletion",
+      "atomic_writes": "tempfile.mkstemp + fsync + os.replace",
+      "blob_guard": "abort if staged files match .so/.whl/.jks/.keystore/.apk",
+      "manifest": "scripts/repo_verify.py manifest-write / manifest-check before commit"
     }
-  ]
+  },
+  "repo_state": {
+    "branch": "main",
+    "head_short": "4e4e113",
+    "head_subject": "feat(reconcile): canonical money() rounding primitive (ROUND_HALF_UP) with direct tests",
+    "divergence_from_origin": {
+      "ahead": 0,
+      "behind": 0
+    },
+    "source_date_epoch_candidate": "1796782811",
+    "recent_commits": [
+      "4e4e113 feat(reconcile): canonical money() rounding primitive (ROUND_HALF_UP) with direct tests",
+      "decc704 fix(trust): recompute bundle content_hash over blanked field and use ROUND_HALF_UP in test",
+      "9446fa3 chore(audit): reconcile EOB reconciler, state processors, and manifest",
+      "7c80414 Update audit pipeline, reconciler/state processors, and manifest",
+      "406baf9 fix(rules): include fap_application_window_days in invariant error"
+    ],
+    "working_tree_entries": [
+      "M  .gitignore",
+      "M  MANIFEST.sha256",
+      "A  app/build.gradle",
+      "A  app/proguard-rules.pro",
+      "A  app/src/main/AndroidManifest.xml",
+      "A  app/src/main/kotlin/org/keystonehealth/vault/BundleIntegrityChecker.kt",
+      "A  app/src/main/kotlin/org/keystonehealth/vault/Ed25519Verifier.kt",
+      "A  app/src/main/kotlin/org/keystonehealth/vault/PythonBridge.kt",
+      "A  app/src/main/python/api.py",
+      "A  app/src/test/kotlin/org/keystonehealth/vault/Ed25519BridgeTest.kt",
+      "A  build.gradle",
+      "A  gradle.properties",
+      "A  gradle/wrapper/gradle-wrapper.jar",
+      "A  gradle/wrapper/gradle-wrapper.properties",
+      "A  gradlew",
+      "A  gradlew.bat",
+      "A  settings.gradle",
+      "A  src/crypto_boundary.py",
+      "M  src/state_processors.py",
+      "A  tests/test_ed25519_boundary.py",
+      "M  tests/test_trust_core.py"
+    ],
+    "landing_status": {
+      "phase0_scaffold_and_wrapper_committed": true,
+      "ed25519_boundary_committed": true,
+      "gradle_distribution_checksum_pinned": true,
+      "bcprov_187_in_build_gradle": true
+    }
+  },
+  "build_config": {
+    "gradle_plugins": {
+      "com.android.application": "8.7.3",
+      "org.jetbrains.kotlin.android": "2.0.21",
+      "com.chaquo.python": "16.0.0"
+    },
+    "gradle_wrapper": {
+      "version": "8.9",
+      "distribution_type": "bin",
+      "distribution_sha256": "pinned in gradle/wrapper/gradle-wrapper.properties",
+      "bootstrap_note": "bootstrap wrapper in a seeded scratch directory outside the project when system Gradle is newer than AGP's expected wrapper"
+    },
+    "android": {
+      "compileSdk": 35,
+      "targetSdk": 35,
+      "minSdk": 26,
+      "versionCode": 1,
+      "versionName": "0.9.0-beta1",
+      "literal_versions_required": true,
+      "abi_filters": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "jvm_target": 17,
+      "dependenciesInfo": {
+        "includeInApk": false,
+        "includeInBundle": false
+      },
+      "release": {
+        "minifyEnabled": true,
+        "shrinkResources": true
+      }
+    },
+    "chaquopy": {
+      "python_runtime": "3.13",
+      "pip_block": "EMPTY -- zero-pip goal for beta; pure stdlib engine",
+      "buildPython": "python3 (check 3.13 availability vs host 3.14.10)"
+    },
+    "dependencies": {
+      "androidx.core:core-ktx": "1.15.0",
+      "org.bouncycastle:bcprov-jdk18on": "1.87"
+    }
+  },
+  "immediate_next_actions": [
+    "1. Scaffold and boundary both committed -- nothing pending on that front",
+    "3. Capture boundary_probe.log in kh_retry_last and migrate src/state_processors.py off cryptography",
+    "4. Resolve Chaquopy buildPython 3.13 vs host Python 3.14.10, then run ./gradlew assembleDebug",
+    "5. Re-run Phase 0 audit and refresh MANIFEST.sha256 after each landing",
+    "6. Run instrumented on-device RFC-8032-T1 smoke test for Ed25519Verifier"
+  ],
+  "evidence_artifacts": {
+    "last_audit_report": "/data/data/com.termux/files/usr/tmp/kh_phase0_audit_last/REPORT.txt",
+    "boundary_stage_backup": "/data/data/com.termux/files/usr/tmp/kh_finish_last",
+    "docs_generation_logs": "/data/data/com.termux/files/usr/tmp/kh_docs_last",
+    "state_processors_probe_log": "not yet preserved"
+  }
 }
