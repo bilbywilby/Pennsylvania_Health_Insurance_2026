@@ -41,9 +41,9 @@ e84cffff3b63409e72f6c6308c8a58b926d6fd4776ccb51439d1c85f4d06df08  ./README.md
 41d6adf7111f3f3afb2ca18daf0b520e13cce3b9a508b8a124b42feb4e1b3315  ./STATUTORY COMPLIANCE & DISPUTE AUDIT CHECKLIST
 b902441a40c693b4a4bed296dab040b71a003f89a9938137ff20e664d7892d36  ./Start_Here_Triage_Quiz
 cc93c6e14cea1586a187047a8adbeb1810d6c8a96aa21c9e57e4861a508797cb  ./Statute of Limitations Dynamics and Post-Judgment Asset Rules in Pennsylvania.txt
-e1733145a6c2ae12bfbb19c425e70596eea39ffc76563d861a43399c57298c31  ./THE ASYMMETRIC GUIDE: Pennsylvania Medical Debt Protection.md
+8f6f588667b36ca514d16ac5e5ba1901d288f3a84eccb3dd9a036aab1e8a3cf3  ./THE ASYMMETRIC GUIDE: Pennsylvania Medical Debt Protection.md
 d8fd8bbb3b807fa638328485a2a652987742e2d0cdd36030beea2de07cc4fb3d  ./THREE THINGS THAT CAN HARM YOUR CASE.txt
-15b1b69ef2c7cacb7f0970903ca8ea8f6963217c0d6d685c087846a7774c5d24  ./TROUBLESHOOTING.md
+22522957973cb17899356239a9cfb4d63df413d7ed600d45a466f92ba74390ff  ./TROUBLESHOOTING.md
 443f9d76d485eaea3fd21bd6e0f993dc20dae46dfd8e163dfd54d2d09d4b1435  ./Test Suite.md
 029629bcf4a80e7d0407c541bd205c8890ca66b3fc4dd0783e00bf32bf99346a  ./addons/README.md
 6ab36adca7a156557b706551f942c271cc34902fd0aebe452af5f73b964ec517  ./addons/exports/appeal_bundle.json
@@ -120,7 +120,7 @@ e400b5cdbc09f778e2efd9363973b7ad9df9ceadc1fff3135bc765e86cb4f6ac  ./docs/referen
 7c5f4cbb32c48b82dcb9c312bc56f895cb708d93291e9d5ea125218bab269f24  ./docs/reference/legal-findings-sol-and-fceua-modules.txt
 d306e4084462284475f2f786b51a3e8b520f5efad5217be5c707dc379cc070a0  ./docs/reference/no-surprises-act-enforcement-and-medical-debt-defense-pa.txt
 b30d7d24e110c6ae1766cf84021fd72ce7cf25d5f7a9837dcefb97f06909fb9f  ./docs/reference/operational-dispute-tracking-system.md
-d50405a6c573251048a41f979fbde6690caf5a34f24470bf0ac96ce8c07cf719  ./docs/reference/pa-case-law-statute-of-limitations-restarts-42-pacs-5525a.md
+1419182d8ecd81feab880712fa9964f3e1b95ab0b70fe9660c656cb27cd04f76  ./docs/reference/pa-case-law-statute-of-limitations-restarts-42-pacs-5525a.md
 223496851499660d34f6da6bc871f189fe019b129f5f3724cf4519497b361f04  ./docs/reference/pa-medical-bill-defense-checklist.md
 22bf14cd8590f8f92290a18e80aa1000b348fce3f44e2361e3513f3041cd8569  ./docs/reference/pa-medical-bill-defense-toolkit-and-legal-reference.md
 629f606743508611141776f8248d39e1a4765faf379ec80737958dd53c487d15  ./docs/reference/pa-medical-bill-defense-toolkit-v3.md
@@ -145,7 +145,7 @@ f4cc0aeed5bcf2acaaf0121e1055bc1e84c00911fe293d0d031ba399210dde7c  ./folded_scrip
 a5a5c199ba02189ae8c46a334223371a20599d9c298ef65e7540ede4a3f72d59  ./gradlew
 f17917f8dbe61182b149273ee78090fec1197442c3f38276af907bfa5190db16  ./gradlew.bat
 bdd135a5ac5d88551d52fe8f84e8ce1b4701a29813fd00db972f2299636016b7  ./no_surprises_dispute_tracker.csv
-baeddaa54e0d209f3cef61d5d4c11ef2d3d57ce7a8d70e4125715bc025dd18e5  ./notes_run_log_and_statutes_20261209.txt
+1ec514d738b2c9ffbed89fd128ecabb030b68cd4e212431a6549fc74c25f8a0c  ./notes_run_log_and_statutes_20261209.txt
 3e2e1ef3678452eeb6f1bb74db0b218796ef65164526ee83cfe40e775f688b29  ./pytest.ini
 a4f49a4a79e22e1419ea2e9c372dcb7a14e5933899963a82eb29c58bd28db0ae  ./quarantine_from_trp/src_trp/audit_engine.py
 9c1bc2aaa1550c1f4bcc5ae8c297111cfb55d925184c843f8a8c20ab1410c7fc  ./quarantine_from_trp/src_trp/schema.py
@@ -1342,8 +1342,8 @@ e743cb715a95058d0df52809bb925224196e7f3b008b13bead45f818969ab0e4  ./src/audit_en
 c515b3ffc6544a8ef803f672027a0daf8797395630440f49a1b190ddf8753d76  ./src/eob_reconciler.py
 564f02f10ece6bb87bd8e1be3a6e3d99a3e79de816395c667095c5ef53f22bf3  ./src/intake.py
 8195dec31a5a13273d67fab47e328e7dd8d68e76c16632fb93335b7e50f8f199  ./src/plugin_loader.py
-7a589ee84c20b93c4adeb6ce93e4776ab2da8951f5548de3b8d87a315d6cf18e  ./src/response_generator.py
-6d427f3d8108b751a56e21ac671ebdc8f845332ac3db84bfa7da888514ed1c4d  ./src/rules_ns501r.py
+df430f843ccb0cc8677612ac63b9a4f88f700b5e8ad83b28931bff0d873accbf  ./src/response_generator.py
+29cd6d47f8f5300cc4294c3902e0d153b710723d9fc70dbc7978fd05cd5bdda0  ./src/rules_ns501r.py
 fed2facc11cfc104f4f07ee4e458e94562b6e7b109f68e7948a8bca49c5df78c  ./src/schema.py
 0001c7e7625e2f44dd1584c8d06cd14eb9248d85d2d42f852fed1286d0af15d3  ./src/sol_rule.py
 d197187072711bbf88f378c995e94f5f50443ad87d38d8578dcefaef9f894724  ./src/state_processors.py
@@ -1359,11 +1359,11 @@ d80fc5f4e3cc520bb837c7664553add801a186e342e93fd94034a12eaa240f2e  ./templates/Di
 c5dd24a991dbdda4b6da2b3541cb093304e68ff6a144d8f0da80e51b3fac1718  ./templates/PID Complaint Narrative (Fully Insured Plans with Act 146 External-Review Hook).md
 211792496dc890146adfe2e8395e24a71e6401d4b86f5d3ae7f81963cecd3985  ./templates/Provider Escalation & Administrative Hold Demand (Post-Rejection).md
 f87f2dc1a67f7484aad475850032688737d15a93f67f43680cc77a7ae4eedb39  ./templates/REQUEST FOR FINANCIAL ASSISTANCE POLICY & APPLICATION (IRS § 501(r)).md
-d9e416de1925ae9e243dc8b30a2cf268795ae947334e75ae22c4c75b343ac941  ./templates/Standardized Act 252 & No Surprises Act Notice of Statutory Dispute and Demand for Complete Rescission.txt
+f4380bf0137d7eb8467f122b6faabd3f947dc4bf93855c60d3250ccceacf26e8  ./templates/Standardized Act 252 & No Surprises Act Notice of Statutory Dispute and Demand for Complete Rescission.txt
 d99d53bc060775047a826c138bf2514f208437f19c80c222729510202fcbb42d  ./templates/template_dispute_letter
 e33c847a1e321da22cce4d1ae510b7863161df065a36f39fb4221a0ac7d27f69  ./tests/conftest.py
 b80ded084412006ac83c29a24e3203ec64055ccd801c8c0ac3415b3372c8f20f  ./tests/fixtures/golden/claims.jsonl
-060638cc4485553ab5da6c845a96651a89bf205138eab4b3799f2b3b19f3eef6  ./tests/fixtures/golden/report.jsonl.golden
+8a4c01a79eedc8d84710f0dcd3e862ae685b9724a5a6b1ab1ecef76d0860ffc2  ./tests/fixtures/golden/report.jsonl.golden
 34d035fd942714c9737664095222196123d699c9988a97e769419c2b66c9d920  ./tests/fixtures/golden/rules_config.yaml
 f4295713d0e345ed3124cda7bd1711e6da139bdb86dff1e4f898f3970a4ff51a  ./tests/medical_debt_cms.py
 4a6bed270bf2be217447eac893f27d46faf546b01a5c10e75c2a0ca2ab70357b  ./tests/test_audit_pipeline.py
@@ -1377,7 +1377,7 @@ c1bac5005f54ac1ffa7c6976dff2af701847230252aada3ad8d7cd15ff072b4f  ./tests/test_d
 66dbdb5fdd2193e2bf5a8a7c8e54a37bc9bb593445be00036ac2bea44ce7d701  ./tests/test_golden_cli.py
 34db84836a109e9fc3ea61d134c351e245e7aa786c8a4bc25209713229f7a6e2  ./tests/test_medical_debt_cms.py
 44d8a6337187b51c9c7c2fe306f996726db20ba3e9bf13d16f51e06dbbf875d3  ./tests/test_money.py
-bfa7dd7c92e66993798092a7bf68f94ba7d71da87ca608ab585772c056c8855c  ./tests/test_parity_inv_pa_884920.py
+4147add51bb6a99620d373f1b664785fc61c09f2cce03c75fd91bf8cc87661be  ./tests/test_parity_inv_pa_884920.py
 8b17a47e4ae6a1c44cda703b9c3fceae748a4ac47df263d11e5d4fad6fffba51  ./tests/test_plugin_loader.py
 f030687b4a7e14ee2d835f696b6e3cac33d336bb4d24e34d9a3ef4d510cf882d  ./tests/test_plugin_loader_invariants.py
 fed35cbd395720377e66b4bf6b19319b0ab591242399d6b3a2774210f4b9c988  ./tests/test_reconcile_fold_manifest.py
@@ -1466,7 +1466,7 @@ ce39cb2d8ee4c98a5465a108162595144cede2de377094f744a7369cbd38d283  ./wiki/Statute
 0e63927407ee9b3597f29a801465b1d41fc9c5e359956b2d3c16ef22d4ad79b3  ./wiki/Surprise-Bill-Playbook.md
 472054d5507300fd0b764b36f94f55d6fa4f7a04c68a2171c543b7d411c4bfc3  ./wiki/Table-of-Contents.md
 570063a5ac757d69fbdbb9333338cbf9521f148606bb03c8eb8eb42e9bab93db  ./wiki/Talking-to-Billers-and-Insurers-Phone-Script.md
-b78437f6658825f07798a9c1e0569c400ac246ed50ce2f342dc8e91686ac1cea  ./wiki/Template-Act-252-NSA-Rescission-Demand.md
+4dcb2b4565ea48821de7eb8449e962191c0f5c0285109bbee9cfdcfd633bcd96  ./wiki/Template-Act-252-NSA-Rescission-Demand.md
 197da7621fab99274ff689de9d688cc36ec8dc8db64ed2f130965915e639d321  ./wiki/Template-CMS-Complaint-Narrative-Self-Funded-ERISA.md
 bdbbb67a8190b9a8ff224d35d7dbfc920a6a7f9fc99e00b05907239a962dc45a  ./wiki/Template-Debt-Validation-Statutory-Dispute-Notice.md
 cd273bf526f69fc60e1cef9de9508ce2a6b649ba4603d455ec6ffbb10501e86c  ./wiki/Template-Financial-Assistance-IRS-501-r-Request.md

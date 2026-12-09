@@ -60,7 +60,7 @@ class ResponseGenerator:
                 ActionItem(
                     rule_id="NSA-01",
                     action="FEDERAL_DEMAND",
-                    statute="42 U.S.C. § 300gg-111; 45 C.F.R. § 149.30",
+                    statute="42 U.S.C. § 300gg-111; 45 C.F.R. §§ 149.410, 149.420",
                     text=(
                         "NO SURPRISES ACT VIOLATION NOTICE\n\n"
                         f"This claim involves {service_label} out-of-network services "

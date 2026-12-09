@@ -9,7 +9,7 @@ from src.sol_rule import AuditFinding, BaseAuditRule, FindingSeverity
 @dataclass
 class NoSurprisesActRule(BaseAuditRule):
     rule_id: str = "NSA_BALANCE_BILL_CHECK"
-    statute_citation: str = "45 C.F.R. § 149.30 et seq."
+    statute_citation: str = "45 C.F.R. §§ 149.410, 149.420"
     min_demand_amount: float = 0.0
 
     def validate_invariants(self, config_key: str | None = None, source_label: str | None = None) -> None:
