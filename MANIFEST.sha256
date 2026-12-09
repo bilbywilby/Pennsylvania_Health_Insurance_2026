@@ -1384,7 +1384,7 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./tests/test_r
 f7ba35f163543d79672799d8bf237bfbfd98e24709a5ba7fd6704f9506d3819f  ./tests/test_rules_ns501r.py
 e7955f9fca8a7a6c379d8d1b4049b8908ada72e55296353c07d86c7c101e08a9  ./tests/test_sol_math.py
 e8f073d96dce0b8c83e0ebff59dd844a52146d62f79b92ad72c4a19e55855cd8  ./tests/test_state_processors.py
-93a441eaa556369a5252b9b96b32847f90ea3bb64ebf322e57bbc0bf98d3a8b0  ./tests/test_trust_core.py
+0a936de3786ff277e917c1f3d8fbdb4340bb5e3bb29092008a6fef3ade7b774d  ./tests/test_trust_core.py
 f2f290aad10f24d00a69c4f6429b72b61ba6a1dd41f5667e7cb8fb2a67763bf3  ./wiki/Appealing-a-Denied-Claim-or-Prior-Auth.md
 a0570d54641f2a5527281dd072847bca9c8f1f76f9a870390debe3a46af36d29  ./wiki/Asking-for-a-Billing-Hold-and-Itemized-Review.md
 1f902b25eb184e05c3bc38343cb09ad3e5c0023b679256c3f01a14e5d1cb5d51  ./wiki/Avoid-These-Mistakes.md
