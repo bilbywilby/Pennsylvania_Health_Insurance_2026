@@ -94,8 +94,10 @@ class BundleIntegrityChecker:
             }
 
         canonical_payload = canonicalize_bundle(bundle_obj)
+        hash_target = dict(bundle_obj)
+        hash_target["content_hash"] = ""
         expected_hash = str(bundle_obj.get("content_hash", ""))
-        actual_hash = "sha256:" + hashlib.sha256(canonical_payload).hexdigest()
+        actual_hash = "sha256:" + hashlib.sha256(canonicalize_bundle(hash_target)).hexdigest()
         if not expected_hash or expected_hash != actual_hash:
             return {
                 "ok": False,

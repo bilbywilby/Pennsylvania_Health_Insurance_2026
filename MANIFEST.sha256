@@ -1311,7 +1311,7 @@ e743cb715a95058d0df52809bb925224196e7f3b008b13bead45f818969ab0e4  ./src/audit_en
 6d427f3d8108b751a56e21ac671ebdc8f845332ac3db84bfa7da888514ed1c4d  ./src/rules_ns501r.py
 fed2facc11cfc104f4f07ee4e458e94562b6e7b109f68e7948a8bca49c5df78c  ./src/schema.py
 0001c7e7625e2f44dd1584c8d06cd14eb9248d85d2d42f852fed1286d0af15d3  ./src/sol_rule.py
-ae6030c8710893727883d0eaf301d0bbbe14f16b15eae8642dbb0452fc3d9ecb  ./src/state_processors.py
+b21f3d9095f81b57fcf0e00d992c13796b8f3c73fb6623c0be6923e51c0775af  ./src/state_processors.py
 6f230cc446e06cca77403ed027a60e8d9964b6951f612f34f8660fac41d84867  ./templates/501(r) FAP Demand Letter.md
 6ce8eec7f468ec0ced141023080f5afc6ce690173de2d3f6d8eb9932d42b660d  ./templates/Act 146 External Review Demand (Post-Insurer Appeal Denial).md
 f50456e4c392c3154209ca098bc441606f58004253b15e6006dc65502dc0f491  ./templates/CMS Complaint Narrative (Self-Funded ERISA Plans).md
@@ -1348,6 +1348,7 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./tests/test_r
 f7ba35f163543d79672799d8bf237bfbfd98e24709a5ba7fd6704f9506d3819f  ./tests/test_rules_ns501r.py
 e7955f9fca8a7a6c379d8d1b4049b8908ada72e55296353c07d86c7c101e08a9  ./tests/test_sol_math.py
 e8f073d96dce0b8c83e0ebff59dd844a52146d62f79b92ad72c4a19e55855cd8  ./tests/test_state_processors.py
+a8f776fa92db3277a7aafb00b4e67e4ea957dbde8b905d2038f3126c58a414e5  ./tests/test_trust_core.py
 f2f290aad10f24d00a69c4f6429b72b61ba6a1dd41f5667e7cb8fb2a67763bf3  ./wiki/Appealing-a-Denied-Claim-or-Prior-Auth.md
 a0570d54641f2a5527281dd072847bca9c8f1f76f9a870390debe3a46af36d29  ./wiki/Asking-for-a-Billing-Hold-and-Itemized-Review.md
 1f902b25eb184e05c3bc38343cb09ad3e5c0023b679256c3f01a14e5d1cb5d51  ./wiki/Avoid-These-Mistakes.md
