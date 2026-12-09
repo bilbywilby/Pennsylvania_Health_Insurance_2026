@@ -30,7 +30,7 @@ def probe_backends() -> list[str]:
     """Ordered list of verification backends available right now."""
     backends = []
     if _java_bridge() is not None:
-        backends.append("kotlin-java.security")
+        backends.append("kotlin-bouncycastle")
     backends.append("pure-python-rfc8032")
     return backends
 

@@ -69,10 +69,10 @@ c09b8f7119ea38b7e15253620f198859e32b0c5026fdb630e411f6b01e975325  ./addons/tests
 67e2a4c8adebe8f43d2c93b1cd628803c0d1c6a6dc6dc43af931ab907edb8c7d  ./addons/tests/test_rtk_verify.py
 079e419f05c865d8605abfc03b59bb43846d2830d248bcf371e2ddddbb0a2c9a  ./app/build.gradle
 a7dbf6d6d1fbbbbf3b80ed835927e3b13432aa886437b8d5b91eb0edae096b6d  ./app/build/python/proguard-rules.pro
-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./app/proguard-rules.pro
+cc98ffcc29a57836c0ddd1684e56f5bee04e3cdc617eb7f8289dc03967891a8c  ./app/proguard-rules.pro
 447bb343faf85b74880cdf1dad767f6afcdd8117f5b724f68c0b677ae2f1912c  ./app/src/main/AndroidManifest.xml
 cfc4659a83a1dbb8e206c8dfa2cd761634236ee942dc2c8649d4997473285fb1  ./app/src/main/kotlin/org/keystonehealth/vault/BundleIntegrityChecker.kt
-ea62bc9fb08192ff5b8da7cbb0aae0a31a6d0e5d0a7111c575a78626faf26880  ./app/src/main/kotlin/org/keystonehealth/vault/Ed25519Verifier.kt
+5e36d1e25e6da5bd106f7616794170d1215f2e31a6e1850b5f7af3f06c4326a1  ./app/src/main/kotlin/org/keystonehealth/vault/Ed25519Verifier.kt
 ec4a7691795d9b5dadbe56b11346033db4bd0ec2714af61396a8f82e62b5deab  ./app/src/main/kotlin/org/keystonehealth/vault/PythonBridge.kt
 97a38a03b1f25052dc9b0b9e05007b040c1f18d1a93d02e46d42222cbbc41656  ./app/src/main/python/api.py
 ef60ebe6d100eec5d23426818024b0e232481fbf2574c84b3c4670fac0874bd2  ./app/src/test/kotlin/org/keystonehealth/vault/Ed25519BridgeTest.kt
@@ -1336,7 +1336,7 @@ d21373c04b6e146ab8ea6e118786012f65bd0c57a0f4e3f3a8bf23e0037ccecd  ./sources/run_
 e777cb89aa963bcd8cbbd5da57607e6f9265cfdb181301af441b020663f7fda6  ./sources/ship_nsa_dispute_kit.sh
 e743cb715a95058d0df52809bb925224196e7f3b008b13bead45f818969ab0e4  ./src/audit_engine.py
 73cf0c7c8d9fb91a87d1ff432e5cab23dc298bce80c88f9fee13ab916378c5cb  ./src/cli.py
-01b43e0d1ad38820d5b37f7590ff50ebad68077a294b64bf530f899c18ae0063  ./src/crypto_boundary.py
+529830e33e5b46b003ee31846bf58e9607a8f0f3c1ce94dc90bd942c33fd8b1e  ./src/crypto_boundary.py
 8385ecc18fb0b938bab18d5824d9bd8c7d1aaa38039e551593fe6270e42f3ea6  ./src/engine.py
 c515b3ffc6544a8ef803f672027a0daf8797395630440f49a1b190ddf8753d76  ./src/eob_reconciler.py
 564f02f10ece6bb87bd8e1be3a6e3d99a3e79de816395c667095c5ef53f22bf3  ./src/intake.py
