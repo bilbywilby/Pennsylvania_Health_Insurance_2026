@@ -479,7 +479,7 @@ Under **Pennsylvania Act 252 (2023)** (codified in part under *Pa. Stat. § 28-7
 * At no point during my intake or care on `[Date of Service]` was I provided with the legally required point-of-service written disclosure informing me of your out-of-network status, nor did I execute a voluntary, written consent to waive my surprise billing protections [1, 7].
 * Failure to satisfy this statutory disclosure requirement invalidates any out-of-network balance bill and renders the charge an actionable violation of state and federal law [1, 2].
 
-### **2. Violation of the Federal No Surprises Act (45 C.F.R. § 149.30 et seq.)**
+### **2. Violation of the Federal No Surprises Act (45 C.F.R. §§ 149.410, 149.420)**
 Under the federal **No Surprises Act** (P.L. 116-260, Div. BB, Tit. I; **45 C.F.R. Part 149**), out-of-network providers rendering emergency care or non-emergency ancillary services at an in-network facility are strictly prohibited from balance billing patients beyond the in-network cost-sharing (Qualifying Payment Amount) level [5, 6, 8].
 * The facility where care was rendered (`[Facility Name]`) was in-network with my health plan [2, 7].
 * Pursuant to **45 C.F.R. § 149.510**, any dispute regarding payment amounts for these services must be resolved directly between your billing entity and my health insurance carrier through the Federal Independent Dispute Resolution (IDR) process—**not billed to the patient** [6, 9, 10].

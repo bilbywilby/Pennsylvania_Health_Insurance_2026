@@ -58,7 +58,7 @@ A reference and operational toolkit for evaluating medical debt disputes, identi
 
 ### 4. No Surprises Act & ACA 501(r) Regulations
 
-* **Balance Billing Protections (45 C.F.R. § 149.30 et seq.):** Prohibits balance billing for emergency services and out-of-network care at in-network facilities beyond in-network cost-sharing. Route disputes via the Federal IDR / CMS portal.
+* **Balance Billing Protections (45 C.F.R. §§ 149.410, 149.420):** Prohibits balance billing for emergency services and out-of-network care at in-network facilities beyond in-network cost-sharing. The federal IDR process is a provider-payer payment process, not a patient route; report suspected violations to the CMS No Surprises Help Desk.
 * **501(r) Extraordinary Collection Actions (ECAs):**
   * The 120-day and 240-day notification and application windows stem directly from **Treas. Reg. § 1.501(r)-6**, governing non-profit tax-exempt hospital compliance (not the statutory text of the ACA).
   * Non-profit hospitals must provide standard Financial Assistance Policy (FAP) notices during these windows before taking ECAs (such as lawsuits or credit reporting).

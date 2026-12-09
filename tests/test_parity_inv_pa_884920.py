@@ -148,7 +148,7 @@ def test_engine_records_skipped_configured_off_in_trail(monkeypatch: pytest.Monk
 @dataclass
 class _BoomRule(BaseAuditRule):
     rule_id: str = "BOOM_RULE"
-    statute_citation: str = "45 C.F.R. § 149.30"
+    statute_citation: str = "45 C.F.R. §§ 149.410, 149.420"
 
     def evaluate(self, record: Any) -> Optional[AuditFinding]:
         raise RuntimeError("simulated evaluator failure")
